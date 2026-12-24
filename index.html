@@ -1535,7 +1535,19 @@ function odswiez() {
   const id = document.activeElement?.id; bylBrak = bezSieci();
   for (const c in CZESCI) { const e = document.getElementById(c); if (e) e.innerHTML = CZESCI[c](); }
   if (id && document.activeElement?.id !== id) document.getElementById(id)?.focus({ preventScroll: true });
-  if (telKlucz.startsWith('lobby')) tyk();
+  if (telKlucz.startsWith('lobby')) { tyk(); roznaPostac(); }
+}
+// Osoby, które weszły w tej samej chwili, mogą mieć tę samą postać. Wtedy ten, kto wszedł później, dostaje wolną.
+let zmiana = 0;
+function roznaPostac() {
+  const inni = () => !K || view !== 'tel' || drugie || P.sam || krok().k !== 'lobby' ? [] : [...K.gracze.values()].filter(g => !g.x && g.i !== P.id);
+  const taka = () => inni().some(g => g.c === P.c && (g.w < wszedl || (g.w === wszedl && g.i < P.id)));
+  if (zmiana || !taka()) return;
+  zmiana = setTimeout(() => {
+    zmiana = 0; const z = new Set(inni().map(g => g.c)); if (!taka() || z.size > 7) return;
+    do P.c = (P.c + 1) % 8; while (z.has(P.c));
+    JA.c = P.c; store.set('ja', { n: P.n, c: P.c }); zapiszTel(); nadaj();
+  }, 300 + Math.random() * 600);
 }
 
 /* ---------- widoki na telefon ---------- */
