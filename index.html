@@ -3,8 +3,21 @@
 <head>
 <meta charset="utf-8">
 <title>Gramy va banque</title>
-<meta name="claude:search" content="Domowy teleturniej w stylu Va banque i Jeopardy po polsku dla 2–8 osób. Gra się na jednym ekranie z tablicą kategorii i stawek od 100 do 500 albo na wielu telefonach naraz, z kodem gry i tymi samymi pytaniami o tej samej godzinie. 400 pytań ze sportu, wiedzy ogólnej i lżejszych tematów, ukryte premie i finał z tajną stawką. Wygląd: czerwona kurtyna, świecące żarówki i żetony z twarzami.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Domowy teleturniej dla 2–8 osób: 400 pytań, ukryte premie i finał. Każdy na swoim telefonie albo wszyscy na jednym ekranie.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#7d0a27">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="Gramy va banque">
+<meta property="og:description" content="Wejdź, wpisz imię i czekaj na start. Bez logowania.">
+<meta property="og:url" content="https://kubakilian11-bot.github.io/va-banque/">
+<meta property="og:image" content="https://kubakilian11-bot.github.io/va-banque/podglad.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="ikona.png" type="image/png">
+<link rel="apple-touch-icon" href="ikona.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Barlow+Semi+Condensed:wght@700&family=Shrikhand&display=swap">
@@ -164,7 +177,8 @@ button.opt:active{transform:translateY(3px);box-shadow:0 1px 0 #a87f45}
 .opt.sel{background:var(--bulb);box-shadow:0 4px 0 #a86f10}
 .opt.good{background:var(--mint);box-shadow:0 4px 0 var(--mint2)}
 .opt.good>i{background:var(--ink)}
-.opt.no{background:rgba(255,241,218,.13);color:var(--soft);box-shadow:none;text-decoration:line-through;text-decoration-thickness:2px}
+.opt.no{background:rgba(255,241,218,.13);color:var(--soft);box-shadow:none}
+.opt.no>span:not(.mk){text-decoration:line-through;text-decoration-thickness:2px}
 .opt.no>i{background:rgba(0,0,0,.35)}
 .opt.fade{background:rgba(255,241,218,.2);color:var(--light);box-shadow:none}
 .opt .mk{margin-left:auto;font-weight:800;font-size:.72em;white-space:nowrap}
@@ -234,6 +248,39 @@ input[type=range]{flex:1;height:44px;accent-color:var(--mint);width:100%}
 .conf i{position:absolute;top:-24px;width:11px;height:17px;animation:fall linear both}
 @keyframes fall{to{transform:translate3d(var(--x),108vh,0) rotate(var(--r))}}
 
+/* wspólna gra: poczekalnia, tabela, pasek z punktami */
+#poczek,.pod{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.7vh,18px);width:100%}
+.big.tytul{font-size:clamp(34px,min(9vw,6vh),60px)}
+.sala{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:min(560px,100%)}
+.sala li{width:88px;display:grid;justify-items:center;align-content:start;gap:3px;text-align:center}
+.sala .chip{height:clamp(46px,8.6vh,64px)}
+.sala .nm{font:700 16px/1.1 var(--cond);max-width:100%;overflow-wrap:break-word;padding:2px 5px;border-radius:9px}
+.sala.duzo{gap:7px 5px}.sala.duzo li{width:70px}.sala.duzo .chip{height:46px}.sala.duzo .nm{font-size:14px;padding-inline:2px}
+.podium .nm.ja{color:var(--mint)}
+.sala .me .nm{background:var(--mint);color:var(--ink)}
+.sheet .sala{justify-content:flex-start}
+.kod{font:700 1.25em/1 var(--cond);letter-spacing:.1em;color:var(--bulb);user-select:all}
+.tab{display:grid;gap:4px;width:min(600px,100%);margin:0 auto}
+.tab li{display:grid;grid-template-columns:1.3em 30px minmax(0,1fr) auto minmax(3.1em,auto);align-items:center;gap:8px;background:rgba(0,0,0,.28);border-radius:10px;padding:2px 12px 2px 4px;font-weight:700;font-size:18px;line-height:1.2}
+.tab .chip{height:32px}
+.tab .no{text-align:right;color:var(--soft);font-weight:600}
+.tab .nm{text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tab small{font-weight:600;font-size:.82em}
+.tab .dl{font:700 17px/1 var(--cond);color:var(--soft)}
+.tab .dl.y{color:var(--mint)}.tab .dl.n{color:var(--bad)}
+.tab .pt{font:400 20px/1 var(--show);text-align:right}
+.tab .me,.pasek .me{background:rgba(47,208,189,.34)}
+.tab .poza,.pasek .poza{opacity:.5}
+.sheet .tab li{background:#f6dcbc}.sheet .tab .no{color:#7b4a41}
+.pt.neg{color:var(--bad)}
+.card.razem{gap:clamp(8px,1.5vh,16px);justify-content:flex-start}
+.razem .res{font-size:clamp(24px,3.8vh,36px)}
+.pasek{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:5px}
+.pasek li{display:grid;justify-items:center;background:rgba(51,5,15,.72);border-radius:10px;padding:4px 3px 6px;text-align:center}
+.pasek .chip{height:30px}.pasek.duzo .chip{display:none}
+.pasek .nm{font:700 15px/1.15 var(--cond);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pasek .pt{font:400 17px/1.1 var(--show)}
+
 /* telefon */
 .phone{flex:1;display:flex;flex-direction:column;gap:12px;width:min(720px,100%);margin:0 auto;padding:4px 12px 16px}
 .phone>.house{flex:1;display:flex;flex-direction:column}
@@ -245,14 +292,16 @@ input[type=range]{flex:1;height:44px;accent-color:var(--mint);width:100%}
 .meline .chip{height:46px}
 .meline .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .meline .pt{font:400 25px/1 var(--show)}
-.meline .ct{color:var(--soft);font-weight:600;font-size:16px}
-.code{font:400 clamp(44px,13vw,72px)/1 var(--show);letter-spacing:.06em}
 .clock{font:400 clamp(60px,18vw,110px)/1 var(--show);font-variant-numeric:tabular-nums}
 .inv{display:grid;gap:10px;width:min(560px,100%)}
-.inv textarea{min-height:112px;resize:none;line-height:1.35;field-sizing:content;overflow-wrap:anywhere}
+#zap{width:min(560px,100%);min-height:140px;resize:none;line-height:1.35;overflow-wrap:anywhere}
 .res{font:400 clamp(34px,9vw,56px)/1.05 var(--show);text-align:center}
 .res.n{color:var(--bad)}.res.y{color:var(--mint)}.res.zl{color:var(--bulb)}
 .addr{display:grid;grid-template-columns:minmax(0,1fr) 7em auto;gap:8px;width:min(560px,100%)}
+/* odsłona w grupie: mniejsze pytanie i odpowiedzi, żeby zmieściła się tabela */
+.phone .razem .qt{font-size:clamp(18px,2.9vh,28px);line-height:1.16;margin:0 auto}
+.phone .razem .opt{min-height:44px;font-size:clamp(17px,2.5vh,22px);padding-block:5px}
+.razem .mk{font:400 1.25em/1 var(--show);color:var(--ink)}.razem .no .mk{color:var(--bad)}
 dialog{border:0;border-radius:20px;padding:24px;width:min(460px,100vw - 28px);background:var(--light);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.6)}
 dialog::backdrop{background:rgba(43,4,16,.75)}
 dialog h2{font:400 28px/1.1 var(--show);color:var(--red);margin-bottom:14px}
@@ -262,17 +311,17 @@ dialog p+p,dialog label{display:block;margin-top:12px}
 .edit{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0}
 .edit output{font:400 40px/1 var(--show);min-width:4ch;text-align:center}
 
-body[data-v=start] .ttl{visibility:hidden}
+body[data-v=start] .bar .ttl{visibility:hidden}
 @media(min-width:641px){.sign h1{white-space:nowrap}}
 @media(max-width:640px){
 .say:has(button) span{flex-basis:100%}
-.bar .ttl{visibility:hidden}
+body:not([data-v=tel]) .bar .ttl{visibility:hidden}
+.bar .ttl{font-size:clamp(15px,4.7vw,21px)}
 .judge{gap:7px}.judge li{padding:6px 10px;gap:8px}.judge button{padding:8px 12px}.judge .chip{height:40px}.judge b{font-size:18px}.judge .kto{font-size:16px}
 .desk .box{padding-inline:2px}
 .dwa{flex-direction:column;gap:10px}.portret .chip{height:clamp(84px,15vh,130px)}.prawa{flex:none;width:100%}
 .desk .dt{top:-10px;right:auto;left:50%;transform:translateX(-50%)}
 .desks.two .nm{white-space:normal;height:2.1em;line-height:1.05;display:grid;align-content:center;font-size:clamp(13px,3.6vw,15px)}
-.inv textarea{min-height:166px}
 .hero{padding-top:4px}.sign{--p:16px}
 .stage{padding:20px 12px 20px}
 .ways{grid-template-columns:1fr;gap:12px}
@@ -293,6 +342,9 @@ body[data-v=start] .ttl{visibility:hidden}
 @media(min-width:641px) and (max-width:940px){.board.many{grid-template-columns:1fr;gap:7px}
 .board.many .col{grid-template-columns:minmax(0,1.6fr) repeat(var(--r),minmax(0,1fr));grid-template-rows:minmax(44px,1fr);gap:6px}
 .board.many .col h3{min-height:0}}
+/* niski telefon: bez żetonów w pasku zostaje miejsce na odpowiedzi */
+@media(max-width:640px) and (max-height:640px){.pasek .chip{display:none}.phone{gap:8px;padding-bottom:10px}.phone .opt{min-height:50px}.tab .chip{height:28px}}
+@media(max-width:640px){.stake .small{padding-inline:12px}}
 /* niski ekran: laptop z paskami przeglądarki, telefon poziomo */
 @media(min-width:641px) and (max-height:660px){
 .bar{min-height:50px;padding-block:3px}
@@ -796,8 +848,8 @@ const FINALS = [
 ];
 
 /* ===================== USTAWIENIA STRONY ===================== */
-// Adres tej strony do zaproszeń. Strona sama go nie odczyta, więc jest wpisany na stałe.
-const LINK = location.protocol === 'https:' && !window.claude ? location.origin + location.pathname : 'https://claude.ai/artifact/ECnXfaBMLeWTjWCnX4nFFz';
+// Adres tej strony do zaproszeń, bez kodu gry na końcu.
+const LINK = location.href.replace(/[?#].*$/, '').replace(/index\.html$/, '');
 
 /* ===================== DROBIAZGI ===================== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -935,12 +987,12 @@ const SFX = {
   gong: () => graj([[330, .3], [262, .5]]),
   final: () => graj([[523, .15], [523, .1], [523, .1], [698, .4], [587, .15], [698, .15], [784, .6]], 'square', .05)
 };
-// Ekran nie powinien gasnąć w trakcie gry. Gdy strona nie dostaje na to zgody przeglądarki,
-// na telefonie pomaga niewidoczne, nieme wideo: póki jest odtwarzane, telefon się nie wygasza.
+// Ekran nie powinien gasnąć w trakcie gry. Gdy telefon nie zna na to zwykłego sposobu albo odmawia,
+// pomaga niewidoczne, nieme wideo: póki jest odtwarzane, telefon się nie wygasza.
 let blokada = null, wideo = null, kadry = 0;
 const dotyk = matchMedia('(pointer:coarse)').matches;
 function cicheWideo(tak) {
-  if (!dotyk) return;
+  if (!dotyk || (tak && navigator.userActivation?.hasBeenActive === false)) return;   // zgodę daje dopiero dotknięcie
   try {
     if (!tak) { wideo?.pause(); clearInterval(kadry); kadry = 0; return; }
     if (!wideo) {
@@ -955,11 +1007,11 @@ function cicheWideo(tak) {
   } catch {}
 }
 async function nieGas(tak) {
-  cicheWideo(tak);
   try {
-    if (!tak) { await blokada?.release(); blokada = null; }
-    else if ((!blokada || blokada.released) && document.featurePolicy?.allowsFeature('screen-wake-lock') !== false) blokada = await navigator.wakeLock?.request('screen') ?? null;
-  } catch {}
+    if (!tak) { cicheWideo(false); const b = blokada; blokada = null; await b?.release(); }
+    else if (!navigator.wakeLock) cicheWideo(true);
+    else if (!blokada || blokada.released) { blokada = await navigator.wakeLock.request('screen'); cicheWideo(false); }
+  } catch { if (tak && !document.hidden) cicheWideo(true); }
 }
 
 /* ===================== STAN I RYSOWANIE ===================== */
@@ -967,7 +1019,7 @@ const app = $('#app'), dlg = $('#dlg');
 let view = 'start';
 let G = null, cofka = [];                      // gra na jednym ekranie i historia do cofania
 let S = null;                                  // ustawienia gry na jednym ekranie
-let N = { za: 5, o: '', len: 1, mix: 0, wolno: 0 }; // ustawienia gry na telefonach
+let N = { za: 1, o: '', len: 1, mix: 0, wolno: 0 }; // ustawienia gry na telefonach
 let P = null, PL = null;                       // moja gra na telefonie i jej plan
 let J = null;                                  // zaproszenie, na które ktoś właśnie wszedł
 let stawka = { v: 100, min: 100, max: 500, c: 0 };
@@ -978,6 +1030,7 @@ function rysuj() {
   const id = document.activeElement?.id, klucz = view + (view === 'game' ? G.ph + (G.fin?.i ?? '') + (G.fin?.open ?? '') + (G.cur?.id ?? '') : view === 'tel' ? telKlucz : '');
   app.innerHTML = WIDOK[view]();
   const gra = view === 'game';
+  $('.ttl').textContent = view === 'tel' ? tytulTel() : 'Gramy va banque';
   $('#bBack').hidden = view === 'start';
   $('#bUndo').hidden = !gra; $('#bUndo').disabled = !cofka.length;
   $('#bMenu').hidden = !gra || G.ph === 'end';
@@ -985,7 +1038,7 @@ function rysuj() {
   if (klucz !== kluczWidoku) { kluczWidoku = klucz; scrollTo(0, 0); if (document.hasFocus()) app.focus({ preventScroll: true }); }
   else if (id && id !== 'app') document.getElementById(id)?.focus({ preventScroll: true });
 }
-function idz(v) { view = v; if (v !== 'game') stopCzas(); if (v !== 'game' && v !== 'tel') nieGas(false); rysuj(); }
+function idz(v) { view = v; if (v !== 'join') rozlacz(); if (v !== 'game') stopCzas(); if (v !== 'game' && v !== 'tel') nieGas(false); rysuj(); }
 
 /* ---------- czas: 20 żarówek, które gasną ---------- */
 const zarowki = () => `<div class="bulbs" id="bulbs" role="timer" aria-label="Czas na odpowiedź">${'<i></i>'.repeat(20)}</div>`;
@@ -1034,7 +1087,8 @@ function ustawStawke(v) {
 /* ---------- warianty odpowiedzi ---------- */
 const LIT = 'ABCD';
 // klasa(i) i dopisek(i) dostają numer wariantu z banku; 0 to dobra odpowiedź.
-const warianty = (id, ord, { klasa = () => '', dopisek = () => '', akcja = '' } = {}) => `<div class="opts">${ord.map((i, p) => {
+const warianty = (id, ord, { klasa = () => '', dopisek = () => '', akcja = '', tylko = () => true } = {}) => `<div class="opts">${ord.map((i, p) => {
+  if (!tylko(i)) return '';
   const k = klasa(i), srodek = `<i>${LIT[p]}</i><span>${esc(QS[id].o[i])}</span>${dopisek(i) ? `<span class="mk">${dopisek(i)}</span>` : ''}`;
   return akcja && k !== 'no' ? `<button class="opt ${k}" id="o${p}" data-a="${akcja}" data-i="${i}" data-p="${LIT[p].toLowerCase()}"${k === 'sel' ? ' aria-pressed="true"' : ''}>${srodek}</button>` : `<div class="opt ${k}">${srodek}</div>`;
 }).join('')}</div>`;
@@ -1047,21 +1101,21 @@ function vStart() {
   const g = store.get('game', null), t = store.get('tel', null);
   let wroc = '';
   if (g?.pl) wroc += `<button class="back" data-a="resume">Wróć do przerwanej gry: ${esc(g.pl.map(p => p.n).join(', '))}</button>`;
-  if (t?.code && plan(t.code) && tnow() < t.t0 + plan(t.code).total * 1000) wroc += `<button class="back" data-a="telresume">Wróć do gry ${esc(t.code)} (start ${kiedy(t.t0)})</button>`;
+  if (t?.code && plan(t.code) && tnow() < (t.t0 ?? plan(t.code).t0 + 6 * 36e5) + plan(t.code).total * 1000) wroc += `<button class="back" data-a="telresume">${t.t0 === null ? `Wróć do poczekalni, kod ${esc(t.code)}` : `Wróć do gry ${esc(t.code)} (start ${kiedy(t.t0)})`}</button>`;
   const ile = n => `${n} ${odm(n, 'pytanie', 'pytania', 'pytań')}`;
   return `<section class="hero"><div class="house sign"><div class="in"><h1>Gramy va banque</h1><p>Domowy teleturniej dla 2–8 osób: ${ile(ILE)}, ukryte premie i finał, w którym można postawić wszystko.</p></div></div>
 <div class="cast" aria-hidden="true">${[3, 0, 5, 1, 6].map((i, n) => `<span>${chip(i, n % 2 ? 0 : 1, true)}</span>`).join('')}</div></section>
 <section class="stage"><div class="ways">${wroc}
+<button class="way b" data-a="nowa" id="w2">${rysTel}<b>Każdy na swoim telefonie</b><span>Wysyłasz link i spotykacie się w poczekalni. Po każdym pytaniu widać punkty wszystkich.</span></button>
 <button class="way" data-a="setup" id="w1">${rysTV}<b>Gramy na jednym ekranie</b><span>Siedzicie razem przy telewizorze, laptopie albo jednym telefonie.</span></button>
-<button class="way b" data-a="nowa" id="w2">${rysTel}<b>Każdy na swoim telefonie</b><span>Wysyłasz link, a o umówionej godzinie wszyscy dostają te same pytania.</span></button>
-<form class="codef" data-f="kod"><label for="kod">Masz kod gry?</label><input type="text" id="kod" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="K7M2QX"><button class="alt small">Wejdź</button><p id="kodinfo" role="status" hidden></p></form></div></section>
+<form class="codef" data-f="kod"><label for="kod">Masz kod gry?</label><input type="text" id="kod" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="6 znaków"><button class="alt small">Wejdź</button><p id="kodinfo" role="status" hidden></p></form></div></section>
 <section class="band how"><div><h2>Jak się gra</h2><ol>${[
     ['Wybierz pole', 'Kategoria i stawka od 100 do 500. Im wyżej, tym trudniej.'],
     ['Odpowiedz, zanim zgasną żarówki', 'Dobra odpowiedź dodaje punkty, zła je zabiera.'],
     ['Przejmij pytanie', 'Gdy ktoś się pomyli, pole może przejąć każdy, kto zna odpowiedź.'],
     ['Zagraj va banque', 'Pod niektórymi polami kryje się premia. Stawiasz, ile chcesz, nawet wszystko.'],
     ['Wygraj w finale', 'Jedno pytanie dla wszystkich i stawka ustawiona w tajemnicy. Tu ostatni może wyprzedzić pierwszego.'],
-    ['Na swoich telefonach', 'Wszyscy odpowiadają na każde pytanie w tej samej chwili. Bez logowania i bez prowadzącego.']
+    ['Na swoich telefonach', 'Wszyscy odpowiadają na każde pytanie w tej samej chwili, a po nim widać punkty każdego. Bez logowania i bez prowadzącego.']
   ].map((x, i) => `<li>${chip([4, 1, 0, 5, 6, 7][i], i > 2 ? 1 : 0)}<p><b>${x[0]}</b>${x[1]}</p></li>`).join('')}</ol></div></section>
 <section class="band bank"><div><h2>${ile(ILE)}: ${BANK.length} kategorii i finał</h2><div class="g">${GROUPS.map((n, g) => `<div><h3>${n}</h3><ul>${BANK.filter(c => c.g === g).map(c => `<li><span>${c.n}</span><span>${c.q.length}</span></li>`).join('')}</ul></div>`).join('')}</div><p class="stan">W tym ${ile(FINALS.length)} na finał. Stan wiedzy: grudzień 2026.</p></div></section>`;
 }
@@ -1183,8 +1237,8 @@ const miejsca = l => { const s = [...l].sort((a, b) => b.s - a.s); return s.map(
 function podium(l) {
   const w = miejsca(l), t = w.slice(0, 3), h = ['clamp(84px,17vh,150px)', 'clamp(66px,12vh,105px)', 'clamp(52px,8vh,70px)'];
   const kol = t.length > 2 ? [1, 0, 2] : t.length > 1 ? [1, 0] : [0];
-  return `<div class="podium"${t.length < 3 ? ` style="grid-template-columns:repeat(${t.length},minmax(0,240px));justify-content:center"` : ''}>${kol.map(i => `<div>${chip(t[i].c, t[i].m === 1 ? 1 : 0)}<div class="st" style="--h:${h[t[i].m - 1]}">${t[i].m}</div><span class="nm">${esc(t[i].n)}</span><span class="pt">${num(t[i].s)}</span></div>`).join('')}</div>`
-    + (w.length > 3 ? `<ol class="rank">${w.slice(3).map(p => `<li><span class="no">${p.m}.</span>${chip(p.c)}<span class="nm">${esc(p.n)}</span><span class="pt">${num(p.s)}</span></li>`).join('')}</ol>` : '');
+  return `<div class="podium"${t.length < 3 ? ` style="grid-template-columns:repeat(${t.length},minmax(0,240px));justify-content:center"` : ''}>${kol.map(i => `<div>${chip(t[i].c, t[i].m === 1 ? 1 : 0)}<div class="st" style="--h:${h[t[i].m - 1]}">${t[i].m}</div><span class="nm${t[i].ja ? ' ja' : ''}">${esc(t[i].n)}</span><span class="pt">${num(t[i].s)}</span></div>`).join('')}</div>`
+    + (w.length > 3 ? `<ol class="rank">${w.slice(3).map(p => `<li${p.ja ? ' class="me"' : ''}><span class="no">${p.m}.</span>${chip(p.c)}<span class="nm">${esc(p.n)}</span><span class="pt">${num(p.s)}</span></li>`).join('')}</ol>` : '');
 }
 const konfetti = () => matchMedia('(prefers-reduced-motion:reduce)').matches ? '' : `<div class="conf" aria-hidden="true">${Array.from({ length: 46 }, () => { const r = Math.random; return `<i style="left:${(r() * 100).toFixed(1)}%;background:${CH[Math.floor(r() * 8)].k};--x:${Math.round(r() * 120 - 60)}px;--r:${Math.round(r() * 900 - 450)}deg;animation-duration:${(2.6 + r() * 2.6).toFixed(2)}s;animation-delay:${(r() * 1.4).toFixed(2)}s"></i>`; }).join('')}</div>`;
 function vKoniec() {
@@ -1193,8 +1247,8 @@ function vKoniec() {
 }
 
 /* ===================== GRA NA TELEFONACH ===================== */
-// Bez serwera: kod gry mówi, o której start i z jakiego ziarna losować.
-// Każdy telefon sam układa z niego te same pytania i prowadzi je według zegara.
+// Kod gry mówi, z jakiego ziarna losować, więc każdy telefon sam układa te same pytania
+// i prowadzi je według zegara. Siecią idą tylko imiona, punkty i znak startu.
 const ZNAKI = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 const DLUG = [{ k: 4, lv: [1, 3, 5] }, { k: 4, lv: [1, 2, 3, 4, 5] }, { k: 6, lv: [1, 2, 3, 4, 5] }];
 const MIKS = [
@@ -1205,12 +1259,14 @@ const MIKS = [
   { n: 'Na luzie', 4: [2, 2, 2, 2], 6: [2, 2, 2, 2, 2, 2] }
 ];
 const TEMPO = [20, 30];
-let przes = store.get('off', 0);                 // ręczna poprawka zegara w ms
+let przes = store.get('off', 0);                 // poprawka zegara telefonu względem serwera, w ms
 const tnow = () => Date.now() + przes;
-// 30 bitów: minuta startu 14, długość 2, miks 3, tempo 1, ziarno 6, suma kontrolna 4.
-function koduj({ min, len, mix, wolno, seed }) {
-  const p = (min % 16384) * 4096 + len * 1024 + mix * 128 + wolno * 64 + seed;
-  let n = p * 16 + mix32(p) % 16, s = '';
+// 30 bitów: minuta 14 (startu albo założenia gry), ustawienia 6, ziarno 6, suma kontrolna 4.
+// live: grę włącza ktoś z poczekalni; inaczej rusza sama o zapisanej minucie.
+const suma = p => mix32(p + 40503) % 16;
+function koduj({ min, len, mix, wolno, live, seed }) {
+  const p = (min % 16384) * 4096 + (((len * 5 + mix) * 2 + wolno) * 2 + live) * 64 + seed;
+  let n = p * 16 + suma(p), s = '';
   for (let i = 0; i < 6; i++) { s = ZNAKI[n % 32] + s; n = Math.floor(n / 32); }
   return s;
 }
@@ -1218,11 +1274,12 @@ function dekoduj(s) {
   s = String(s).toUpperCase().replace(/O/g, '0').replace(/[IL]/g, '1').replace(/[^0-9A-Z]/g, '');
   if (s.length !== 6) return null;
   let n = 0; for (const z of s) { const i = ZNAKI.indexOf(z); if (i < 0) return null; n = n * 32 + i; }
-  const p = Math.floor(n / 16), g = { code: s, raw: p, m14: Math.floor(p / 4096), len: Math.floor(p / 1024) % 4, mix: Math.floor(p / 128) % 8, wolno: Math.floor(p / 64) % 2, seed: p % 64 };
-  if (mix32(p) % 16 !== n % 16 || g.len > 2 || g.mix > 4) return null;
-  const teraz = Math.floor(tnow() / 60000);      // najbliższa taka minuta, najdalej 26 godzin naprzód
-  let min = teraz + (((g.m14 - teraz) % 16384) + 16384) % 16384;
-  if (min - teraz > 1560) min -= 16384;
+  const p = Math.floor(n / 16), u = Math.floor(p / 64) % 64;
+  if (suma(p) !== n % 16 || u > 59) return null;
+  const g = { code: s, raw: p, live: u % 2, wolno: (u >> 1) % 2, mix: (u >> 2) % 5, len: Math.floor(u / 20), seed: p % 64 };
+  const teraz = Math.floor(tnow() / 60000);      // najbliższa taka minuta: start najdalej za 26 godzin, założenie gry już było
+  let min = teraz + (((Math.floor(p / 4096) - teraz) % 16384) + 16384) % 16384;
+  if (min - teraz > (g.live ? 30 : 1560)) min -= 16384;
   g.t0 = min * 60000;
   return g;
 }
@@ -1245,15 +1302,14 @@ function plan(code) {
     dod('cat', i, q.fin ? 6 : q.vb ? 4 : 3);
     if (q.vb || q.fin) dod('bet', i, q.fin ? 20 : 12);
     q.od = t; dod('ask', i, q.fin ? T + 15 : T); q.po = t;
-    dod('show', i, q.fin ? 12 : 7);
+    dod('show', i, q.fin ? 12 : 10);
   });
   st.push({ k: 'end', i: -1, t, d: 1e9 });
   return plany[code] = { ...g, cats, qs, st, total: t };
 }
 // Najmniej powtórek: z 64 ziaren wybieramy to, którego pytań było najmniej.
 function najlepszeZiarno(g, byl, katy = new Set()) {
-  let naj = 0, wyn = 1e9;
-  const od = byl instanceof Set && !katy.size ? Math.floor(Math.random() * 64) : 0;
+  let naj = 0, wyn = 1e9; const od = Math.floor(Math.random() * 64);
   for (let j = 0; j < 64; j++) {
     const seed = (od + j) % 64, p = plan(koduj({ ...g, seed }));
     const w = p.qs.filter(q => byl.has(q.id)).length * 10 + p.cats.filter(k => katy.has(k)).length;
@@ -1261,128 +1317,311 @@ function najlepszeZiarno(g, byl, katy = new Set()) {
   }
   return naj;
 }
+const wGrze = () => P.t0 === null ? -1 : (tnow() - P.t0) / 1000;   // sekunda gry; przed startem ujemna
 function krok() {
-  const t = (tnow() - P.t0) / 1000;
+  if (P.t0 === null) return { k: 'lobby', i: -1, left: null, d: 1e9 };
+  const t = wGrze();
   if (t < 0) return { k: 'lobby', i: -1, left: -t, d: 1e9 };
   let s = PL.st[0]; for (const x of PL.st) if (x.t <= t) s = x; else break;
   return { ...s, left: s.t + s.d - t };
 }
 // Wynik liczony od nowa z odpowiedzi, więc zawsze się zgadza, także po odświeżeniu strony.
 function wynik() {
-  const t = (tnow() - P.t0) / 1000; let s = 0, ok = 0, zle = 0, naj = 0; const kr = [];
+  const t = wGrze(); let s = 0, ok = 0, zle = 0, naj = 0, nr = -1; const kr = [];
   PL.qs.forEach((q, i) => {
     const max = Math.max(s, 500), dom = q.fin ? Math.max(100, Math.round(max / 200) * 100) : q.val;
     const st = q.vb || q.fin ? clamp(P.bet[i] ?? dom, 100, max) : q.val, a = P.ans[i];
     let d = 0;
-    if (t >= q.po) { d = a === 0 ? st : a !== undefined ? -st : P.bet[i] !== undefined ? -st : 0; s += d; if (a === 0) { ok++; naj = Math.max(naj, d); } else if (a !== undefined) zle++; }
+    if (t >= q.po) { nr = i; d = a === 0 ? st : a !== undefined ? -st : P.bet[i] !== undefined ? -st : 0; s += d; if (a === 0) { ok++; naj = Math.max(naj, d); } else if (a !== undefined) zle++; }
     kr.push({ max, st, d });
   });
-  return { s, ok, zle, naj, kr };
+  return { s, ok, zle, naj, kr, nr };              // nr: ostatnie rozliczone pytanie
 }
 let telKlucz = '';
 function zapiszTel() { store.set('tel', P); }
 function telStawka(v) { const k = krok(); if (k.k === 'bet') { P.bet[k.i] = v; zapiszTel(); } }
 function wejdzTel(code, dane) {
   PL = plan(code); if (!PL) return;
-  P = { code, n: dane.n, c: dane.c, t0: dane.sam ? tnow() + 3000 : PL.t0, sam: !!dane.sam, ans: {}, bet: {}, inni: [] };
+  P = { code, id: dane.id ?? MOJE, n: dane.n, c: dane.c, t0: dane.sam ? tnow() + 3000 : K?.code === code ? K.t0 : PL.live ? null : PL.t0, sam: !!dane.sam, ans: {}, bet: {}, inni: dane.inni ?? [] };
   store.set('ja', { n: P.n, c: P.c }); zapiszTel(); doTel();
 }
 function doTel() {
-  view = 'tel'; telKlucz = ''; nieGas(true); ustawHash(P.sam ? '' : 'gra-' + P.code);
-  if (!P.sam) pokoj(); tyk();
+  view = 'tel'; telKlucz = ''; drugie = false; nieGas(true); ustawHash(P.sam ? '' : 'gra-' + P.code);
+  if (P.sam) rozlacz();
+  else { polacz(P.code); wszedl = Math.max(Date.now(), (K.gracze.get(P.id)?.w ?? 0) + 1); }
+  tyk();
 }
 function tyk() {
-  if (view !== 'tel' || !P) return;
+  if (view !== 'tel' || !P || drugie) return;
   const s = krok(), kl = s.k + s.i;
   if (kl !== telKlucz) {
     const pierwszy = !telKlucz; telKlucz = kl;
     if (s.k === 'bet') { const w = wynik().kr[s.i]; stawka = { v: w.st, min: 100, max: w.max, c: P.c }; }
     if (s.k === 'ask') { zuzyj(PL.qs[s.i].id); if (!pierwszy) SFX.pik(); }
-    if (s.k === 'cat' && PL.qs[s.i].vb || s.k === 'cat' && PL.qs[s.i].fin) SFX.vb();
+    if (s.k === 'cat' && (PL.qs[s.i].vb || PL.qs[s.i].fin)) SFX.vb();
     if (s.k === 'show' && !pierwszy) { const a = P.ans[s.i]; (a === 0 ? SFX.dobrze : a === undefined ? SFX.gong : SFX.zle)(); }
     if (s.k === 'end') { if (!pierwszy) SFX.final(); nieGas(false); }
-    ja(); rysuj();
+    if (pierwszy || s.k === 'show' || s.k === 'end') nadaj();
+    rysuj();
   }
   if (s.k === 'ask' || s.k === 'bet') swiec(s.left / s.d, s.left);
-  const o = $('#odlicz'); if (o) o.textContent = s.k === 'lobby' && s.left > 59.5 ? `${Math.floor(Math.ceil(s.left) / 60)}:${String(Math.ceil(s.left) % 60).padStart(2, '0')}` : Math.ceil(s.left);
-  const z = $('#zegar'); if (z) z.textContent = new Date(tnow()).toLocaleTimeString('pl-PL');
+  const o = $('#odlicz'); if (o && s.left !== null) o.textContent = s.k === 'lobby' && s.left > 59.5 ? `${Math.floor(Math.ceil(s.left) / 60)}:${String(Math.ceil(s.left) % 60).padStart(2, '0')}` : Math.ceil(s.left);
+  if (s.k === 'lobby' && bezSieci() !== bylBrak) odswiez();
 }
 setInterval(tyk, 200);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (view === 'tel' || view === 'game') nieGas(true); tyk(); } });
 
-/* ---------- na żywo, tylko gdy platforma na to pozwala ---------- */
-let room = null, pok = null, pokKod = '', obecni = [];
-async function pokoj() {
-  if (!room || pokKod === P.code) return;
-  pokKod = P.code; const kod = P.code;
-  try {
-    await pok?.leave(); pok = null; obecni = [];
-    const r = await room.join('g-' + kod.toLowerCase());
-    if (P?.code !== kod) { r.leave(); return; }
-    pok = r; r.onPeers(({ peers }) => { obecni = peers.filter(x => x.kind === 'viewer' && typeof x.presence.n === 'string'); odswiezObecnych(); }, () => { obecni = []; odswiezObecnych(); });
-    ja();
-  } catch { pok = null; }
+/* ---------- wspólna poczekalnia i punkty na żywo ---------- */
+// Dwa publiczne serwery wiadomości (ntfy) pracują równolegle, trzeci jest w rezerwie, bo ma niski dzienny limit.
+// Serwery widzą tylko zaszyfrowany tekst. Klucz i nazwa kanału powstają z kodu gry,
+// a kod stoi w linku po znaku #, czyli w części, której przeglądarka nikomu nie wysyła.
+const SERWERY = ['https://ntfy.hostux.net', 'https://ntfy.adminforge.de', 'https://ntfy.sh'];
+const losowe = n => [...crypto.getRandomValues(new Uint8Array(n))].map(x => (x % 36).toString(36)).join('');
+const spij = ms => new Promise(k => setTimeout(k, ms));
+let MOJE = store.get('id', null); if (!MOJE) { MOJE = losowe(10); store.set('id', MOJE); }   // ten sam telefon = ta sama osoba
+let K = null;                    // połączenie z jedną grą: gracze, rozkazy startu, serwery
+let wszedl = 0, nrW = 0;         // kiedy ta strona weszła do gry i ile wiadomości wysłała
+let drugie = false;              // tę samą grę otwarto później w innym oknie
+let bylBrak = false;
+
+function polacz(code) {
+  if (K?.code === code) return;
+  rozlacz();
+  const p = plan(code), k = K = { code, t0: p.live ? null : p.t0, kto: '', gracze: new Map(), starty: [], nowa: null, echo: 0, klucz: null, kanal: '', pa: null, od: Date.now(), s: SERWERY.map(u => ({ u, ok: false, slych: 0, last: '' })) };
+  (async () => {
+    const skrot = async t => new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t + code)));
+    k.kanal = 'vb' + [...await skrot('va banque, kanał ')].slice(0, 12).map(x => x.toString(16).padStart(2, '0')).join('');
+    k.klucz = await crypto.subtle.importKey('raw', await skrot('va banque, klucz '), 'AES-GCM', false, ['encrypt', 'decrypt']);
+    if (K !== k) return;
+    k.s.forEach(s => sluchaj(k, s)); nadaj();
+  })().catch(() => {});                           // bardzo stara przeglądarka: gra działa, tylko bez wspólnej tabeli
 }
-function ja() { if (!pok || !P) return; const w = wynik(); pok.presence({ n: P.n.slice(0, 14), c: P.c, s: w.s, ok: w.ok }).catch(() => {}); }
-const osoby = () => obecni.map(x => ({ n: x.presence.n.slice(0, 14), c: clamp(Math.floor(Number(x.presence.c)) || 0, 0, 7), s: clamp(Math.round(Number(x.presence.s)) || 0, -99999, 999999), ja: x.sameTab }));
-const vObecni = () => {
-  const l = osoby(); if (l.length < 2) return '';
-  return `<ol class="rank">${miejsca(l).map(p => `<li class="${p.ja ? 'me' : ''}"><span class="no">${telKlucz.startsWith('lobby') ? '' : p.m + '.'}</span>${chip(p.c)}<span class="nm">${esc(p.n)}${p.ja ? ' (Ty)' : ''}</span><span class="pt">${telKlucz.startsWith('lobby') ? '' : num(p.s)}</span></li>`).join('')}</ol>`;
-};
-function odswiezObecnych() { const e = $('#obecni'); if (e) e.innerHTML = vObecni(); }
+function rozlacz() { K?.s.forEach(s => { s.es?.close(); clearTimeout(s.tm); }); K = null; }
+function sluchaj(k, s) {
+  if (K !== k || !k.klucz) return;
+  s.es?.close(); clearTimeout(s.tm); s.slych = Date.now();
+  const es = s.es = new EventSource(`${s.u}/${k.kanal}/sse`);
+  es.onopen = e => { if (e.data !== undefined) return;   // ntfy wysyła jeszcze własny komunikat o tej samej nazwie
+    s.ok = true; s.slych = Date.now(); historia(k, s, s.last || 'all'); odswiez(); };
+  es.onmessage = e => { s.slych = Date.now(); try { const m = JSON.parse(e.data); s.last = m.id; odbierz(k, m.message); } catch {} };
+  es.addEventListener('keepalive', () => { s.slych = Date.now(); });
+  es.onerror = () => { s.ok = false; if (es.readyState === 2) s.tm = setTimeout(sluchaj, 4000 + Math.random() * 3000, k, s); };
+}
+// Wszystko, co wysłano, zanim telefon się połączył albo gdy spał.
+async function historia(k, s, od) {
+  try {
+    const r = await fetch(`${s.u}/${k.kanal}/json?poll=1&since=${od}`); if (!r.ok) return;
+    for (const l of (await r.text()).split('\n')) if (l) { const m = JSON.parse(l); if (m.event === 'message') { s.last = m.id; await odbierz(k, m.message); } }
+  } catch {}
+}
+async function szyfruj(k, m) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const c = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, k.klucz, new TextEncoder().encode(JSON.stringify(m)));
+  return btoa(String.fromCharCode(...iv, ...new Uint8Array(c)));
+}
+async function odbierz(k, txt) {
+  let m;
+  try { const b = Uint8Array.from(atob(txt), z => z.charCodeAt(0)); m = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k.klucz, b.slice(12)))); } catch { return; }
+  if (K !== k || !m || typeof m !== 'object') return;
+  if (m.i === P?.id && m.w === wszedl) k.echo = Math.max(k.echo, m.j);
+  przyjmij(k, m);
+}
+async function poslij(k, s, txt) {
+  const a = Date.now(), c = new AbortController(), t = setTimeout(() => c.abort(), 7000);
+  try {
+    const r = await fetch(`${s.u}/${k.kanal}`, { method: 'POST', body: txt, signal: c.signal }); if (!r.ok) return false;
+    zegar(a, (await r.json()).time, Date.now()); return true;
+  } catch { return false; } finally { clearTimeout(t); }
+}
+async function wyslij(k, m) {
+  if (!k.klucz) return;                           // klucz jeszcze powstaje; polacz() wyśle stan zaraz potem
+  const txt = await szyfruj(k, m), gl = k.s.slice(0, 2);
+  // Przy ponad 5 osobach punkty idą na zmianę jednym z serwerów, żeby nie przekroczyć limitu dla jednego Wi-Fi.
+  let cele = m.r === 'g' && m.q >= 0 && k.gracze.size > 5 ? [gl[(m.q + m.c) % 2]] : gl;
+  for (let i = 0; i < 4; i++, cele = k.s) {
+    if ((await Promise.all(cele.map(s => poslij(k, s, txt)))).some(Boolean)) break;
+    if (i) await spij(1500 * i);
+    if (K !== k || (m.r === 'g' && m.j !== nrW)) break;     // w międzyczasie poszedł nowszy stan
+  }
+  if (m.r === 'g' && !m.x && !m.z && K === k) k.pa = await szyfruj(k, { ...m, j: m.j + .5, x: 1 });   // gotowe pożegnanie, gdyby ktoś zamknął stronę
+}
+// Zegar poprawiamy tylko wtedy, gdy na pewno się myli. Serwer podaje pełne sekundy, więc każda
+// wysyłka daje przedział, w którym mieści się różnica; kolejne przedziały ją zawężają.
+let odch = null;
+function zegar(a, T, b) {
+  let lo = a - (T + 1) * 1000, hi = b - T * 1000; if (!(lo < hi)) return;
+  if (odch && Math.max(lo, odch[0]) < Math.min(hi, odch[1])) { lo = Math.max(lo, odch[0]); hi = Math.min(hi, odch[1]); }
+  odch = [lo, hi];
+  const n = lo > 0 || hi < 0 ? -Math.round((lo + hi) / 2) : 0;
+  if (Math.abs(n - przes) > 300) { przes = n; store.set('off', n); tyk(); }
+}
+const cal = (v, a, b) => clamp(Math.round(Number(v)) || 0, a, b);
+const napis = v => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, 14) || 'Gracz';
+// Jedyne miejsce, przez które wchodzą dane od innych: wszystko jest tu przycięte i sprawdzone.
+function przyjmij(k, m) {
+  if (m.r === 'g') {                              // stan gracza
+    const g = { i: String(m.i), w: Number(m.w) || 0, j: Number(m.j) || 0, n: napis(m.n), c: cal(m.c, 0, 7), s: cal(m.s, -99999, 999999), q: cal(m.q, -1, 60), d: cal(m.d, -99999, 999999), x: !!m.x, z: !!m.z };
+    const b = k.gracze.get(g.i);
+    if (!/^[a-z0-9]{4,20}$/.test(g.i) || (b ? g.w < b.w || (g.w === b.w && g.j <= b.j) : k.gracze.size >= 40)) return;
+    k.gracze.set(g.i, g);
+    if (view === 'tel' && !drugie && g.i === P.id && g.w > wszedl) { drugie = true; rysuj(); return; }
+  } else if (m.r === 's') {                       // start albo jego odwołanie
+    const r = { v: cal(m.v, 0, 1e14), t0: cal(m.t0, 0, 1e14), n: napis(m.n) };
+    if (k.starty.length > 60 || k.starty.some(x => x.v === r.v && x.t0 === r.t0) || (r.t0 && !(r.t0 > r.v && r.t0 < r.v + 60000))) return;
+    k.starty.push(r); k.starty.sort((a, b) => a.v - b.v || a.t0 - b.t0); ustalStart(k);
+  } else if (m.r === 'n') {                       // ktoś założył rewanż; liczy się najwcześniejszy
+    const v = cal(m.v, 0, 1e14), p = plan(String(m.code));
+    if (p?.live && (!k.nowa || v < k.nowa.v)) k.nowa = { v, code: p.code, n: napis(m.n) };
+  }
+  odswiez();
+}
+// Rozkazy po kolei. Wysłane po rozpoczęciu gry już się nie liczą, więc na każdym telefonie wychodzi to samo.
+function ustalStart(k) {
+  const p = plan(k.code), baza = p.live ? null : p.t0; let t0 = baza, kto = '';
+  for (const r of k.starty) if (t0 === null || r.v < t0) { t0 = r.t0 || baza; kto = r.t0 ? r.n : ''; }
+  k.t0 = t0; k.kto = kto;
+  if (view === 'tel' && P.code === k.code && P.t0 !== t0) { P.t0 = t0; zapiszTel(); tyk(); }
+}
+function rozkaz(t0) { const m = { r: 's', v: Math.round(tnow()), t0, n: P.n }; przyjmij(K, m); wyslij(K, m); }
+function nadaj(dod) {
+  if (!K || view !== 'tel' || P.sam || drugie || K.code !== P.code) return;
+  const w = wynik(), m = { r: 'g', i: P.id, w: wszedl, j: ++nrW, n: P.n, c: P.c, s: w.s, q: w.nr, d: w.nr < 0 ? 0 : w.kr[w.nr].d, ...dod };
+  const k = K, j = nrW; przyjmij(k, m); wyslij(k, m);
+  // Własna wiadomość powinna zaraz wrócić. Gdy nie wraca, połączenie na żywo jest martwe: dociągam historię i łączę się od nowa.
+  setTimeout(() => { if (K === k && k.klucz && nrW === j && k.echo < j) k.s.forEach(s => { historia(k, s, s.last || 'all'); if (s.ok) sluchaj(k, s); }); }, 4500);
+}
+const bezSieci = () => !!K && !K.s.some(s => s.ok) && Date.now() - K.od > 6000;
+// Serwer daje znak życia co 45 s; po dłuższej ciszy łączymy się od nowa.
+setInterval(() => K?.s.forEach(s => { if (s.ok && Date.now() - s.slych > 75000) sluchaj(K, s); }), 5000);
+let ukryta = 0;
+function wroc() { if (K && Date.now() - ukryta > 4000) K.s.forEach(s => sluchaj(K, s)); }
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { ukryta = Date.now(); return; }
+  wroc(); if (view === 'tel' || view === 'game') nieGas(true); tyk();
+});
+addEventListener('online', wroc);
+addEventListener('pagehide', () => { if (K?.pa && view === 'tel' && !drugie) try { K.s.slice(0, 2).forEach(s => navigator.sendBeacon(`${s.u}/${K.kanal}`, K.pa)); } catch {} });
+addEventListener('pageshow', e => { if (e.persisted) { wroc(); nadaj(); } });
+
+// Kogo pokazać: kto wyszedł z poczekalni albo ani razu nie zagrał, tego nie ma na liście.
+function osoby() {
+  if (!K || !P || P.sam) return [];
+  const nr = wynik().nr;
+  return [...K.gracze.values()].filter(g => g.i === P.id || (g.q >= 0 ? true : !g.x && nr < 2)).map(g => ({ n: g.n, c: g.c, s: g.s, d: g.q >= nr ? g.d : null, ja: g.i === P.id, poza: g.i !== P.id && (g.x || g.q < nr - 1), z: g.z }));
+}
+const razem = () => osoby().length > 1;
+const ty = p => p.ja ? ' <small>(Ty)</small>' : '';
+const vSala = l => `<ul class="sala${l.length > 6 ? ' duzo' : ''}">${l.map(p => `<li class="${p.ja ? 'me' : ''}">${chip(p.c, 1)}<span class="nm">${esc(p.n)}</span></li>`).join('')}</ul>`;
+const vTabela = () => `<ol class="tab">${miejsca(osoby()).map(p => `<li class="${p.ja ? 'me' : ''}${p.poza ? ' poza' : ''}"><span class="no">${p.m}.</span>${chip(p.c, p.d > 0 ? 1 : p.d < 0 ? 2 : 0)}<span class="nm">${esc(p.n)}${ty(p)}</span><span class="dl ${p.d > 0 ? 'y' : p.d < 0 ? 'n' : ''}">${p.d === null ? '…' : p.d ? plus(p.d) : '0'}</span><span class="pt${p.s < 0 ? ' neg' : ''}">${num(p.s)}</span></li>`).join('')}</ol>`;
+function vPasek() {
+  const l = miejsca(osoby()), n = l.length;
+  if (n < 2) return `<div class="meline">${chip(P.c)}<span class="nm">${esc(P.n)}</span><span class="pt">${num(wynik().s)}</span></div>`;
+  return `<ol class="pasek${n > 5 ? ' duzo' : ''}" style="--n:${n > 5 ? Math.min(5, Math.ceil(n / 2)) : n}">${l.map(p => `<li class="${p.ja ? 'me' : ''}${p.poza ? ' poza' : ''}">${chip(p.c)}<span class="nm">${esc(p.n)}</span><span class="pt${p.s < 0 ? ' neg' : ''}">${num(p.s)}</span></li>`).join('')}</ol>`;
+}
+function vPodium() {
+  const l = osoby(), brak = l.filter(p => p.d === null && !p.poza).map(p => esc(p.n));
+  return podium(l) + (brak.length ? `<p class="note">Czekamy jeszcze na wynik: ${brak.join(', ')}.</p>` : '');
+}
+function vRewanz() {
+  if (P.sam) return '<div class="row"><button class="go" data-a="nowa">Nowa gra</button></div>';
+  if (!razem()) return `<div class="row"><button class="go" data-a="telrewanz" id="telrewanz">Rewanż o ${hm(rewanz().t0)}</button><button class="alt" data-a="nowa">Inna gra</button></div><p class="note">Kto dotknie „Rewanż”, trafi do tej samej, nowej gry. Nie trzeba wysyłać linku.</p>`;
+  const cz = osoby().filter(p => p.z && !p.ja).map(p => esc(p.n));
+  return `<div class="row"><button class="go" data-a="telrewanz" id="telrewanz">Rewanż, nowe pytania</button><button class="alt" data-a="nowa">Inna gra</button></div><p class="note">${cz.length ? `Na rewanż ${cz.length > 1 ? 'czekają' : 'czeka'} już: <b>${cz.join(', ')}</b>.` : 'Kto dotknie „Rewanż”, trafi do nowej poczekalni. Nie trzeba wysyłać linku.'}</p>`;
+}
+// Po każdej wiadomości odświeżamy tylko listy graczy, reszta ekranu stoi w miejscu.
+const CZESCI = { poczek: vPoczekalnia, tab: vTabela, pasek: vPasek, podium: vPodium, rew: vRewanz };
+function odswiez() {
+  if (view === 'join') { if (stanGry().k !== joinStan) rysuj(); else { dobierzPostac(); const e = $('#ktojest'); if (e) e.innerHTML = vKtoJest(); } return; }
+  if (view !== 'tel' || drugie) return;
+  const id = document.activeElement?.id; bylBrak = bezSieci();
+  for (const c in CZESCI) { const e = document.getElementById(c); if (e) e.innerHTML = CZESCI[c](); }
+  if (id && document.activeElement?.id !== id) document.getElementById(id)?.focus({ preventScroll: true });
+  if (telKlucz.startsWith('lobby')) tyk();
+}
 
 /* ---------- widoki na telefon ---------- */
 const poleJa = (n, c) => `<ul class="names"><li><button class="face" id="mojz" data-a="mojz" aria-label="Zmień postać: ${CH[c].n}">${chip(c)}</button><input type="text" id="mojn" maxlength="14" value="${esc(n)}" placeholder="Twoje imię" aria-label="Twoje imię" autocomplete="nickname"></li></ul>`;
 const JA = store.get('ja', { n: '', c: Math.floor(Math.random() * 8) });
+const zajete = () => new Set(K ? [...K.gracze.values()].filter(g => !g.x && g.i !== MOJE).map(g => g.c) : []);
+// Postać, którą ktoś już ma, zamieniamy na wolną.
+function dobierzPostac() {
+  const z = zajete(); if (!z.has(JA.c)) return;
+  const c = [0, 1, 2, 3, 4, 5, 6, 7].find(x => !z.has(x)); if (c === undefined) return;
+  JA.c = c; const b = $('#mojz'); if (b) { b.innerHTML = chip(c); b.setAttribute('aria-label', 'Zmień postać: ' + CH[c].n); }
+}
 function vNowa() {
-  const d = DLUG[N.len], opis = i => { const x = DLUG[i], n = x.k * x.lv.length, s = 6 + n * (10 + TEMPO[N.wolno]) + 26 + 53 + TEMPO[N.wolno]; return `${n} pytań, około ${Math.round(s / 60)} minut`; };
-  return `<div class="sheet"><h1>Gra na telefonach</h1><p class="hint">Ustalasz godzinę i wysyłasz zaproszenie. Równo o tej godzinie wszystkim włączą się te same pytania.</p>
+  const opis = i => { const p = plan(koduj({ min: 0, len: i, mix: 0, wolno: N.wolno, live: 1, seed: 0 })); return `${p.qs.length - 1} pytań, około ${Math.round(p.total / 60)} minut`; };
+  return `<div class="sheet"><h1>Gra na telefonach</h1><p class="hint">Wysyłasz link, wszyscy spotykacie się w poczekalni. Pytania są dla każdego te same i w tej samej chwili, a po każdym widać punkty wszystkich.</p>
 <h2>Ty</h2>${poleJa(JA.n, JA.c)}
-<h2>Start</h2>${grupa('Start', 'za', N.za, [[2, 'Za 2 minuty'], [5, 'Za 5 minut'], [10, 'Za 10 minut'], [-1, 'O godzinie…'], [0, 'Teraz, gram bez innych']])}${N.za === -1 ? `<div style="margin-top:10px;max-width:180px"><input type="time" id="godz" value="${N.o}" aria-label="Godzina startu"></div>` : ''}
+<h2>Start</h2>${grupa('Start', 'za', N.za, [[1, 'Gdy wszyscy wejdą'], [-1, 'O ustalonej godzinie'], [0, 'Teraz, gram bez innych']])}${N.za === -1 ? `<div style="margin-top:10px;max-width:180px"><input type="time" id="godz" value="${N.o}" aria-label="Godzina startu"></div>` : ''}
 <h2>Długość</h2>${grupa('Długość', 'len', N.len, [0, 1, 2].map(i => [i, opis(i)]))}
 <h2>Pytania</h2>${grupa('Pytania', 'mix', N.mix, MIKS.map((m, i) => [i, m.n]))}
 <h2>Czas na odpowiedź</h2>${grupa('Czas na odpowiedź', 'wolno', N.wolno, [[0, '20 s'], [1, '30 s']])}
 <p id="nowainfo" role="alert" class="blad" hidden></p>
 <div class="foot"><button class="go" data-a="utworz" id="utworz">${N.za === 0 ? 'Zagraj' : 'Utwórz grę'}</button><button class="alt" data-a="home">Wróć</button></div></div>`;
 }
-function vJoin() {
-  const p = plan(J), koniec = tnow() > p.t0 + p.total * 1000, trwa = !koniec && tnow() > p.t0;
-  return `<div class="sheet"><h1>${koniec ? 'Ta gra już się skończyła' : 'Zapraszamy do gry'}</h1>
-<p class="lead">${koniec ? `Zaczęła się ${kiedy(p.t0)}. Możesz teraz zagrać bez innych na tych samych pytaniach i porównać wynik.` : trwa ? 'Gra już trwa. Wejdź, dołączysz od bieżącego pytania.' : `Start ${kiedy(p.t0)}. Wszyscy dostaną te same pytania w tej samej chwili.`}</p>
-<p class="hint" style="margin-top:8px">${MIKS[p.mix].n}, ${p.qs.length - 1} pytań i finał, około ${Math.round(p.total / 60)} minut.</p>
-<h2>Ty</h2>${poleJa(JA.n, JA.c)}<p id="nowainfo" role="alert" class="blad" hidden></p>
-<div class="foot"><button class="go" data-a="wejdz" id="wejdz">${koniec ? 'Zagraj teraz' : 'Wchodzę do gry'}</button><button class="alt" data-a="home">Strona główna</button></div></div>`;
+let joinStan = '';
+function stanGry() {
+  const p = plan(J), t0 = K?.code === J ? K.t0 : p.live ? null : p.t0, t = t0 === null ? -1 : (tnow() - t0) / 1000;
+  return { p, t0, k: t > p.total ? 'koniec' : t > 0 ? 'trwa' : 'przed' };
 }
-const zaproszenie = () => `Gramy va banque! Domowy teleturniej, start ${dzien(P.t0)} o ${hm(P.t0)}.\n${LINK ? `Wejdź: ${LINK}#gra-${P.code}\n` : ''}Kod gry: ${P.code}`;
+const vKtoJest = () => { const l = K ? [...K.gracze.values()].filter(g => !g.x && g.i !== MOJE) : []; return l.length ? `<h2>${joinStan === 'koniec' ? 'Grali' : 'Już są'}</h2>${joinStan === 'koniec' ? `<ol class="tab">${miejsca(l).map(p => `<li><span class="no">${p.m}.</span>${chip(p.c)}<span class="nm">${esc(p.n)}</span><span class="dl"></span><span class="pt">${num(p.s)}</span></li>`).join('')}</ol>` : vSala(l)}` : ''; };
+function vJoin() {
+  const { p, t0, k } = stanGry(); joinStan = k; dobierzPostac();
+  return `<div class="sheet"><h1>${k === 'koniec' ? 'Ta gra już się skończyła' : 'Zapraszamy do gry'}</h1>
+<p class="lead">${k === 'koniec' ? `Zaczęła się ${kiedy(t0)}. Możesz teraz zagrać bez innych na tych samych pytaniach i porównać wynik.` : k === 'trwa' ? 'Gra już trwa. Wejdź, dołączysz od bieżącego pytania.' : p.live ? 'Wpisz imię i wejdź do poczekalni. Gra ruszy, gdy będą wszyscy.' : `Start ${kiedy(p.t0)}. Wszyscy dostaną te same pytania w tej samej chwili.`}</p>
+<p class="hint" style="margin-top:8px">${MIKS[p.mix].n}, ${p.qs.length - 1} pytań i finał, około ${Math.round(p.total / 60)} minut. Punkty wszystkich widać po każdym pytaniu.</p>
+<h2>Ty</h2>${poleJa(JA.n, JA.c)}<p id="nowainfo" role="alert" class="blad" hidden></p>
+<div class="foot"><button class="go" data-a="wejdz" id="wejdz">${k === 'koniec' ? 'Zagraj teraz' : 'Wchodzę do gry'}</button><button class="alt" data-a="home">Strona główna</button></div>
+<div id="ktojest">${vKtoJest()}</div></div>`;
+}
+const link = () => `${LINK}#gra-${P.code}`;
+const zaproszenie = () => `Gramy va banque! Domowy teleturniej${PL.live ? '' : `, start ${dzien(PL.t0)} o ${hm(PL.t0)}`}.\nWejdź i wpisz imię: ${link()}\nKod gry: ${P.code}`;
+const zeWysylka = () => dotyk && !!navigator.share;
+function vPoczekalnia() {
+  const l = osoby(), n = l.length, sam = n < 2, brak = bezSieci(), wlacza = P.t0 !== null && K.kto;
+  if (wlacza) return `<p class="lead">${K.kto === P.n ? 'Włączasz grę' : `<b>${esc(K.kto)}</b> włącza grę`}. Start za</p><p class="clock" id="odlicz"></p>${vSala(l)}<button class="alt" data-a="stopstart" id="stopstart">Stop, czekamy jeszcze</button>`;
+  const zapros = kl => `<button class="${kl}" data-a="${zeWysylka() ? 'wyslijzap' : 'kopiuj'}" id="zapros">${zeWysylka() ? 'Wyślij zaproszenie' : 'Skopiuj zaproszenie'}</button>`;
+  return `${PL.live ? '<p class="big tytul">Poczekalnia</p>' : `<p class="lead">Start ${kiedy(PL.t0)}, za</p><p class="clock" id="odlicz"></p>`}
+${brak ? `<p class="blad" role="status">Nie mogę połączyć się z poczekalnią. ${PL.live ? 'Sprawdź internet, próbuję dalej.' : 'Gra i tak ruszy o czasie, ale nie zobaczysz innych. Próbuję dalej.'}</p>` : ''}${vSala(l)}
+<p class="lead">${sam ? 'Na razie nie ma nikogo więcej. Wyślij zaproszenie, a każdy, kto wejdzie, pojawi się tutaj.' : `${n < 5 && n > 1 ? 'Są' : 'Jest'} ${n} ${odm(n, 'osoba', 'osoby', 'osób')}. ${PL.live ? 'Gdy będą wszyscy, dotknij „Zaczynamy”.' : 'Gra ruszy sama.'}`}</p>
+${sam ? zapros('go') : `<button class="go" data-a="wlacz" id="wlacz">${PL.live ? 'Zaczynamy' : 'Zaczynamy już teraz'}</button>${zapros('alt small')}`}
+<p class="note">Kod gry: <b class="kod">${P.code}</b></p>
+<p class="note">Nie zamykaj tej strony. Gdy ekran zgaśnie, odblokuj telefon i grasz dalej.</p>`;
+}
+const tytulTel = () => { const s = P && !drugie ? krok() : { i: -1 }, q = PL?.qs[s.i]; return !q ? 'Gramy va banque' : q.fin ? 'Finał' : `Pytanie ${s.i + 1} z ${PL.qs.length - 1}`; };
 function vTel() {
-  const s = krok(), q = PL.qs[s.i], Q = q && QS[q.id], w = wynik(), a = P.ans[s.i], n = PL.qs.length;
-  const pasek = `<div class="meline">${chip(P.c, s.k === 'show' ? (a === 0 ? 1 : a === undefined ? 0 : 2) : 0)}<span class="nm">${esc(P.n)}</span>${q ? `<span class="ct">${q.fin ? 'Finał' : `${s.i + 1} z ${n - 1}`}</span>` : ''}<span class="pt">${num(w.s)}</span></div>`;
   const tel = x => `<div class="phone">${x}</div>`;
+  if (drugie) return tel(rama('<p class="big tytul">Grasz w innym oknie</p><p class="lead">Ta gra jest otwarta drugi raz: w innej karcie albo na innym telefonie. Tam liczą się Twoje odpowiedzi.</p><button class="go" data-a="tutaj">Chcę grać tutaj</button>', 'splash'));
+  const s = krok(), q = PL.qs[s.i], Q = q && QS[q.id], w = wynik(), a = P.ans[s.i], n = PL.qs.length, my = razem();
+  const pasek = `<div id="pasek">${vPasek()}</div>`;
   const pomin = P.sam && ['cat', 'bet', 'ask', 'show'].includes(s.k) ? `<div class="row"><button class="alt small" data-a="pomin">${s.k === 'bet' ? 'Gram o tyle' : 'Dalej'}</button></div>` : '';
-  if (s.k === 'lobby') return tel(rama(P.sam ? `<p class="big pop" id="odlicz"></p><p class="lead">Zaraz zaczynamy.</p>` : `<p class="lead">Start ${kiedy(P.t0)}, za</p><p class="clock" id="odlicz"></p><p class="note">Zostaw tę stronę otwartą, gra włączy się sama. Gdyby ekran zgasł, odblokuj telefon i grasz dalej.</p>
-<div class="inv"><label for="zap">Zaproszenie dla reszty</label><textarea id="zap" readonly rows="3">${esc(zaproszenie())}</textarea><button class="go" data-a="kopiuj" id="kopiuj">Skopiuj zaproszenie</button></div>
-<div id="obecni">${vObecni()}</div>
-<p class="note">Innych graczy możesz tu nie widzieć, ale w tej samej chwili dostaną te same pytania. Wyniki porównacie na końcu.</p>`, 'splash') + `<details class="zeg"><summary>Porównajcie zegary: <b id="zegar"></b></summary><p>Na wszystkich telefonach powinna być ta sama godzina, co do sekundy. Jeśli u Ciebie jest inaczej, popraw:</p><div class="row"><button class="alt small" data-a="zegar" data-v="-1000">1 s wcześniej</button><button class="alt small" data-a="zegar" data-v="1000">1 s później</button></div></details>` + pasek);
+  if (s.k === 'lobby') return tel(P.sam ? rama('<p class="big pop" id="odlicz"></p><p class="lead">Zaraz zaczynamy.</p>', 'splash') : rama(`<div id="poczek">${vPoczekalnia()}</div><textarea id="zap" readonly rows="4" aria-label="Zaproszenie" hidden>${esc(zaproszenie())}</textarea>`, 'splash'));
   if (s.k === 'intro') return tel(rama(`<p class="big pop">Zaczynamy!</p><p class="lead">${n - 1} pytań i finał. Odpowiedź możesz zmieniać, dopóki świecą się żarówki.</p><p class="clock" id="odlicz"></p>`, 'splash') + pasek);
   if (s.k === 'cat') return tel(rama(q.fin ? `<p class="big pop">Finał</p><p class="lead">Dziedzina: <b>${Q.cat}</b></p>` : q.vb ? `<p class="big pop">Va banque!</p><p class="lead">${Q.cat}</p>` : `<p class="big pop">${Q.cat}</p><p class="res zl">za ${q.val}</p>`, 'splash') + pomin + pasek);
   if (s.k === 'bet') return tel(rama(`<p class="cat">${q.fin ? 'Finał: ' : 'Va banque: '}${Q.cat}</p>${zarowki()}<p class="lead">Ile stawiasz? Możesz od 100 do ${stawka.max}.</p>${vStawka()}<p class="note">Po ustawieniu stawki brak odpowiedzi też ją zabiera.</p>`, 'splash') + pomin + pasek);
   if (s.k === 'ask') return tel(rama(`<p class="cat">${q.fin ? `Finał o ${w.kr[s.i].st}` : `${Q.cat} ${q.vb ? 'va banque o ' + w.kr[s.i].st : 'za ' + q.val}`}</p>${zarowki()}<p class="qt">${esc(Q.q)}</p>${warianty(q.id, q.ord, { akcja: 'telodp', klasa: i => i === a ? 'sel' : '' })}`) + pomin + pasek);
-  if (s.k === 'show') { const d = w.kr[s.i].d; return tel(rama(`<p class="qt">${esc(Q.q)}</p>${warianty(q.id, q.ord, { klasa: i => i === 0 ? 'good' : i === a ? 'no' : 'fade', dopisek: i => i === a ? 'Twoja' : '' })}<p class="res ${d > 0 ? 'y' : d < 0 ? 'n' : ''}">${a === undefined ? (d ? `Bez odpowiedzi ${plus(d)}` : 'Bez odpowiedzi') : plus(d)}</p>${Q.n ? `<p class="note">${esc(Q.n)}</p>` : ''}`) + pomin + pasek); }
+  if (s.k === 'show') {
+    const d = w.kr[s.i].d, wyn = my && a !== undefined ? '' : `<p class="res ${d > 0 ? 'y' : d < 0 ? 'n' : ''}">${a === undefined ? (d ? `Bez odpowiedzi ${plus(d)}` : 'Bez odpowiedzi') : plus(d)}</p>`, nota = Q.n ? `<p class="note">${esc(Q.n)}</p>` : '';
+    // W grupie zostaje dobra odpowiedź i moja, żeby pod spodem zmieściła się tabela wszystkich.
+    return tel(rama(`<p class="qt${my ? ' mala' : ''}">${esc(Q.q)}</p>${warianty(q.id, q.ord, { tylko: i => !my || i === 0 || i === a, klasa: i => i === 0 ? 'good' : i === a ? 'no' : 'fade', dopisek: i => i !== a ? '' : my ? plus(d) : 'Twoja' })}${wyn}${my ? `<div id="tab">${vTabela()}</div>` : ''}${nota}`, my ? 'card razem' : 'card') + pomin + (my ? '' : pasek));
+  }
   // koniec
-  const inni = P.inni, ile = PL.qs.length, l = osoby(), stol = l.length > 1 ? l : [{ n: P.n, c: P.c, s: w.s }, ...inni];
-  return tel(rama(`${stol.length > 1 ? '' : `<div class="portret">${chip(P.c, w.s > 0 ? 1 : 2, true)}</div>`}<p class="lead">${esc(P.n)}, Twój wynik</p><p class="big pop">${num(w.s)}</p><p class="lead">Dobrze ${w.ok} z ${ile}${w.naj ? `, najlepszy strzał ${plus(w.naj)}` : ''}.</p>
-<div class="row"><button class="go" data-a="kopiujtel" id="kopiujtel">Skopiuj wynik na grupę</button></div>
-${stol.length > 1 ? podium(stol) : ''}
-${l.length > 1 ? '' : `<form class="inv" data-f="inny"><p class="note">${inni.length ? 'Dopisz kolejną osobę:' : 'Dopisz wyniki innych i zobacz podium:'}</p><div class="addr"><input type="text" id="inn" maxlength="14" placeholder="Imię" aria-label="Imię" autocomplete="off"><input type="number" id="inp" step="100" placeholder="Punkty" aria-label="Punkty"><button class="alt small">Dodaj</button></div></form>`}
-<div class="row">${P.sam ? '<button class="alt" data-a="nowa">Nowa gra</button>' : `<button class="go" data-a="telrewanz">Rewanż o ${hm(rewanz().t0)}</button><button class="alt" data-a="nowa">Inna gra</button>`}</div>${P.sam ? '' : '<p class="note">Kto dotknie „Rewanż”, trafi do tej samej, nowej gry. Nie trzeba wysyłać linku.</p>'}`, 'splash')
-    + `<details class="zeg"><summary>Wszystkie pytania i odpowiedzi</summary><ol class="lista">${PL.qs.map((x, i) => { const b = P.ans[i], y = QS[x.id]; return `<li><b>${esc(y.q)}</b><span>${esc(y.o[0])}${b === 0 ? ' (dobrze)' : b === undefined ? '' : ` (u Ciebie: ${esc(y.o[b])})`}</span></li>`; }).join('')}</ol></details>`) + (stol.length > 1 ? konfetti() : '');
+  const inni = P.inni, stol = [{ n: P.n, c: P.c, s: w.s }, ...inni];
+  return tel(rama(`${my || inni.length ? '' : `<div class="portret">${chip(P.c, w.s > 0 ? 1 : 2, true)}</div>`}<p class="lead">${esc(P.n)}, Twój wynik</p><p class="big pop">${num(w.s)}</p><p class="lead">Dobrze ${w.ok} z ${n}${w.naj ? `, najlepszy strzał ${plus(w.naj)}` : ''}.</p>
+${my ? `<div id="podium" class="pod">${vPodium()}</div>` : inni.length ? podium(stol) : ''}
+<div id="rew" class="pod">${vRewanz()}</div>
+<div class="row"><button class="alt small" data-a="kopiujtel" id="kopiujtel">${my ? 'Skopiuj wyniki na grupę' : 'Skopiuj wynik na grupę'}</button></div>
+${my || P.sam ? '' : `<form class="inv" data-f="inny"><p class="note">${inni.length ? 'Dopisz kolejną osobę:' : 'Dopisz wyniki innych i zobacz podium:'}</p><div class="addr"><input type="text" id="inn" maxlength="14" placeholder="Imię" aria-label="Imię" autocomplete="off"><input type="number" id="inp" step="100" placeholder="Punkty" aria-label="Punkty"><button class="alt small">Dodaj</button></div></form>`}`, 'splash')
+    + `<details class="zeg"><summary>Wszystkie pytania i odpowiedzi</summary><ol class="lista">${PL.qs.map((x, i) => { const b = P.ans[i], y = QS[x.id]; return `<li><b>${esc(y.q)}</b><span>${esc(y.o[0])}${b === 0 ? ' (dobrze)' : b === undefined ? '' : ` (u Ciebie: ${esc(y.o[b])})`}</span></li>`; }).join('')}</ol></details>`) + (my ? konfetti() : '');
 }
-// Rewanż: kolejny start co 3 minuty; wszystkie telefony wyliczają ten sam kod.
+// Rewanż bez połączenia: kolejny start co 3 minuty, a wszystkie telefony wyliczają ten sam kod.
 function rewanz() {
-  const kon = Math.ceil((P.t0 / 1000 + PL.total) / 60) + 2, teraz = tnow();
-  let min = kon; while (min * 60000 + 60000 < teraz) min += 3;
-  const g = { min, len: PL.len, mix: PL.mix, wolno: PL.wolno }, kl = P.code + min;
-  if (rewanz.kl !== kl) { rewanz.kl = kl; const code = koduj({ ...g, seed: najlepszeZiarno(g, new Set(PL.qs.map(q => q.id)), new Set(PL.cats)) }); rewanz.w = { code, t0: min * 60000 }; }
+  let min = Math.ceil((P.t0 / 1000 + PL.total) / 60) + 2; while (min * 60000 + 60000 < tnow()) min += 3;
+  if (rewanz.kl !== P.code + min) {
+    const byl = new Set(PL.qs.map(q => q.id)), g = { min, len: PL.len, mix: PL.mix, wolno: PL.wolno, live: 0 }; let naj = 1e9;
+    for (let seed = 0; seed < 64; seed++) { const code = koduj({ ...g, seed }), w = plan(code).qs.filter(q => byl.has(q.id)).length; if (w < naj) { naj = w; rewanz.w = { code, t0: min * 60000 }; } }
+    rewanz.kl = P.code + min;
+  }
   return rewanz.w;
 }
 
@@ -1401,7 +1640,7 @@ async function kopiuj(tekst, b) {
   try { await navigator.clipboard.writeText(tekst); ok = true; }
   catch { try { const t = document.createElement('textarea'); t.value = tekst; t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select(); ok = document.execCommand('copy'); t.remove(); } catch {} }
   const st = b.dataset.t ??= b.textContent; b.textContent = ok ? 'Skopiowane, wklej w wiadomości' : 'Nie udało się, zaznacz tekst ręcznie';
-  if (!ok) $('#zap')?.select();
+  if (!ok && $('#zap')) { $('#zap').hidden = false; $('#zap').select(); }
   setTimeout(() => { if (b.isConnected) b.textContent = st; }, 2600);
 }
 function ustawHash(h) { try { history.replaceState(null, '', h ? '#' + h : location.pathname + location.search); } catch { try { location.hash = h; } catch {} } }
@@ -1410,18 +1649,21 @@ function wejdzKodem(s) {
   if (!g) { if (e) { e.hidden = false; e.textContent = 'Nie ma takiej gry. Sprawdź, czy kod ma 6 znaków i zgadza się z zaproszeniem.'; } return false; }
   delete plany[g.code];
   const t = store.get('tel', null);
-  if (t?.code === g.code && !t.sam) { P = t; PL = plan(g.code); doTel(); return true; }
-  J = g.code; idz('join'); return true;
+  if (t?.code === g.code && !t.sam) { if (view === 'tel') nadaj({ x: 1 }); P = t; PL = plan(g.code); doTel(); return true; }
+  if (view === 'tel') nadaj({ x: 1 });
+  J = g.code; joinStan = ''; polacz(J); idz('join'); return true;
 }
+const powiedz = t => { const e = $('#nowainfo'); e.hidden = false; e.textContent = t; };
+let potw = '';                   // imię, które już jest w grze i czeka na drugie dotknięcie
 function mojeDane() {
   JA.n = ($('#mojn')?.value ?? '').trim();
-  if (!JA.n) { const e = $('#nowainfo'); e.hidden = false; e.textContent = 'Wpisz swoje imię.'; $('#mojn').focus(); return null; }
+  if (!JA.n) { powiedz('Wpisz swoje imię.'); $('#mojn').focus(); return null; }
   store.set('ja', JA); return JA;
 }
 
 /* ===================== KLIKNIĘCIA ===================== */
 const AKCJE = {
-  home() { dlg.close(); ustawHash(''); if (G && view === 'game' && G.ph === 'end') { store.del('game'); G = null; } idz('start'); },
+  home() { dlg.close(); nadaj({ x: 1 }); ustawHash(''); if (G && view === 'game' && G.ph === 'end') { store.del('game'); G = null; } idz('start'); },
   setup() { S ??= noweS(); idz('setup'); },
   resume() { G = store.get('game', null); cofka = []; if (G) wejdz(); },
   // ustawienia
@@ -1480,25 +1722,44 @@ const AKCJE = {
   snd() { dzwiek = !dzwiek; store.set('snd', dzwiek); ikonaDzwieku(); SFX.pik(); },
   full() { try { (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {}); } catch {} },
   // telefony
-  nowa() { idz('nowa'); },
-  mojz() { JA.n = $('#mojn').value; JA.c = (JA.c + 1) % 8; rysuj(); },
+  nowa() { ustawHash(''); idz('nowa'); },
+  mojz() { const z = zajete(); JA.n = $('#mojn').value; do JA.c = (JA.c + 1) % 8; while (z.size < 8 && z.has(JA.c)); rysuj(); },
   utworz() {
     const d = mojeDane(); if (!d) return; let t;
     if (N.za === -1) {
-      const m = /^(\d\d):(\d\d)/.exec(N.o); if (!m) { const e = $('#nowainfo'); e.hidden = false; e.textContent = 'Wpisz godzinę startu.'; return; }
+      const m = /^(\d\d):(\d\d)/.exec(N.o); if (!m) return powiedz('Wpisz godzinę startu.');
       const x = new Date(tnow()); x.setHours(+m[1], +m[2], 0, 0); if (x.getTime() < tnow() + 20000) x.setDate(x.getDate() + 1); t = x.getTime();
-    } else t = tnow() + N.za * 60000;
-    const g = { min: Math.ceil(t / 60000), len: N.len, mix: N.mix, wolno: N.wolno };
+    } else t = tnow();
+    const g = { min: Math.floor(t / 60000), len: N.len, mix: N.mix, wolno: N.wolno, live: N.za === -1 ? 0 : 1 };
     SFX.pik(); wejdzTel(koduj({ ...g, seed: najlepszeZiarno(g, zuzyte()) }), { ...d, sam: N.za === 0 });
   },
-  wejdz() { const d = mojeDane(); if (!d) return; const p = plan(J); SFX.pik(); wejdzTel(J, { ...d, sam: tnow() > p.t0 + p.total * 1000 }); },
+  wejdz() {
+    const d = mojeDane(); if (!d) return;
+    const sam = stanGry().k === 'koniec', inny = !sam && K && [...K.gracze.values()].find(g => !g.x && g.i !== MOJE && g.n.toLowerCase() === d.n.toLowerCase());
+    if (inny && potw !== inny.i) { potw = inny.i; return powiedz(`${d.n} już jest w tej grze. Jeśli to Ty, dotknij jeszcze raz. Jeśli nie, dopisz pierwszą literę nazwiska.`); }
+    // Gra po czasie: wyniki tamtej gry czekają na podium.
+    const inni = sam && K ? [...K.gracze.values()].filter(g => g.q >= 0 && g.i !== MOJE).map(({ n, c, s }) => ({ n, c, s })) : [];
+    SFX.pik(); wejdzTel(J, { ...d, id: inny?.i, sam, inni });
+  },
+  wlacz() { SFX.vb(); rozkaz(Math.round(tnow()) + 6000); },
+  stopstart() { rozkaz(0); },
+  tutaj() { doTel(); },
   telresume() { P = store.get('tel', null); PL = P && plan(P.code); if (PL) { SFX.pik(); doTel(); } },
   telodp(b) { const k = krok(); if (k.k !== 'ask') return; P.ans[k.i] = +b.dataset.i; zapiszTel(); SFX.pik(); rysuj(); swiec(k.left / k.d, k.left); },
   pomin() { const k = krok(); P.t0 -= k.left * 1000; zapiszTel(); tyk(); },
-  zegar(b) { przes += +b.dataset.v; store.set('off', przes); tyk(); },
   kopiuj(b) { kopiuj(zaproszenie(), b); },
-  kopiujtel(b) { const w = wynik(); kopiuj(`Va banque${P.sam ? '' : ', gra ' + P.code}: ${P.n} ${num(w.s)} pkt, dobrze ${w.ok} z ${PL.qs.length}`, b); },
-  telrewanz() { const r = rewanz(); SFX.pik(); delete plany[r.code]; wejdzTel(r.code, { n: P.n, c: P.c }); }
+  async wyslijzap(b) { try { await navigator.share({ title: 'Gramy va banque', text: `Gramy va banque! Wejdź i wpisz imię${PL.live ? '' : `, start ${dzien(PL.t0)} o ${hm(PL.t0)}`}. Kod gry: ${P.code}`, url: link() }); } catch (e) { if (e?.name !== 'AbortError') kopiuj(zaproszenie(), b); } },
+  kopiujtel(b) { const w = wynik(); kopiuj(razem() ? `Va banque, ${dzien(P.t0)}\n` + miejsca(osoby()).map(p => `${p.m}. ${p.n}: ${num(p.s)}`).join('\n') : `Va banque${P.sam ? '' : ', gra ' + P.code}: ${P.n} ${num(w.s)} pkt, dobrze ${w.ok} z ${PL.qs.length}`, b); },
+  async telrewanz(b) {
+    const k = K, ja = { n: P.n, c: P.c, id: P.id }; SFX.pik();
+    if (!razem()) { const r = rewanz(); delete plany[r.code]; wejdzTel(r.code, ja); return; }
+    if (!k.nowa) {                                 // zakładam nową grę i chwilę czekam, czy ktoś nie zrobił tego w tej samej sekundzie
+      const g = { min: Math.floor(tnow() / 60000), len: PL.len, mix: PL.mix, wolno: PL.wolno, live: 1 }, m = { r: 'n', v: Math.round(tnow()), n: P.n, code: koduj({ ...g, seed: najlepszeZiarno(g, zuzyte(), new Set(PL.cats)) }) };
+      wyslij(k, m); przyjmij(k, m); const c = $('#telrewanz'); if (c) { c.disabled = true; c.textContent = 'Zakładam nową grę…'; }
+      await spij(1300); if (K !== k || view !== 'tel') return;
+    }
+    nadaj({ z: 1 }); delete plany[k.nowa.code]; wejdzTel(k.nowa.code, ja);
+  }
 };
 // Drobna zmiana w tej samej chwili gry: bez zerowania zegara.
 function ruchCichy(f) { cofka.push(JSON.stringify(G)); f(); zapisz(); rysuj(); doswiec(); }
@@ -1539,17 +1800,12 @@ document.addEventListener('keydown', e => {
 addEventListener('hashchange', () => { const m = /^#gra-([0-9a-z]{6})$/i.exec(location.hash); if (m && !(view === 'tel' && P?.code === m[1].toUpperCase())) wejdzKodem(m[1]); });
 
 /* ===================== START ===================== */
-function start(d) {
+function start() {
   ikonaDzwieku(); $('#bFull').hidden = !document.fullscreenEnabled;
-  if (d?.view === 'game' && d.G) { G = d.G; wejdz(); return; }
-  if (d?.view === 'tel' && d.P) { P = d.P; PL = plan(P.code); if (PL) { doTel(); return; } }
-  if (d?.view === 'setup' && d.S) { S = d.S; idz('setup'); return; }
   const m = /^#gra-([0-9a-z]{6})$/i.exec(location.hash);
   if (!(m && wejdzKodem(m[1]))) idz('start');
 }
-window.claude?.hot?.snapshot(() => ({ view, G, P, S }));
-if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data ?? {});
-window.claude?.use?.('room').then(r => { if (r) { room = r; if (view === 'tel' && P && !P.sam) pokoj(); } }).catch(() => {});
+start();
 }
 </script>
 </body>
