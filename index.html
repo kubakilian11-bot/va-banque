@@ -962,7 +962,7 @@ function chip(i, mood = 0, nogi = false) {
 /* ===================== DŹWIĘK ===================== */
 let ac = null, dzwiek = store.get('snd', true);
 function graj(nuty, typ = 'triangle', glos = .13) {
-  if (!dzwiek) return;
+  if (!dzwiek || navigator.userActivation?.hasBeenActive === false) return;   // po odświeżeniu dźwięk wraca z pierwszym dotknięciem
   try {
     ac ??= new (window.AudioContext || window.webkitAudioContext)();
     if (ac.state === 'suspended') ac.resume().catch(() => {});
@@ -1421,7 +1421,7 @@ async function szyfruj(k, m) {
 async function odbierz(k, txt) {
   let m;
   try { const b = Uint8Array.from(atob(txt), z => z.charCodeAt(0)); m = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k.klucz, b.slice(12)))); } catch { return; }
-  if (K !== k || !m || typeof m !== 'object') return;
+  if (!m || typeof m !== 'object' || (K !== k && m.r !== 'n')) return;
   if (m.i === P?.id && m.w === wszedl) k.echo = Math.max(k.echo, m.j);
   przyjmij(k, m);
 }
@@ -1440,7 +1440,7 @@ async function wyslij(k, m) {
   for (let i = 0; i < 4; i++, cele = k.s) {
     if ((await Promise.all(cele.map(s => poslij(k, s, txt)))).some(Boolean)) break;
     if (i) await spij(1500 * i);
-    if (K !== k || (m.r === 'g' && m.j !== nrW)) break;     // w międzyczasie poszedł nowszy stan
+    if ((K !== k && m.r !== 'n') || (m.r === 'g' && m.j !== nrW)) break;     // w międzyczasie poszedł nowszy stan
   }
   if (m.r === 'g' && !m.x && !m.z && K === k) k.pa = await szyfruj(k, { ...m, j: m.j + .5, x: 1 });   // gotowe pożegnanie, gdyby ktoś zamknął stronę
 }
@@ -1470,7 +1470,7 @@ function przyjmij(k, m) {
     k.starty.push(r); k.starty.sort((a, b) => a.v - b.v || a.t0 - b.t0); ustalStart(k);
   } else if (m.r === 'n') {                       // ktoś założył rewanż; liczy się najwcześniejszy
     const v = cal(m.v, 0, 1e14), p = plan(String(m.code));
-    if (p?.live && (!k.nowa || v < k.nowa.v)) k.nowa = { v, code: p.code, n: napis(m.n) };
+    if (p?.live && (!k.nowa || v < k.nowa.v || (v === k.nowa.v && p.code < k.nowa.code))) k.nowa = { v, code: p.code, n: napis(m.n) };
   }
   odswiez();
 }
@@ -1615,6 +1615,16 @@ ${my || P.sam ? '' : `<form class="inv" data-f="inny"><p class="note">${inni.len
     + `<details class="zeg"><summary>Wszystkie pytania i odpowiedzi</summary><ol class="lista">${PL.qs.map((x, i) => { const b = P.ans[i], y = QS[x.id]; return `<li><b>${esc(y.q)}</b><span>${esc(y.o[0])}${b === 0 ? ' (dobrze)' : b === undefined ? '' : ` (u Ciebie: ${esc(y.o[b])})`}</span></li>`; }).join('')}</ol></details>`) + (my ? konfetti() : '');
 }
 // Rewanż bez połączenia: kolejny start co 3 minuty, a wszystkie telefony wyliczają ten sam kod.
+// Dwie osoby mogą założyć rewanż prawie naraz, a przy wolnym łączu dowiedzieć się o sobie dopiero po przejściu.
+// Dlatego telefon zagląda jeszcze do starej gry i w razie czego przenosi się do wcześniejszej poczekalni.
+async function dogon(k, ja) {
+  for (const ms of [2500, 5000, 12000]) {
+    const kod = P.code; await spij(ms);
+    if (view !== 'tel' || drugie || P.code !== kod || krok().k !== 'lobby') return;
+    await Promise.all(k.s.map(s => historia(k, s, s.last || 'all')));
+    if (view === 'tel' && P.code === kod && k.nowa.code !== kod && krok().k === 'lobby') { nadaj({ x: 1 }); delete plany[k.nowa.code]; wejdzTel(k.nowa.code, ja); }
+  }
+}
 function rewanz() {
   let min = Math.ceil((P.t0 / 1000 + PL.total) / 60) + 2; while (min * 60000 + 60000 < tnow()) min += 3;
   if (rewanz.kl !== P.code + min) {
@@ -1758,7 +1768,7 @@ const AKCJE = {
       wyslij(k, m); przyjmij(k, m); const c = $('#telrewanz'); if (c) { c.disabled = true; c.textContent = 'Zakładam nową grę…'; }
       await spij(1300); if (K !== k || view !== 'tel') return;
     }
-    nadaj({ z: 1 }); delete plany[k.nowa.code]; wejdzTel(k.nowa.code, ja);
+    nadaj({ z: 1 }); delete plany[k.nowa.code]; wejdzTel(k.nowa.code, ja); if (tnow() - k.nowa.v < 15000) dogon(k, ja);
   }
 };
 // Drobna zmiana w tej samej chwili gry: bez zerowania zegara.
