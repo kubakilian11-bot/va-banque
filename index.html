@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Gramy va banque</title>
+<meta name="claude:search" content="Domowy teleturniej w stylu Va banque i Jeopardy po polsku dla 2–8 osób. Gra się na jednym ekranie z tablicą kategorii i stawek od 100 do 500 albo na wielu telefonach naraz, z kodem gry i tymi samymi pytaniami o tej samej godzinie. 400 pytań ze sportu, wiedzy ogólnej i lżejszych tematów, ukryte premie i finał z tajną stawką. Wygląd: czerwona kurtyna, świecące żarówki i żetony z twarzami.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Barlow+Semi+Condensed:wght@700&family=Shrikhand&display=swap">
+<style>
+:root{color-scheme:dark;
+--red:#a81236;--red2:#7d0a27;--red3:#c4204a;--wine:#33050f;--wine2:#4d0b1d;
+--light:#fff1da;--ink:#2b0410;--bulb:#ffd166;--mint:#2fd0bd;--mint2:#0d8479;--bad:#ff7a55;--soft:#f0c9b4;
+--show:Shrikhand,"Alfa Slab One",Georgia,serif;--cond:"Barlow Semi Condensed",Barlow,"Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{height:100%;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100%;display:flex;flex-direction:column;background:var(--red2);color:var(--light);font:500 17px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+linear-gradient(180deg,rgba(51,5,15,.35) 0,transparent 30%,transparent 55%,rgba(51,5,15,.8)),
+repeating-linear-gradient(90deg,#7d0a27 0,#a81236 24px,#c4204a 38px,#a81236 52px,#7d0a27 76px)}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}
+ol,ul{list-style:none}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:8px}
+svg{display:block}
+
+/* pasek górny */
+.bar{display:flex;align-items:center;gap:6px;padding:6px max(12px,2vw);min-height:54px;position:relative;z-index:3}
+.bar .ttl{font:400 21px/1 var(--show);margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:4px 2px}
+.ic{width:44px;height:44px;flex:none;border:0;border-radius:10px;background:rgba(51,5,15,.55);display:grid;place-items:center}
+
+.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#app{flex:1;display:flex;flex-direction:column;outline:0}
+
+/* obudowa z żarówkami */
+.house{--p:18px;padding:var(--p);border-radius:20px;position:relative;
+background:radial-gradient(circle,#fffbea 0 2.6px,#ffd166 3px 4.6px,rgba(80,40,5,.55) 5.2px 6.4px,transparent 7px) 0 0/var(--p) var(--p) round,linear-gradient(180deg,#b98a3c,#7a5320);
+box-shadow:0 14px 0 -6px rgba(43,4,16,.55),inset 0 0 0 1.5px #ffe3a1}
+.house>.in{background:linear-gradient(180deg,#3d0713,var(--wine));border-radius:9px;box-shadow:inset 0 4px 14px rgba(0,0,0,.5)}
+
+/* start */
+.hero{display:grid;justify-items:center;padding:clamp(8px,2.4vh,30px) 16px 0;position:relative;overflow-x:clip}
+.hero::before{content:"";position:absolute;left:50%;top:0;width:min(1100px,130vw);height:100%;translate:-50% 0;background:radial-gradient(ellipse at 50% 38%,rgba(255,225,180,.38),transparent 62%);pointer-events:none}
+.sign{--p:20px;width:min(760px,100%);text-align:center}
+.sign::before,.sign::after{content:"";position:absolute;bottom:100%;width:5px;height:120px;background:#3b0612}
+.sign::before{left:17%}.sign::after{right:17%}
+.sign .in{padding:clamp(18px,3.4vw,34px) 14px clamp(16px,2.8vw,26px)}
+.sign h1{font:400 clamp(40px,8.4vw,70px)/1.02 var(--show);color:var(--light);text-shadow:0 .055em 0 var(--red)}
+.sign p{margin-top:10px;font-size:clamp(16px,2.2vw,20px);text-wrap:balance;color:var(--light)}
+.cast{display:flex;justify-content:center;align-items:flex-end;gap:clamp(4px,1.6vw,20px);margin-top:clamp(10px,2.6vh,28px);width:100%;position:relative;padding-bottom:14px}
+.cast span{position:relative;flex:0 1 clamp(58px,11vw,118px)}
+.cast span:nth-child(even){flex-basis:clamp(50px,9vw,96px)}
+.cast span::after{content:"";position:absolute;left:12%;right:6%;bottom:-6px;height:12px;border-radius:50%;background:rgba(43,4,16,.6)}
+.cast .chip{position:relative;z-index:1}
+.stage{background:linear-gradient(180deg,#e0a25a 0,#b8702f 12px,#8f4f1d 13px,#6d3711);padding:22px 16px 26px;margin-top:-8px;box-shadow:inset 0 13px 0 #d08d45}
+.ways{max-width:1040px;margin:12px auto 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.way{border:0;border-radius:18px;padding:16px 18px;display:grid;grid-template-columns:clamp(92px,13vw,150px) minmax(0,1fr);gap:4px 18px;align-items:center;text-align:left;background:var(--light);color:var(--ink);box-shadow:0 6px 0 #4b2208;transition:transform .12s}
+.way:active{transform:translateY(3px)}
+.way svg{grid-row:1/3;width:100%}
+.way b{font:400 clamp(21px,2.6vw,28px)/1.1 var(--show);align-self:end;color:var(--red)}
+.way span{align-self:start;font-size:16px;line-height:1.35}
+.way.b{background:var(--mint)}.way.b b{color:var(--ink)}
+.back{grid-column:1/-1;border:0;border-radius:14px;min-height:54px;padding:10px 18px;background:var(--wine);color:var(--light);font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 5px 0 #2b0410}
+.codef{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;color:#fff6e6;font-weight:600}
+.codef input[type=text]{width:9em;text-transform:uppercase;letter-spacing:.12em;text-align:center;font-weight:700}
+.band{padding:clamp(28px,5vw,56px) max(16px,4vw)}
+.band>div{max-width:1040px;margin:auto}
+.band h2{font:400 clamp(27px,4vw,38px)/1.1 var(--show);margin-bottom:18px}
+.how{background:var(--light);color:var(--ink)}.how h2{color:var(--red)}
+.how ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px 30px}
+.how li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start}
+.how li b{display:block;font-size:18px}
+.bank{background:var(--wine)}
+.bank .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.bank h3{font:700 21px/1.2 var(--cond);color:var(--mint);margin-bottom:8px}
+.bank li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid rgba(255,241,218,.16)}
+.bank li span:last-child{color:var(--soft);font-variant-numeric:tabular-nums}
+
+/* pola i przyciski */
+input[type=text],input[type=number],input[type=time],textarea{min-height:46px;border:2px solid #cfa77c;border-radius:10px;background:#fffaf0;color:var(--ink);padding:8px 12px;font-size:17px;width:100%;color-scheme:light}
+input::placeholder{color:#8a6a63;opacity:1}
+.go,.alt{border:0;border-radius:14px;min-height:54px;padding:12px 26px;font-weight:800;font-size:19px;line-height:1.15}
+.go{background:var(--mint);color:var(--ink);box-shadow:0 5px 0 var(--mint2)}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 var(--mint2)}
+.go:disabled{background:#cdb9a4;box-shadow:0 5px 0 #a08a76;cursor:default}
+.alt{background:rgba(255,241,218,.14);color:var(--light);box-shadow:inset 0 0 0 2px rgba(255,241,218,.5)}
+
+.small{min-height:44px;padding:8px 16px;font-size:16px;border-radius:11px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}
+
+/* karta: ustawienia */
+.sheet{width:min(860px,100% - 24px);margin:6px auto 28px;background:var(--light);color:var(--ink);border-radius:20px;padding:clamp(18px,3.4vw,34px);box-shadow:0 12px 0 -4px rgba(43,4,16,.5)}
+.sheet h1{font:400 clamp(30px,5vw,44px)/1.05 var(--show);color:var(--red);margin-bottom:6px}
+.sheet h2{font:800 20px/1.2 Barlow,sans-serif;margin:26px 0 10px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.sheet h2 small{font-weight:600;font-size:16px;color:#7b4a41}
+.sheet .alt{color:var(--ink);background:none;box-shadow:inset 0 0 0 2px #b88}
+
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px 18px}
+.names li{display:flex;align-items:center;gap:10px}
+.names .face{border:0;background:none;padding:0;width:52px;flex:none}
+.names .x{border:0;background:none;width:44px;height:44px;flex:none;border-radius:10px;font-size:26px;line-height:1;color:#7b4a41}
+
+.tags{display:grid;gap:12px}
+.tags>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tags em{font-style:normal;font-weight:700;width:100%;font-size:16px;color:#7b4a41}
+.tag{border:0;border-radius:99px;min-height:44px;padding:8px 16px;background:#f6dcbc;font-weight:600;font-size:16px}
+
+.tag[aria-pressed=true]{background:var(--red);color:#fff6e6}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg+.hint{margin-top:8px}
+.hint{font-size:16px;color:#6a3b34;max-width:62ch}
+.foot{margin-top:28px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.foot .go{flex:1 1 240px}
+
+/* gra */
+.game{flex:1;display:flex;flex-direction:column;gap:clamp(8px,1.6vh,18px);width:min(1500px,100%);margin:0 auto;padding:4px max(10px,1.4vw) max(12px,1.6vh)}
+.game>.house{flex:1;display:flex;flex-direction:column}
+.game>.house>.in{flex:1}
+.board{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:clamp(5px,.7vw,11px);padding:clamp(6px,.9vw,14px)}
+.col{display:grid;grid-template-rows:auto repeat(var(--r),minmax(44px,1fr));gap:inherit}
+.col h3{background:var(--mint);color:var(--ink);font:700 clamp(15px,min(1.75vw,2.8vh),27px)/1.05 var(--cond);min-height:2.5em;padding:4px;border-radius:8px;display:grid;place-items:center;text-align:center;text-wrap:balance}
+.cell{position:relative;border:0;border-radius:9px;display:grid;place-items:center;font:400 clamp(20px,min(3vw,5.2vh),50px)/1 var(--show);padding:.1em 0 0;
+background:linear-gradient(180deg,#fffaf0 0 49%,#e9cfa6 49% 51%,#f8e4c4 51%);color:var(--red);box-shadow:0 3px 0 #a87f45}
+
+button.cell:active{transform:translateY(2px);box-shadow:0 1px 0 #a87f45}
+.cell.off{background:rgba(0,0,0,.28);box-shadow:inset 0 2px 7px rgba(0,0,0,.55)}
+.cell.off .chip{position:absolute;left:0;top:9%;width:100%;height:82%}
+.say{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:10px 16px;flex-wrap:wrap;font-size:clamp(18px,min(2vw,3vh),28px);line-height:1.2;text-align:center}
+.say b{font-weight:800}
+.desks{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(5px,1vw,16px);align-items:end}
+.desk{border:0;background:none;padding:0;display:grid;justify-items:center;position:relative;isolation:isolate;border-radius:12px;color:var(--light)}
+.desk .chip{height:clamp(56px,12vh,132px);margin-bottom:-9px;position:relative;z-index:1;transition:transform .2s}
+.desk .box{width:100%;border-radius:9px 9px 6px 6px;background:linear-gradient(180deg,#e0a25a 0 6px,var(--wine2) 6px,var(--wine));padding:13px 4px 7px;text-align:center;box-shadow:0 5px 0 rgba(43,4,16,.6)}
+.desk .nm{display:block;font:700 clamp(15px,min(1.7vw,2.6vh),24px)/1.15 var(--cond);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.desk .pt{display:block;font:400 clamp(19px,min(2.4vw,4vh),38px)/1.1 var(--show)}
+.desk .pt.neg{color:var(--bad)}
+.desk.on .box{background:linear-gradient(180deg,#fff1da 0 6px,var(--mint) 6px,#1fb3a2);color:var(--ink)}
+.desk.on .pt.neg{color:#8c0a26}
+.desk.on .chip{transform:translateY(-6px) scale(1.06)}
+.desk.on::before{content:"";position:absolute;inset:-26px 1% 10px;background:linear-gradient(180deg,rgba(255,236,200,.5),rgba(255,236,200,.08));clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);pointer-events:none;z-index:-1}
+.desk.dim{opacity:.45}
+.desk.can .chip{animation:hop .5s ease-in-out infinite alternate}
+.desk.can .box{background:linear-gradient(180deg,#fff1da 0 6px,#ffd166 6px,#f0b23c);color:var(--ink)}
+.desk .dt{position:absolute;top:0;right:0;z-index:2;background:var(--light);color:var(--ink);border-radius:99px;padding:1px 9px;font-weight:800;font-size:16px}
+.desk .dt.m{background:var(--bad)}
+@keyframes hop{to{transform:translateY(-9px)}}
+
+/* pytanie */
+.card{display:flex;flex-direction:column;padding:clamp(10px,min(2vw,2.4vh),28px) clamp(12px,2vw,28px);gap:clamp(8px,2vh,24px)}
+.bulbs{display:flex;gap:clamp(2px,.5vw,8px);justify-content:center}
+.bulbs i{flex:0 1 clamp(14px,2.7vh,26px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 34%,#fffdf0 0 22%,#ffd166 45%,#e79d1f)}
+.bulbs i.o{background:radial-gradient(circle at 38% 34%,#7d5a4a 0 20%,#4c1a20 50%,#35080f)}
+.bulbs.hot i:not(.o){background:radial-gradient(circle at 38% 34%,#fff 0 20%,#ff9b73 45%,#e2431b)}
+.cat{font:700 clamp(18px,min(2.2vw,3.2vh),30px)/1.15 var(--cond);color:var(--mint);text-align:center}
+.qt{font:700 clamp(23px,min(4vw,5.8vh),62px)/1.18 Barlow,sans-serif;text-align:center;text-wrap:balance;margin:auto;max-width:24em}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.1vw,16px)}
+.opt{border:0;border-radius:13px;min-height:clamp(48px,8.4vh,104px);padding:8px 14px;display:flex;align-items:center;gap:14px;text-align:left;font-weight:700;font-size:clamp(18px,min(2.3vw,3.6vh),36px);line-height:1.15;background:linear-gradient(180deg,#fffaf0,#f4dcb8);color:var(--ink);box-shadow:0 4px 0 #a87f45}
+.opt>i{flex:none;width:1.75em;height:1.75em;border-radius:50%;display:grid;place-items:center;font:400 .92em/1 var(--show);background:var(--red);color:#fff6e6}
+
+button.opt:active{transform:translateY(3px);box-shadow:0 1px 0 #a87f45}
+.opt.sel{background:var(--bulb);box-shadow:0 4px 0 #a86f10}
+.opt.good{background:var(--mint);box-shadow:0 4px 0 var(--mint2)}
+.opt.good>i{background:var(--ink)}
+.opt.no{background:rgba(255,241,218,.13);color:var(--soft);box-shadow:none;text-decoration:line-through;text-decoration-thickness:2px}
+.opt.no>i{background:rgba(0,0,0,.35)}
+.opt.fade{background:rgba(255,241,218,.2);color:var(--light);box-shadow:none}
+.opt .mk{margin-left:auto;font-weight:800;font-size:.72em;white-space:nowrap}
+.note{text-align:center;font-size:clamp(17px,min(1.9vw,2.8vh),26px);text-wrap:balance;color:var(--light);max-width:40em;margin:0 auto}
+.ans{font:400 clamp(32px,min(5.4vw,8vh),78px)/1.1 var(--show);color:var(--mint);text-align:center;text-wrap:balance}
+.judge{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:10px;width:min(980px,100%);margin:0 auto}
+.judge li{display:flex;align-items:center;gap:8px 12px;background:rgba(0,0,0,.25);border-radius:12px;padding:8px 12px}
+.judge .chip{height:44px}
+.judge .kto{flex:1;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px}
+.judge b{font-size:20px;line-height:1.2;overflow:hidden;text-overflow:ellipsis}
+.judge button{border:0;border-radius:10px;min-height:46px;padding:8px 18px;font-weight:800;background:rgba(255,241,218,.16);color:var(--light)}
+.judge button[aria-pressed=true].y{background:var(--mint);color:var(--ink)}
+.judge button[aria-pressed=true].n{background:var(--bad);color:var(--ink)}
+
+/* va banque */
+.splash{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2vh,22px);padding:clamp(14px,2.6vw,34px);text-align:center;background:radial-gradient(ellipse at 50% 30%,#d02a55,#7d0a27 62%,#4d0b1d)!important}
+.big{font:400 clamp(44px,min(10vw,13vh),140px)/1 var(--show);color:var(--light);text-shadow:0 .05em 0 var(--ink);text-wrap:balance}
+.big.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.4) rotate(-6deg)}}
+.lead{font-size:clamp(18px,min(2.3vw,3.4vh),30px);line-height:1.3;text-wrap:balance;max-width:34em}
+.stake{display:grid;justify-items:center;gap:12px;width:min(560px,100%)}
+.dwa{display:flex;align-items:center;justify-content:center;gap:clamp(14px,4vw,70px);width:100%}
+.prawa{display:grid;justify-items:center;gap:clamp(12px,2.4vh,24px);flex:0 1 560px}
+.portret{display:grid;justify-items:center;flex:none}
+.portret .chip{height:clamp(140px,31vh,330px)}
+.portret b{font:700 clamp(20px,2.6vw,34px)/1.15 var(--cond)}
+.portret span{font:400 clamp(24px,3vw,42px)/1.1 var(--show);color:var(--bulb)}
+.pile{display:flex;align-items:flex-end;justify-content:center;gap:7px;height:clamp(62px,10vh,78px)}
+.pile div{display:flex;flex-direction:column-reverse}
+.pile i{width:52px;height:17px;border-radius:50%/52%;margin-top:-6px;background:linear-gradient(90deg,#fff8e8 0 14%,var(--k) 14% 38%,#fff8e8 38% 62%,var(--k) 62% 86%,#fff8e8 86%);box-shadow:0 2px 0 rgba(43,4,16,.65)}
+.stake output{font:400 clamp(44px,8vh,76px)/1 var(--show)}
+.stake .rng{display:flex;gap:12px;align-items:center;width:100%}
+input[type=range]{flex:1;height:44px;accent-color:var(--mint);width:100%}
+
+/* drobne */
+.qt.mala{font-size:clamp(20px,min(2.7vw,4.2vh),42px);margin:0 auto}
+.cicho{font-size:.82em;color:var(--soft)}
+.blad{margin-top:16px;padding:10px 14px;border-radius:10px;background:#ffd9cc;color:#7d0a27;font-weight:700}
+.sheet .lead{font-size:20px;margin-top:6px}
+#kodinfo{flex-basis:100%;text-align:center;background:var(--wine);border-radius:10px;padding:8px 14px}
+.stan{margin-top:22px;color:var(--soft)}
+.zeg{background:rgba(51,5,15,.72);border-radius:14px;padding:4px 16px}
+.zeg summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;cursor:pointer;list-style:none}
+.zeg summary::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);flex:none}
+.zeg[open] summary::after{transform:rotate(225deg)}
+.zeg b{font-variant-numeric:tabular-nums}
+.zeg p{padding-bottom:10px}.zeg .row{padding-bottom:12px}
+.lista{display:grid;gap:12px;padding:6px 0 14px}
+.lista b,.lista span{display:block}.lista span{color:var(--mint)}
+.menu{display:grid;gap:12px;margin-top:18px}
+
+/* podium */
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:clamp(6px,1vw,14px);width:min(760px,100%);margin:0 auto}
+.podium>div{text-align:center;display:grid;justify-items:center}
+.podium .chip{height:clamp(84px,17vh,170px);margin-bottom:-8px;position:relative;z-index:1}
+.podium .st{width:100%;border-radius:12px 12px 0 0;background:linear-gradient(180deg,#fff1da 0 8px,#e0a25a 8px,#8f4f1d);color:var(--ink);padding:16px 6px 10px;font:400 clamp(28px,5vh,48px)/1 var(--show);height:var(--h)}
+.podium .nm{font:700 clamp(18px,2.4vw,28px)/1.15 var(--cond);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:8px}
+.podium .pt{font:400 clamp(20px,2.8vw,32px)/1.1 var(--show);color:var(--bulb)}
+.rank{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:6px 12px;width:min(760px,100%);margin:0 auto}
+.rank li{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.28);border-radius:11px;padding:5px 14px 5px 8px;font-weight:700;font-size:18px}
+.rank .chip{height:38px;flex:none}
+.rank .no{width:1.6em;text-align:right;color:var(--soft)}
+.rank .nm{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank .pt{font:400 21px/1 var(--show)}
+.rank .me{background:rgba(47,208,189,.3)}
+.conf{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:4}
+.conf i{position:absolute;top:-24px;width:11px;height:17px;animation:fall linear both}
+@keyframes fall{to{transform:translate3d(var(--x),108vh,0) rotate(var(--r))}}
+
+/* telefon */
+.phone{flex:1;display:flex;flex-direction:column;gap:12px;width:min(720px,100%);margin:0 auto;padding:4px 12px 16px}
+.phone>.house{flex:1;display:flex;flex-direction:column}
+.phone>.house>.in{flex:1}
+.phone .opts{grid-template-columns:1fr}
+.phone .opt{min-height:58px;font-size:clamp(18px,2.8vh,25px)}
+.phone .qt{font-size:clamp(22px,3.7vh,36px)}
+.meline{display:flex;align-items:center;gap:10px;background:rgba(51,5,15,.72);border-radius:14px;padding:5px 16px 5px 8px;font-weight:700;font-size:18px}
+.meline .chip{height:46px}
+.meline .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meline .pt{font:400 25px/1 var(--show)}
+.meline .ct{color:var(--soft);font-weight:600;font-size:16px}
+.code{font:400 clamp(44px,13vw,72px)/1 var(--show);letter-spacing:.06em}
+.clock{font:400 clamp(60px,18vw,110px)/1 var(--show);font-variant-numeric:tabular-nums}
+.inv{display:grid;gap:10px;width:min(560px,100%)}
+.inv textarea{min-height:112px;resize:none;line-height:1.35;field-sizing:content;overflow-wrap:anywhere}
+.res{font:400 clamp(34px,9vw,56px)/1.05 var(--show);text-align:center}
+.res.n{color:var(--bad)}.res.y{color:var(--mint)}.res.zl{color:var(--bulb)}
+.addr{display:grid;grid-template-columns:minmax(0,1fr) 7em auto;gap:8px;width:min(560px,100%)}
+dialog{border:0;border-radius:20px;padding:24px;width:min(460px,100vw - 28px);background:var(--light);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(43,4,16,.75)}
+dialog h2{font:400 28px/1.1 var(--show);color:var(--red);margin-bottom:14px}
+dialog .alt{color:var(--ink);background:none;box-shadow:inset 0 0 0 2px #b88}
+dialog .chip{height:96px}dialog .face{border:0;background:none;padding:0}dialog label{margin-bottom:8px;font-weight:700}
+dialog p+p,dialog label{display:block;margin-top:12px}
+.edit{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0}
+.edit output{font:400 40px/1 var(--show);min-width:4ch;text-align:center}
+
+body[data-v=start] .ttl{visibility:hidden}
+@media(min-width:641px){.sign h1{white-space:nowrap}}
+@media(max-width:640px){
+.say:has(button) span{flex-basis:100%}
+.bar .ttl{visibility:hidden}
+.judge{gap:7px}.judge li{padding:6px 10px;gap:8px}.judge button{padding:8px 12px}.judge .chip{height:40px}.judge b{font-size:18px}.judge .kto{font-size:16px}
+.desk .box{padding-inline:2px}
+.dwa{flex-direction:column;gap:10px}.portret .chip{height:clamp(84px,15vh,130px)}.prawa{flex:none;width:100%}
+.desk .dt{top:-10px;right:auto;left:50%;transform:translateX(-50%)}
+.desks.two .nm{white-space:normal;height:2.1em;line-height:1.05;display:grid;align-content:center;font-size:clamp(13px,3.6vw,15px)}
+.inv textarea{min-height:166px}
+.hero{padding-top:4px}.sign{--p:16px}
+.stage{padding:20px 12px 20px}
+.ways{grid-template-columns:1fr;gap:12px}
+.way{padding:12px 14px}
+.bank .g{grid-template-columns:1fr}.bank ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.house{--p:14px;border-radius:16px}
+.opts{grid-template-columns:1fr}
+.opt{min-height:52px}
+.go,.alt{padding-inline:18px}
+.desks.lots{grid-template-columns:repeat(4,minmax(0,1fr))}
+.desk .chip{height:54px}
+}
+/* na wąskim ekranie kategoria to wiersz z pięcioma polami */
+@media(max-width:640px){.board{grid-template-columns:1fr;gap:10px;align-content:space-evenly}.board.many{gap:7px}
+.board .col{grid-template-columns:repeat(var(--r),minmax(0,1fr));grid-template-rows:auto minmax(44px,auto);gap:3px 6px}
+.board .col h3{grid-column:1/-1;background:none;color:var(--mint);min-height:0;padding:0 2px;font-size:17px;place-items:start;text-align:left}
+.board .cell{font-size:21px;min-height:clamp(44px,8vh,74px)}.board.many .cell{min-height:44px}}
+@media(min-width:641px) and (max-width:940px){.board.many{grid-template-columns:1fr;gap:7px}
+.board.many .col{grid-template-columns:minmax(0,1.6fr) repeat(var(--r),minmax(0,1fr));grid-template-rows:minmax(44px,1fr);gap:6px}
+.board.many .col h3{min-height:0}}
+/* niski ekran: laptop z paskami przeglądarki, telefon poziomo */
+@media(min-width:641px) and (max-height:660px){
+.bar{min-height:50px;padding-block:3px}
+.house{--p:14px}
+.game{gap:7px;padding-bottom:9px}
+.col h3{min-height:2.2em}
+.desk .chip{height:clamp(44px,10.5vh,70px)}.desk .box{padding:10px 4px 5px}
+.opt{min-height:clamp(44px,8vh,60px)}
+.splash,.card{padding-block:10px;gap:9px}
+.prawa{gap:11px}.stake{gap:8px}.pile{height:62px}
+.big{font-size:clamp(34px,10vh,64px)}.ans{font-size:clamp(28px,7vh,46px)}
+.podium .chip{height:clamp(56px,14vh,92px)}.podium .st{padding-top:14px}.rank .chip{height:30px}.rank li{padding-block:3px}
+.judge{gap:7px}.judge li{padding-block:5px}
+}
+@media(min-width:641px) and (max-height:480px){
+.desk .chip,.pile{display:none}.desk .dt{top:-15px}.desk .box{padding:9px 4px 4px;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 8px}.desk .nm{max-width:100%}
+.desk.on::before{display:none}.desks{align-items:stretch}
+.desks:has(.can){animation:none}
+.col h3{min-height:0;padding:3px}.col{grid-template-rows:auto repeat(var(--r),minmax(38px,1fr));gap:4px}
+.qt{font-size:22px}.opt{min-height:44px;font-size:18px}.note{font-size:16px}
+.say{font-size:17px}.game{gap:5px}.portret .chip{height:120px}
+.podium .st{height:auto;padding-block:12px 6px}
+}
+@media(hover:hover){
+.ic:hover{background:var(--wine)}
+.way:hover{transform:translateY(-3px)}
+.go:not(:disabled):hover{background:#52e2d0}
+.alt:hover{background:rgba(255,241,218,.26)}
+.sheet .alt:hover{background:#ffe2c4}
+.names .x:hover{background:#ffe2c4}
+.tag:not([aria-pressed=true]):hover{background:#f0cda2}
+button.cell:hover{background:linear-gradient(180deg,#5fe6d5 0 49%,#17a295 49% 51%,#2fd0bd 51%);color:var(--ink)}
+button.opt:not(.sel):hover{background:#fff}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-v="start">
+<header class="bar">
+<button class="ic" id="bBack" data-a="home" aria-label="Strona główna" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.500 12 4l8 7.500M6.500 10v9.500h11V10"/></svg></button>
+<span class="ttl">Gramy va banque</span>
+<button class="ic" id="bUndo" data-a="undo" aria-label="Cofnij" title="Cofnij" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 3 9l5 5M3 9h11a5.500 5.500 0 0 1 0 11h-4"/></svg></button>
+<button class="ic" id="bMenu" data-a="menu" aria-label="Przerwa" title="Przerwa" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button>
+<button class="ic" id="bSnd" data-a="snd" aria-label="Dźwięk" title="Dźwięk"></button>
+<button class="ic" id="bFull" data-a="full" aria-label="Pełny ekran" title="Pełny ekran" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+</header>
+<main id="app" tabindex="-1"></main>
+<dialog id="dlg" aria-label="Okienko"></dialog>
+<script>
+{
+// Bank pytań. Grupy: 0 = sport, 1 = wiedza ogólna, 2 = na luzie.
+// Pytanie: [poziom 1–5, treść, dobra odpowiedź, [trzy złe], dopisek].
+// Nowe pytania dopisuj na końcu listy kategorii: numer na liście to stały identyfikator.
+const GROUPS = ['Sport', 'Wiedza ogólna', 'Na luzie'];
+const BANK = [
+{k:'pn', g:0, n:'Piłka nożna', q:[
+[1,'W jakim kraju urodził się Cristiano Ronaldo?','W Portugalii',['W Hiszpanii','W Brazylii','We Włoszech'],'Na Maderze, w mieście Funchal.'],
+[1,'Z ilu metrów wykonuje się rzut karny?','Z 11',['Z 8','Z 9','Z 10'],'Dlatego mówi się „jedenastka”.'],
+[1,'Który klub gra na stadionie Camp Nou?','FC Barcelona',['Real Madryt','Atlético Madryt','Sevilla'],''],
+[2,'Kto wygrał mundial w 2026 roku?','Hiszpania',['Argentyna','Francja','Anglia'],'W finale 1:0 z Argentyną po golu Ferrana Torresa w dogrywce.'],
+[2,'Które dwa kraje zorganizowały Euro 2012?','Polska i Ukraina',['Austria i Szwajcaria','Belgia i Holandia','Polska i Niemcy'],'Finał rozegrano w Kijowie: Hiszpania – Włochy 4:0.'],
+[2,'Który kraj zdobył najwięcej tytułów mistrza świata?','Brazylia',['Niemcy','Włochy','Argentyna'],'Pięć: w 1958, 1962, 1970, 1994 i 2002 roku.'],
+[3,'Który polski bramkarz został bohaterem finału Ligi Mistrzów w Stambule w 2005 roku?','Jerzy Dudek',['Artur Boruc','Tomasz Kuszczak','Jan Tomaszewski'],'Liverpool przegrywał z Milanem 0:3, a wygrał w rzutach karnych.'],
+[3,'W którym roku polscy piłkarze zdobyli olimpijskie złoto?','1972',['1974','1976','1982'],'W Monachium, w finale 2:1 z Węgrami.'],
+[3,'Kto był królem strzelców mundialu w 1974 roku?','Grzegorz Lato',['Gerd Müller','Kazimierz Deyna','Andrzej Szarmach'],'Strzelił siedem goli.'],
+[3,'Kto był królem strzelców mundialu w 2026 roku?','Kylian Mbappé',['Lionel Messi','Erling Haaland','Harry Kane'],'Dziesięć goli. Drugi był Messi, osiem.'],
+[4,'Ile goli w dziewięć minut strzelił Robert Lewandowski Wolfsburgowi w 2015 roku?','Pięć',['Dwa','Trzy','Cztery'],'Wszedł z ławki po przerwie.'],
+[4,'Kto strzelił gola dla Polski w remisie 1:1 na Wembley w 1973 roku?','Jan Domarski',['Grzegorz Lato','Robert Gadocha','Włodzimierz Lubański'],'Ten remis dał Polsce awans na mundial.'],
+[4,'Kto strzelił zwycięskiego gola w finale mundialu 2014?','Mario Götze',['Thomas Müller','Miroslav Klose','Toni Kroos'],'W 113. minucie meczu Niemcy – Argentyna.'],
+[5,'Który polski klub zagrał w finale Pucharu Zdobywców Pucharów w 1970 roku?','Górnik Zabrze',['Legia Warszawa','Ruch Chorzów','Wisła Kraków'],'Przegrał w Wiedniu 1:2 z Manchesterem City.'],
+[5,'Kto na jednym mundialu strzelił aż 13 goli?','Just Fontaine',['Pelé','Gerd Müller','Eusébio'],'Francuz, na mundialu w Szwecji w 1958 roku.'],
+[5,'Który bramkarz dostał Złotą Piłkę w 1963 roku?','Lew Jaszyn',['Gordon Banks','Dino Zoff','Sepp Maier'],'Reprezentant ZSRR, zwany Czarnym Pająkiem.'],
+[5,'Kto wygrał pierwsze mistrzostwa Europy, w 1960 roku?','ZSRR',['Jugosławia','Francja','Hiszpania'],'W finale w Paryżu 2:1 z Jugosławią.'],
+]},
+{k:'sk', g:0, n:'Skoki narciarskie', q:[
+[1,'W jakim mieście stoi Wielka Krokiew?','W Zakopanem',['W Wiśle','W Szczyrku','W Karpaczu'],''],
+[1,'Który z tych sportowców jest znany ze skoków narciarskich?','Dawid Kubacki',['Hubert Hurkacz','Wojciech Szczęsny','Bartosz Kurek'],''],
+[1,'Z jakiego kraju pochodzi Ryōyū Kobayashi?','Z Japonii',['Z Korei Południowej','Z Chin','Z Kazachstanu'],''],
+[2,'Jak nazywa się lądowanie z jedną nogą wysuniętą do przodu?','Telemark',['Slalom','Szpagat','Kristiania'],'Bez niego sędziowie odejmują punkty za styl.'],
+[2,'W jakiej miejscowości stoi skocznia imienia Adama Małysza?','W Wiśle',['W Zakopanem','W Szczyrku','W Ustroniu'],'To rodzinna miejscowość Małysza.'],
+[2,'Za co, oprócz odległości i stylu, skoczkowi dodaje się lub odejmuje punkty?','Za wiatr',['Za wiek','Za wagę','Za prędkość na progu'],'A także za zmianę długości najazdu, czyli belki.'],
+[3,'Ile Kryształowych Kul za klasyfikację generalną zdobył Adam Małysz?','Cztery',['Pięć','Sześć','Siedem'],'W sezonach 2000/01, 2001/02, 2002/03 i 2006/07.'],
+[3,'Ile złotych medali olimpijskich ma Kamil Stoch?','Trzy',['Jeden','Dwa','Cztery'],'Dwa z Soczi (2014) i jeden z Pjongczangu (2018).'],
+[3,'Kto zdobył trzy medale dla Polski na igrzyskach w 2026 roku?','Kacper Tomasiak',['Kamil Stoch','Dawid Kubacki','Paweł Wąsek'],'Dwa srebra i brąz. Jedno srebro w duecie z Pawłem Wąskiem.'],
+[3,'W jakim mieście zaczyna się Turniej Czterech Skoczni?','W Oberstdorfie',['W Innsbrucku','W Bischofshofen','W Garmisch-Partenkirchen'],''],
+[4,'Kto jako pierwszy wygrał wszystkie cztery konkursy jednego Turnieju Czterech Skoczni?','Sven Hannawald',['Janne Ahonen','Jens Weissflog','Kamil Stoch'],'W sezonie 2001/02. Stoch powtórzył to w sezonie 2017/18.'],
+[4,'Kto zdobył olimpijskie złoto w skokach w Sapporo w 1972 roku?','Wojciech Fortuna',['Stanisław Marusarz','Piotr Fijas','Stanisław Bobak'],'To było pierwsze zimowe złoto dla Polski.'],
+[4,'Gdzie stoi mamucia skocznia Letalnica?','W Planicy',['W Vikersund','W Lahti','W Oberstdorfie'],'Planica leży w Słowenii.'],
+[5,'Kto jako pierwszy ustał skok na 250 metrów?','Peter Prevc',['Anders Fannemel','Stefan Kraft','Johann André Forfang'],'W Vikersund w lutym 2015 roku.'],
+[5,'Ile razy Noriaki Kasai startował na zimowych igrzyskach?','Osiem',['Pięć','Sześć','Siedem'],'Od Albertville 1992 do Pjongczangu 2018.'],
+[5,'Jaki rekord świata ustanowił Domen Prevc w Planicy w marcu 2025 roku?','254,5 m',['251,5 m','252 m','253,5 m'],'Poprzedni rekord, 253,5 m, należał do Stefana Krafta.'],
+[5,'Który skoczek rozsławił styl V pod koniec lat 80.?','Jan Boklöv',['Matti Nykänen','Jens Weissflog','Andreas Felder'],'Szwed, zdobywca Pucharu Świata w sezonie 1988/89.'],
+]},
+{k:'io', g:0, n:'Igrzyska', q:[
+[1,'Ile kół jest na fladze olimpijskiej?','Pięć',['Cztery','Sześć','Siedem'],''],
+[1,'W jakim mieście odbyły się letnie igrzyska w 2024 roku?','W Paryżu',['W Tokio','W Londynie','W Los Angeles'],''],
+[1,'Dokończ olimpijskie hasło: „Szybciej, wyżej…”','„…mocniej”',['„…dalej”','„…dłużej”','„…lepiej”'],'Od 2021 roku z dopiskiem „razem”.'],
+[2,'Kto zdobył złoto we wspinaczce na czas w Paryżu w 2024 roku?','Aleksandra Mirosław',['Aleksandra Kałucka','Natalia Kałucka','Anna Brożek'],'To było jedyne polskie złoto tamtych igrzysk.'],
+[2,'W jakiej dyscyplinie Robert Korzeniowski zdobył cztery olimpijskie złota?','W chodzie sportowym',['W maratonie','W biegu na 5000 m','W pięcioboju'],''],
+[2,'Które miasta gościły zimowe igrzyska w 2026 roku?','Mediolan i Cortina d’Ampezzo',['Turyn i Sestriere','Grenoble i Albertville','Innsbruck i Salzburg'],''],
+[2,'W jakiej konkurencji Anita Włodarczyk zdobyła trzy olimpijskie złota?','W rzucie młotem',['W rzucie dyskiem','W pchnięciu kulą','W rzucie oszczepem'],''],
+[3,'W jakim mieście Władysław Kozakiewicz pokazał swój słynny gest?','W Moskwie',['W Montrealu','W Monachium','W Los Angeles'],'W 1980 roku. Skoczył o tyczce 5,78 m: złoto i rekord świata.'],
+[3,'Kto doprowadził do odrodzenia igrzysk pod koniec XIX wieku?','Pierre de Coubertin',['Jules Rimet','Juan Antonio Samaranch','Gustave Eiffel'],''],
+[3,'Który pływak ma 23 złote medale olimpijskie?','Michael Phelps',['Mark Spitz','Ian Thorpe','Caeleb Dressel'],''],
+[3,'W którym roku w Atenach odbyły się pierwsze nowożytne igrzyska?','1896',['1886','1900','1912'],''],
+[4,'Kto zdobył pierwsze olimpijskie złoto dla Polski?','Halina Konopacka',['Janusz Kusociński','Stanisława Walasiewicz','Jadwiga Jędrzejowska'],'W rzucie dyskiem, Amsterdam 1928.'],
+[4,'Który polski bokser zdobył dwa olimpijskie złota?','Jerzy Kulej',['Zbigniew Pietrzykowski','Marian Kasprzyk','Leszek Drogosz'],'Tokio 1964 i Meksyk 1968.'],
+[4,'Ile medali olimpijskich zdobyła Irena Szewińska?','Siedem',['Cztery','Pięć','Sześć'],'Trzy złote, dwa srebrne i dwa brązowe.'],
+[5,'Który poeta zdobył dla Polski olimpijskie złoto w konkursie literackim?','Kazimierz Wierzyński',['Julian Tuwim','Jan Lechoń','Leopold Staff'],'W 1928 roku, za tom „Laur olimpijski”.'],
+[5,'W jakiej dyscyplinie mistrzem olimpijskim z Montrealu był Janusz Pyciak-Peciak?','W pięcioboju nowoczesnym',['W szermierce','W jeździectwie','W kajakarstwie'],''],
+[5,'Które miasto ma zorganizować letnie igrzyska w 2032 roku?','Brisbane',['Los Angeles','Stambuł','Doha'],'Los Angeles gości je w 2028 roku.'],
+]},
+{k:'pm', g:0, n:'Polscy mistrzowie', q:[
+[1,'W jakiej dyscyplinie sukcesy odnosi Iga Świątek?','W tenisie',['W siatkówce','W pływaniu','W golfie'],''],
+[1,'Kto był strongmanem, zanim zaczął walczyć w MMA?','Mariusz Pudzianowski',['Mamed Chalidow','Andrzej Gołota','Jan Błachowicz'],''],
+[1,'W jakiej dyscyplinie mistrzynią była Justyna Kowalczyk?','W biegach narciarskich',['W biathlonie','W narciarstwie alpejskim','W łyżwiarstwie'],''],
+[2,'Który Polak wygrał wyścig Formuły 1?','Robert Kubica',['Krzysztof Hołowczyc','Rafał Sonik','Kajetan Kajetanowicz'],'Grand Prix Kanady w 2008 roku.'],
+[2,'W jakiej dyscyplinie dwa olimpijskie srebra zdobyła Maja Włoszczowska?','W kolarstwie górskim',['W wioślarstwie','W triathlonie','W kajakarstwie'],'Pekin 2008 i Rio 2016.'],
+[2,'Jakim stylem Otylia Jędrzejczak popłynęła po złoto w Atenach?','Motylkowym',['Dowolnym','Grzbietowym','Klasycznym'],'Na 200 metrów, w 2004 roku.'],
+[2,'W jakiej konkurencji Tomasz Majewski zdobył dwa olimpijskie złota?','W pchnięciu kulą',['W rzucie dyskiem','W rzucie młotem','W rzucie oszczepem'],'Pekin 2008 i Londyn 2012.'],
+[3,'Kto jako drugi człowiek na świecie zdobył wszystkie ośmiotysięczniki?','Jerzy Kukuczka',['Krzysztof Wielicki','Wojciech Kurtyka','Leszek Cichy'],'W 1987 roku. Pierwszy był Reinhold Messner.'],
+[3,'Kto w 2014 roku został mistrzem świata w kolarstwie szosowym?','Michał Kwiatkowski',['Rafał Majka','Maciej Bodnar','Zenon Jaskuła'],''],
+[3,'Która Polka jako pierwsza zdobyła Mount Everest?','Wanda Rutkiewicz',['Kinga Baranowska','Anna Czerwińska','Martyna Wojciechowska'],'16 października 1978 roku, w dniu wyboru Karola Wojtyły na papieża.'],
+[3,'W jakiej dyscyplinie Zbigniew Bródka zdobył złoto w Soczi?','W łyżwiarstwie szybkim',['W biegach narciarskich','W short tracku','W biathlonie'],'Wygrał o trzy tysięczne sekundy.'],
+[4,'Kto w 1980 roku wszedł zimą na Everest z Krzysztofem Wielickim?','Leszek Cichy',['Jerzy Kukuczka','Andrzej Zawada','Maciej Berbeka'],'To było pierwsze zimowe wejście na ośmiotysięcznik.'],
+[4,'Który polski kolarz cztery razy wygrał Wyścig Pokoju?','Ryszard Szurkowski',['Stanisław Szozda','Lech Piasecki','Stanisław Królak'],'W 1970, 1971, 1973 i 1975 roku.'],
+[4,'Kto wygrał bieg na 10 000 metrów na igrzyskach w 1932 roku?','Janusz Kusociński',['Bronisław Malinowski','Zdzisław Krzyszkowiak','Kazimierz Zimny'],'W Los Angeles.'],
+[5,'W jakiej konkurencji Bronisław Malinowski zdobył złoto w Moskwie?','3000 m z przeszkodami',['Maraton','5000 m','1500 m'],''],
+[5,'W jakiej dyscyplinie dwukrotnym mistrzem olimpijskim był Waldemar Baszanowski?','W podnoszeniu ciężarów',['W zapasach','W boksie','W szermierce'],'Tokio 1964 i Meksyk 1968.'],
+[5,'Który Polak stanął na podium Tour de France w 1993 roku?','Zenon Jaskuła',['Lech Piasecki','Dariusz Baranowski','Czesław Lang'],'Zajął trzecie miejsce.'],
+]},
+{k:'hs', g:0, n:'Hala sportowa', q:[
+[1,'Do ilu punktów gra się zwykłego seta w siatkówce?','Do 25',['Do 15','Do 21','Do 30'],'Z przewagą dwóch punktów. Tie-break gra się do 15.'],
+[1,'W jaką grę gra się w NBA?','W koszykówkę',['W siatkówkę','W hokeja','W piłkę ręczną'],''],
+[1,'Ile punktów daje w koszykówce celny rzut zza łuku?','Trzy',['Dwa','Cztery','Pięć'],''],
+[2,'Jak nazywa się siatkarz, który nosi inną koszulkę i gra tylko w obronie?','Libero',['Rozgrywający','Przyjmujący','Atakujący'],''],
+[2,'W jakim klubie Michael Jordan zdobył sześć mistrzostw NBA?','Chicago Bulls',['Los Angeles Lakers','Boston Celtics','New York Knicks'],''],
+[2,'Ilu zawodników jednej drużyny gra naraz w piłce ręcznej, licząc bramkarza?','Siedmiu',['Czterech','Pięciu','Sześciu'],''],
+[2,'Jak nazywano polskie siatkarki, mistrzynie Europy z 2003 i 2005 roku?','Złotka',['Perełki','Orlice','Diamenty'],'Trenerem był Andrzej Niemczyk.'],
+[3,'Kto trenował siatkarzy, gdy zdobyli olimpijskie złoto w Montrealu?','Hubert Wagner',['Kazimierz Górski','Andrzej Niemczyk','Raúl Lozano'],'Za mordercze treningi nazywano go Katem.'],
+[3,'Kogo polscy siatkarze pokonali w finale mistrzostw Europy w 2026 roku?','Francję',['Włochy','Słowenię','Serbię'],'3:1 w Mediolanie, pod wodzą Nikoli Grbicia.'],
+[3,'Kto prowadził polskich piłkarzy ręcznych, gdy zostali wicemistrzami świata w 2007 roku?','Bogdan Wenta',['Michael Biegler','Tałant Dujszebajew','Piotr Przybecki'],''],
+[3,'Kto w jednym meczu NBA rzucił 100 punktów?','Wilt Chamberlain',['Michael Jordan','Kobe Bryant','Kareem Abdul-Jabbar'],'W 1962 roku.'],
+[4,'Kto jako pierwszy Polak zagrał w NBA?','Cezary Trybański',['Marcin Gortat','Maciej Lampe','Adam Wójcik'],'W 2002 roku, w Memphis Grizzlies.'],
+[4,'Na jakiej wysokości jest górna krawędź siatki w siatkówce mężczyzn?','2,43 m',['2,24 m','2,35 m','2,40 m'],'U kobiet jest to 2,24 m.'],
+[4,'W jakim klubie Marcin Gortat grał w finale NBA w 2009 roku?','Orlando Magic',['Phoenix Suns','Washington Wizards','Los Angeles Clippers'],''],
+[4,'Kto trenował polskich siatkarzy, gdy zostali mistrzami świata w 2014 roku?','Stéphane Antiga',['Vital Heynen','Andrea Anastasi','Nikola Grbić'],'Vital Heynen zdobył z nimi złoto w 2018 roku.'],
+[5,'Jak pierwotnie nazywała się siatkówka?','Mintonette',['Netball','Pelota','Volanto'],'Wymyślił ją William G. Morgan w 1895 roku.'],
+[5,'Kto wymyślił koszykówkę?','James Naismith',['William G. Morgan','Abner Doubleday','Walter Camp'],'W 1891 roku. Pierwszymi koszami były kosze na brzoskwinie.'],
+[5,'W którym roku polscy siatkarze pierwszy raz zostali mistrzami świata?','1974',['1966','1978','2006'],'Na mistrzostwach w Meksyku.'],
+]},
+{k:'rs', g:0, n:'Rakiety i silniki', q:[
+[1,'Na jakiej nawierzchni gra się w Wimbledonie?','Na trawie',['Na mączce','Na betonie','Na piasku'],''],
+[1,'Jaką flagą kończy się wyścig samochodowy?','W czarno-białą szachownicę',['Czerwoną','Niebieską','Żółtą'],''],
+[1,'Z jakiego kraju pochodzi Novak Djoković?','Z Serbii',['Z Chorwacji','Ze Słowenii','Z Czech'],''],
+[2,'Czego nie ma motocykl żużlowy?','Hamulców',['Silnika','Sprzęgła','Siodełka'],''],
+[2,'Jakim wynikiem Iga Świątek wygrała finał Wimbledonu w 2025 roku?','6:0, 6:0',['6:2, 6:1','6:4, 6:3','7:5, 6:4'],'Z Amandą Anisimovą, w niecałą godzinę.'],
+[2,'Jaki owoc ze śmietanką jest przysmakiem Wimbledonu?','Truskawki',['Maliny','Wiśnie','Brzoskwinie'],''],
+[2,'W jakim zespole Michael Schumacher zdobył pięć tytułów z rzędu?','Ferrari',['McLaren','Williams','Red Bull'],'W latach 2000–2004.'],
+[3,'Jak w tenisie po angielsku mówi się na wynik „zero”?','Love',['Nil','Zero','Blank'],''],
+[3,'Kto w 2010 roku został mistrzem świata na żużlu?','Tomasz Gollob',['Jarosław Hampel','Bartosz Zmarzlik','Piotr Protasiewicz'],''],
+[3,'Ile razy Rafael Nadal wygrał Roland Garros?','14',['10','12','13'],''],
+[3,'Jaki legendarny wyścig Robert Kubica wygrał w czerwcu 2025 roku?','24h Le Mans',['Rajd Dakar','Indianapolis 500','Rajd Monte Carlo'],'W żółtym Ferrari, z Ye Yifeiem i Philem Hansonem.'],
+[4,'Kto w 2013 roku jako pierwszy Polak zagrał w półfinale Wimbledonu w singlu?','Jerzy Janowicz',['Hubert Hurkacz','Łukasz Kubot','Wojciech Fibak'],'Przegrał z Andym Murrayem.'],
+[4,'Który kierowca zginął na torze Imola 1 maja 1994 roku?','Ayrton Senna',['Niki Lauda','Gilles Villeneuve','James Hunt'],''],
+[4,'Kto wygrał Rajd Dakar 2015 w klasie quadów?','Rafał Sonik',['Krzysztof Hołowczyc','Adam Małysz','Jakub Przygoński'],''],
+[5,'Która Polka zagrała w finale Wimbledonu w 1937 roku?','Jadwiga Jędrzejowska',['Halina Konopacka','Stanisława Walasiewicz','Maria Kwaśniewska'],''],
+[5,'Kto w 1973 roku został pierwszym polskim mistrzem świata na żużlu?','Jerzy Szczakiel',['Edward Jancarz','Zenon Plech','Antoni Woryna'],'Na Stadionie Śląskim w Chorzowie.'],
+[5,'W jakim klubie Bartosz Zmarzlik zaczynał karierę?','Stal Gorzów',['Unia Leszno','Apator Toruń','Falubaz Zielona Góra'],''],
+[5,'Kto w 1950 roku został pierwszym mistrzem świata Formuły 1?','Giuseppe Farina',['Juan Manuel Fangio','Alberto Ascari','Stirling Moss'],''],
+]},
+{k:'zg', g:0, n:'Zasady gry', q:[
+[1,'Ile minut trwa mecz piłki nożnej bez doliczonego czasu i dogrywki?','90',['80','100','120'],''],
+[1,'Jakie dwie dyscypliny łączy biathlon?','Biegi narciarskie i strzelanie',['Skoki i biegi narciarskie','Bieganie i pływanie','Łyżwy i strzelanie'],''],
+[1,'Jaką kartką sędzia wyrzuca piłkarza z boiska?','Czerwoną',['Żółtą','Niebieską','Czarną'],''],
+[2,'Ile pól ma szachownica?','64',['72','81','100'],''],
+[2,'Jaki dystans ma maraton?','42,195 km',['43,195 km','44,195 km','45 km'],''],
+[2,'Od czego zaczyna się triathlon?','Od pływania',['Od biegu','Od jazdy rowerem','Od strzelania'],''],
+[2,'Ile kręgli stoi na torze w bowlingu?','10',['8','9','12'],'W klasycznych kręglach jest ich 9.'],
+[3,'Ile dołków ma pełne pole golfowe?','18',['9','12','16'],''],
+[3,'Ile trwa jedna tercja w hokeju na lodzie?','20 minut',['15 minut','25 minut','30 minut'],''],
+[3,'Ile najwięcej punktów można zdobyć trzema lotkami w darcie?','180',['200','240','300'],''],
+[3,'Po co w curlingu szczotkuje się lód?','Żeby kamień pojechał dalej',['Żeby zatrzymać kamień','Żeby zgarnąć śnieg','Żeby zaznaczyć tor'],'Szczotkowanie zmniejsza tarcie.'],
+[4,'Ile płotków jest w biegu na 110 metrów przez płotki?','10',['11','12','13'],''],
+[4,'Ilu zawodników jednej drużyny gra w rugby union?','15',['11','13','17'],'W rugby league gra 13.'],
+[4,'Ile punktów ma maksymalny break w snookerze?','147',['100','127','140'],''],
+[4,'Jak nazywa się ocena, która w judo od razu kończy walkę?','Ippon',['Waza-ari','Kata','Hajime'],'Hajime to komenda „zaczynać”.'],
+[5,'W jakim sporcie części meczu to „chukkery”?','W polo',['W krykiecie','W baseballu','W lacrosse'],''],
+[5,'Ile waży kula, którą pchają mężczyźni?','7,26 kg',['5 kg','6,25 kg','8 kg'],'Kobiety pchają kulę o wadze 4 kg.'],
+[5,'W której broni szermierczej trafienia liczą się na całym ciele?','W szpadzie',['We florecie','W szabli','W żadnej'],''],
+[5,'Jak w golfie nazywa się wynik o dwa uderzenia lepszy od normy?','Eagle',['Birdie','Bogey','Albatros'],'Birdie to jedno uderzenie mniej, a albatros trzy.'],
+]},
+{k:'gs', g:1, n:'Świat na mapie', q:[
+[1,'Jak nazywa się najwyższa góra świata?','Mount Everest',['K2','Kilimandżaro','Mont Blanc'],''],
+[1,'Który kraj na mapie przypomina but?','Włochy',['Grecja','Hiszpania','Chorwacja'],''],
+[1,'Na którym kontynencie leży Kenia?','W Afryce',['W Azji','W Ameryce Południowej','W Australii'],''],
+[2,'Jakie miasto jest stolicą Australii?','Canberra',['Sydney','Melbourne','Perth'],''],
+[2,'Które miasto leży i w Europie, i w Azji?','Stambuł',['Ateny','Kair','Ankara'],''],
+[2,'Który kraj ma dziś najwięcej mieszkańców?','Indie',['Chiny','USA','Indonezja'],'Od 2023 roku. Wcześniej były to Chiny.'],
+[2,'W jakim kraju leży Machu Picchu?','W Peru',['W Meksyku','W Boliwii','W Chile'],''],
+[3,'Jak dawniej nazywała się Sri Lanka?','Cejlon',['Syjam','Birma','Persja'],''],
+[3,'Które jezioro jest najgłębsze na świecie?','Bajkał',['Tanganika','Jezioro Wiktorii','Jezioro Górne'],'Ma ponad 1600 metrów głębokości.'],
+[3,'Jakie miasto jest stolicą Mongolii?','Ułan Bator',['Astana','Biszkek','Duszanbe'],''],
+[3,'Jak nazywa się najdłuższy łańcuch górski na lądzie?','Andy',['Himalaje','Alpy','Ural'],''],
+[4,'Do jakiego państwa należy Wyspa Wielkanocna?','Do Chile',['Do Peru','Do Ekwadoru','Do Nowej Zelandii'],''],
+[4,'Które państwo leży w całości wewnątrz RPA?','Lesotho',['Eswatini','Botswana','Namibia'],''],
+[4,'Jak nazywa się najwyższy wodospad świata?','Salto Angel',['Niagara','Iguaçu','Wodospady Wiktorii'],'W Wenezueli, 979 metrów.'],
+[5,'Jakie miasto jest stolicą Burkina Faso?','Wagadugu',['Bamako','Niamej','Akra'],''],
+[5,'Które państwo, licząc terytoria zamorskie, ma najwięcej stref czasowych?','Francja',['Rosja','USA','Wielka Brytania'],'Dwanaście. Rosja ma jedenaście.'],
+[5,'Które państwo, oprócz Liechtensteinu, graniczy tylko z krajami bez dostępu do morza?','Uzbekistan',['Mongolia','Czad','Boliwia'],'Kazachstan i Turkmenistan leżą nad Morzem Kaspijskim, ale to jezioro.'],
+[5,'Na jakiej wyspie leżą państwa Haiti i Dominikana?','Na Hispanioli',['Na Jamajce','Na Portoryko','Na Gwadelupie'],''],
+]},
+{k:'pl', g:1, n:'Polska na mapie', q:[
+[1,'Która rzeka jest najdłuższa w Polsce?','Wisła',['Odra','Warta','Bug'],''],
+[1,'Jak nazywa się najwyższy szczyt Polski?','Rysy',['Giewont','Śnieżka','Babia Góra'],''],
+[1,'W jakim mieście w południe na ratuszu trykają się koziołki?','W Poznaniu',['W Toruniu','W Krakowie','W Lublinie'],''],
+[2,'Ile województw ma Polska?','16',['14','17','49'],'Do końca 1998 roku było ich 49.'],
+[2,'Które jezioro jest największe w Polsce?','Śniardwy',['Mamry','Gopło','Hańcza'],''],
+[2,'W jakim mieście działa Centrum Nauki Kopernik?','W Warszawie',['W Toruniu','We Fromborku','W Gdyni'],''],
+[2,'Nad jaką rzeką leży Legnica?','Nad Kaczawą',['Nad Bobrem','Nad Nysą Kłodzką','Nad Bystrzycą'],''],
+[3,'W jakich górach leży Tarnica?','W Bieszczadach',['W Gorcach','W Pieninach','W Sudetach'],''],
+[3,'Które jezioro jest najgłębsze w Polsce?','Hańcza',['Śniardwy','Drawsko','Wigry'],'Ma ponad 100 metrów głębokości.'],
+[3,'Z iloma państwami graniczy Polska?','Z siedmioma',['Z sześcioma','Z ośmioma','Z dziewięcioma'],''],
+[3,'Na jakim terenie leży największa depresja w Polsce?','Na Żuławach',['Na Kujawach','Na Polesiu','Na Kaszubach'],'Najniżej jest Marzęcino, około 2 metrów poniżej poziomu morza.'],
+[4,'Które województwo ma najmniejszą powierzchnię?','Opolskie',['Śląskie','Świętokrzyskie','Lubuskie'],''],
+[4,'W jakiej miejscowości leży najdalej na północ wysunięty punkt Polski?','W Jastrzębiej Górze',['W Helu','W Łebie','W Karwi'],'Stoi tam obelisk Gwiazda Północy.'],
+[4,'Jak nazywa się najwyższy szczyt Gór Świętokrzyskich?','Łysica',['Ślęża','Święty Krzyż','Radunia'],''],
+[5,'W jakim mieście ma siedzibę wojewoda lubuski?','W Gorzowie Wielkopolskim',['W Zielonej Górze','W Żarach','W Nowej Soli'],'W Zielonej Górze działają marszałek i sejmik.'],
+[5,'W którym roku pod Legnicą rozegrała się bitwa z Mongołami?','1241',['1138','1291','1331'],'Zginął w niej książę Henryk Pobożny.'],
+[5,'Jak nazywa się największa wyspa leżąca w całości w Polsce?','Wolin',['Uznam','Karsibór','Wyspa Sobieszewska'],'Uznam jest większy, ale jego większa część należy do Niemiec.'],
+]},
+{k:'hi', g:1, n:'Historia', q:[
+[1,'W którym roku Mieszko I przyjął chrzest?','966',['997','1025','1138'],''],
+[1,'W którym roku wybuchło powstanie warszawskie?','1944',['1939','1943','1945'],''],
+[1,'Kto był pierwszym prezydentem USA?','Jerzy Waszyngton',['Abraham Lincoln','Thomas Jefferson','Benjamin Franklin'],''],
+[2,'Kto był pierwszym królem Polski?','Bolesław Chrobry',['Mieszko I','Kazimierz Wielki','Władysław Łokietek'],'Koronowany w 1025 roku.'],
+[2,'Kto pokonał Turków pod Wiedniem w 1683 roku?','Jan III Sobieski',['Stefan Batory','Zygmunt III Waza','Stanisław Żółkiewski'],''],
+[2,'W którym roku runął mur berliński?','1989',['1990','1991','1993'],''],
+[2,'Który król przeniósł się z dworem z Krakowa do Warszawy?','Zygmunt III Waza',['Zygmunt Stary','Stefan Batory','Jan III Sobieski'],''],
+[3,'W jakiej bitwie Napoleon ostatecznie przegrał w 1815 roku?','Pod Waterloo',['Pod Austerlitz','Pod Lipskiem','Pod Borodino'],''],
+[3,'Kto był pierwszym prezydentem Polski?','Gabriel Narutowicz',['Józef Piłsudski','Ignacy Mościcki','Stanisław Wojciechowski'],'Zginął w zamachu pięć dni po zaprzysiężeniu.'],
+[3,'Który król uciekł nocą z Krakowa, żeby objąć tron Francji?','Henryk Walezy',['Ludwik Węgierski','August II Mocny','Stanisław Leszczyński'],'W czerwcu 1574 roku.'],
+[3,'Ile żon miał Henryk VIII?','Sześć',['Trzy','Cztery','Pięć'],''],
+[4,'W którym roku zawarto unię lubelską?','1569',['1385','1410','1655'],''],
+[4,'Kto odkrył grobowiec Tutanchamona?','Howard Carter',['Heinrich Schliemann','Kazimierz Michałowski','Arthur Evans'],'W 1922 roku.'],
+[4,'Ile lat trwała wojna stuletnia?','116',['99','100','106'],'Od 1337 do 1453 roku, z przerwami.'],
+[4,'Kto był komendantem Westerplatte we wrześniu 1939 roku?','Henryk Sucharski',['Władysław Raginis','Stanisław Dąbek','Henryk Dobrzański'],''],
+[5,'Jak nazywał się koń Aleksandra Wielkiego?','Bucefał',['Rosynant','Marengo','Kasztanka'],'Marengo nosił Napoleona, a Kasztanka Piłsudskiego.'],
+[5,'Jaki pokój zakończył wojnę trzydziestoletnią?','Westfalski',['Wersalski','Augsburski','Oliwski'],'W 1648 roku.'],
+[5,'Który cesarz stracił tron w 476 roku, gdy upadł Rzym na Zachodzie?','Romulus Augustulus',['Neron','Justynian','Marek Aureliusz'],''],
+]},
+{k:'na', g:1, n:'Nauka', q:[
+[1,'Która planeta leży najbliżej Słońca?','Merkury',['Wenus','Mars','Jowisz'],''],
+[1,'Jaki wzór chemiczny ma woda?','H₂O',['CO₂','NaCl','O₃'],''],
+[1,'Ile zębów ma dorosły człowiek z kompletem ósemek?','32',['26','28','30'],''],
+[2,'Jaki pierwiastek ma symbol Fe?','Żelazo',['Fluor','Fosfor','Miedź'],'Od łacińskiego „ferrum”.'],
+[2,'Jakiego gazu jest najwięcej w powietrzu?','Azotu',['Tlenu','Dwutlenku węgla','Wodoru'],'Około 78%. Tlenu jest około 21%.'],
+[2,'Który narząd produkuje insulinę?','Trzustka',['Wątroba','Nerki','Śledziona'],''],
+[2,'Jakie dwa pierwiastki odkryła Maria Skłodowska-Curie razem z mężem?','Polon i rad',['Rad i radon','Uran i tor','Polon i pluton'],''],
+[3,'Ile kości ma dorosły człowiek?','206',['156','256','306'],'Noworodek ma ich więcej, część z czasem się zrasta.'],
+[3,'Kto odkrył penicylinę?','Alexander Fleming',['Ludwik Pasteur','Robert Koch','Edward Jenner'],'W 1928 roku.'],
+[3,'Jak długo światło ze Słońca leci do Ziemi?','Około 8 minut',['Około 8 sekund','Około 8 godzin','Około 8 dni'],''],
+[3,'Jakiego pierwiastka jest najwięcej we Wszechświecie?','Wodoru',['Tlenu','Węgla','Helu'],''],
+[4,'Ile wynosi temperatura zera bezwzględnego?','−273,15 °C',['−100 °C','−196 °C','−459 °C'],'W −196 °C wrze ciekły azot.'],
+[4,'Gdzie w ciele człowieka jest najmniejsza kość?','W uchu',['W nosie','W stopie','W palcu'],'To strzemiączko, ma około 3 mm.'],
+[4,'Ile chromosomów ma zwykła komórka ciała człowieka?','46',['23','44','48'],''],
+[5,'Kto sformułował zasadę nieoznaczoności?','Werner Heisenberg',['Erwin Schrödinger','Niels Bohr','Max Planck'],''],
+[5,'Ile ziemskich dni trwa rok na Merkurym?','88',['225','365','687'],'225 dni trwa rok na Wenus, a 687 na Marsie.'],
+[5,'Czym zajmuje się mikolog?','Grzybami',['Mchami','Owadami','Mikroskopami'],''],
+]},
+{k:'zw', g:1, n:'Zwierzęta', q:[
+[1,'Które zwierzę lądowe biega najszybciej?','Gepard',['Lew','Koń','Struś'],''],
+[1,'Ile nóg ma pająk?','Osiem',['Sześć','Dziesięć','Dwanaście'],''],
+[1,'Co jest głównym pokarmem pandy wielkiej?','Bambus',['Eukaliptus','Owoce','Ryby'],''],
+[2,'Które zwierzę jest największe na świecie?','Płetwal błękitny',['Słoń afrykański','Rekin wielorybi','Kaszalot'],''],
+[2,'Który ssak naprawdę lata, a nie tylko szybuje?','Nietoperz',['Polatucha','Wiewiórka','Lemur'],''],
+[2,'Jak nazywa się zimowe legowisko niedźwiedzia?','Gawra',['Nora','Żeremie','Matecznik'],'Żeremie budują bobry.'],
+[2,'Który ssak składa jaja?','Dziobak',['Leniwiec','Pancernik','Mrówkojad'],''],
+[3,'Ile serc ma ośmiornica?','Trzy',['Jedno','Dwa','Osiem'],''],
+[3,'Który gryzoń jest największy na świecie?','Kapibara',['Bóbr','Jeżozwierz','Nutria'],''],
+[3,'Który ptak potrafi lecieć do tyłu?','Koliber',['Jerzyk','Jaskółka','Zimorodek'],''],
+[3,'Jak nazywa się samiec pszczoły?','Truteń',['Trzmiel','Szerszeń','Robotnica'],''],
+[4,'Jakiego koloru jest skóra niedźwiedzia polarnego pod futrem?','Czarnego',['Białego','Różowego','Szarego'],''],
+[4,'Które zwierzę robi kupy w kształcie kostek?','Wombat',['Koala','Leniwiec','Kapibara'],''],
+[4,'Jak długo trwa ciąża słonicy?','Około 22 miesięcy',['Około 9 miesięcy','Około 14 miesięcy','Około 18 miesięcy'],''],
+[4,'Jak nazywa się samica łosia?','Klępa',['Łania','Locha','Koza'],'Łania to samica jelenia, locha dzika, a koza sarny.'],
+[5,'Jakie małpy żyją dziko na Gibraltarze?','Makaki',['Pawiany','Gibony','Kapucynki'],''],
+[5,'Który gad jest największy na świecie?','Krokodyl różańcowy',['Waran z Komodo','Anakonda','Żółw skórzasty'],''],
+[5,'Jakiego koloru jest krew ośmiornicy?','Niebieskiego',['Czerwonego','Zielonego','Żółtego'],'Tlen przenosi w niej miedź, a nie żelazo.'],
+]},
+{k:'jp', g:1, n:'Po polsku', q:[
+[1,'Dokończ przysłowie: „Gdzie kucharek sześć…”','„…tam nie ma co jeść”',['„…tam dobrze zjeść”','„…tam długo się je”','„…tam pełno w garnku”'],''],
+[1,'Dokończ przysłowie: „Bez pracy nie ma…”','„…kołaczy”',['„…pieniędzy”','„…zabawy”','„…chleba”'],''],
+[1,'Która pisownia jest poprawna?','na pewno',['napewno','na-pewno','na pewnno'],''],
+[2,'Która forma jest poprawna?','wziąć',['wziąść','wziąźć','wziońć'],''],
+[2,'Jak powiedzieć poprawnie: „Czekałem…”?','„…półtora roku”',['„…półtorej roku”','„…półtorego roku”','„…pół tora roku”'],'Półtora roku, ale półtorej godziny.'],
+[2,'Jak nazywa się słowo, które czyta się tak samo od tyłu, na przykład „kajak”?','Palindrom',['Anagram','Synonim','Akronim'],''],
+[2,'Kogo dawniej nazywano białogłową?','Kobietę',['Bociana','Starca','Anioła'],''],
+[3,'Co znaczy „bynajmniej”?','Wcale nie',['Przynajmniej','Co najmniej','Prawie na pewno'],''],
+[3,'Kim jest adwersarz?','Przeciwnikiem',['Prawnikiem','Doradcą','Wspólnikiem'],''],
+[3,'Jak pisze się ludową nazwę kukułki?','gżegżółka',['grzegrzółka','gżegrzółka','grzegżułka'],''],
+[3,'Ile liter ma polski alfabet?','32',['24','26','29'],'Bez q, v i x.'],
+[4,'Jak nazywa się zestawienie sprzecznych słów, na przykład „żywy trup”?','Oksymoron',['Pleonazm','Eufemizm','Hiperbola'],''],
+[4,'Jak nazywa się „masło maślane”, czyli zbędne powtórzenie?','Pleonazm',['Oksymoron','Paradoks','Neologizm'],''],
+[4,'Jak od 2026 roku zapisuje się nazwy mieszkańców miast?','Wielką literą: Warszawianin',['Małą literą: warszawianin','Raz tak, raz tak','W cudzysłowie'],'To jedna ze zmian Rady Języka Polskiego.'],
+[4,'Co znaczy „per aspera ad astra”?','Przez trudy do gwiazd',['Chwytaj dzień','Kości zostały rzucone','Poznaj samego siebie'],''],
+[5,'Kogo dawniej nazywano cyrulikiem?','Golarza, który też leczył',['Wędrownego kupca','Nadwornego błazna','Strażnika miejskiego'],''],
+[5,'Kogo pogardliwie nazywano kauzyperdą?','Kiepskiego adwokata',['Nudnego księdza','Złego lekarza','Chciwego karczmarza'],''],
+[5,'Kim był bakałarz?','Nauczycielem',['Kupcem','Bednarzem','Katem'],''],
+]},
+{k:'ks', g:1, n:'Książki', q:[
+[1,'Kto napisał „Pana Tadeusza”?','Adam Mickiewicz',['Juliusz Słowacki','Henryk Sienkiewicz','Cyprian Norwid'],''],
+[1,'Do jakiej szkoły chodził Harry Potter?','Do Hogwartu',['Do Narnii','Do Akademii Pana Kleksa','Do Rivendell'],''],
+[1,'Jak ma na imię wiedźmin z Rivii?','Geralt',['Jaskier','Vesemir','Yarpen'],''],
+[2,'Jak nazywa się główny bohater „Lalki”?','Stanisław Wokulski',['Ignacy Rzecki','Cezary Baryka','Tomasz Judym'],''],
+[2,'Kto napisał „Rok 1984”?','George Orwell',['Aldous Huxley','Ray Bradbury','Stanisław Lem'],''],
+[2,'Który z tych detektywów jest Belgiem?','Herkules Poirot',['Sherlock Holmes','Porucznik Columbo','Philip Marlowe'],'Wymyśliła go Agatha Christie.'],
+[2,'W jakim mieście mieszkali Romeo i Julia?','W Weronie',['W Wenecji','We Florencji','W Rzymie'],''],
+[3,'Kto dostał literacką Nagrodę Nobla za „Chłopów”?','Władysław Reymont',['Henryk Sienkiewicz','Stefan Żeromski','Bolesław Prus'],'W 1924 roku.'],
+[3,'Kto wymyślił Pana Samochodzika?','Zbigniew Nienacki',['Alfred Szklarski','Edmund Niziurski','Adam Bahdaj'],''],
+[3,'Jak nazywa się bohater „Zbrodni i kary”?','Raskolnikow',['Karamazow','Oniegin','Woland'],''],
+[3,'Kto napisał „Mistrza i Małgorzatę”?','Michaił Bułhakow',['Fiodor Dostojewski','Lew Tołstoj','Anton Czechow'],''],
+[4,'Jak naprawdę nazywał się Bolesław Prus?','Aleksander Głowacki',['Henryk Goldszmit','Józef Korzeniowski','Tadeusz Żeleński'],'Goldszmit to Janusz Korczak, a Korzeniowski to Joseph Conrad.'],
+[4,'Kto napisał „Sto lat samotności”?','Gabriel García Márquez',['Mario Vargas Llosa','Jorge Luis Borges','Julio Cortázar'],''],
+[4,'Kto jest autorem „Cesarza” i „Hebanu”?','Ryszard Kapuściński',['Melchior Wańkowicz','Mariusz Szczygieł','Hanna Krall'],''],
+[5,'Która powieść zaczyna się od zdania, że szczęśliwe rodziny są do siebie podobne?','„Anna Karenina”',['„Wojna i pokój”','„Duma i uprzedzenie”','„Rodzina Połanieckich”'],''],
+[5,'W jakim mieście wybucha zaraza w „Dżumie” Camusa?','W Oranie',['W Algierze','W Marsylii','W Tunisie'],''],
+[5,'Za który rok Olga Tokarczuk dostała Nagrodę Nobla?','Za 2018',['Za 2017','Za 2019','Za 2020'],'Ogłoszono ją dopiero w 2019 roku, razem z nagrodą za 2019.'],
+]},
+{k:'fi', g:2, n:'Film i seriale', q:[
+[1,'Jak ma na imię chłopiec, który na święta został sam w domu?','Kevin',['Buzz','Harry','Marv'],''],
+[1,'Jak nazywa się zielony ogr z bagna?','Shrek',['Hulk','Grinch','Yoda'],''],
+[1,'Jak nazywają się skłóceni sąsiedzi z „Samych swoich”?','Pawlak i Kargul',['Kiepski i Paździoch','Bolek i Lolek','Kwinto i Duńczyk'],''],
+[2,'Kto zagrał Jacka w „Titanicu”?','Leonardo DiCaprio',['Brad Pitt','Johnny Depp','Matt Damon'],''],
+[2,'Jaki kryptonim miał Hans Kloss?','J-23',['W-11','007','K-2'],''],
+[2,'Kto wyreżyserował „Misia”?','Stanisław Bareja',['Juliusz Machulski','Marek Koterski','Sylwester Chęciński'],''],
+[2,'W jakiej wsi toczy się akcja „Rancza”?','W Wilkowyjach',['W Grabinie','W Leśnej Górze','W Lipcach'],''],
+[3,'Jak nazywał się kasiarz z filmu „Vabank”?','Kwinto',['Kramer','Duńczyk','Szpicbródka'],'Zagrał go Jan Machulski, ojciec reżysera.'],
+[3,'Kto wyreżyserował „Pianistę”?','Roman Polański',['Andrzej Wajda','Steven Spielberg','Agnieszka Holland'],''],
+[3,'Który polski film dostał Oscara w 2015 roku?','„Ida”',['„Zimna wojna”','„Katyń”','„Boże Ciało”'],''],
+[3,'Jaki numer miał czołg „Rudy”?','102',['100','104','112'],''],
+[4,'Kto zagrał Nikodema Dyzmę w serialu z 1980 roku?','Roman Wilhelmi',['Adolf Dymsza','Jerzy Stuhr','Cezary Pazura'],'Adolf Dymsza grał go w filmie z 1956 roku.'],
+[4,'Ile Oscarów dostał „Titanic”?','11',['12','13','14'],'Tyle samo mają „Ben-Hur” i „Powrót króla”.'],
+[4,'Kto skomponował muzykę do „Draculi” Coppoli z 1992 roku?','Wojciech Kilar',['Zbigniew Preisner','Krzysztof Komeda','Jan A.P. Kaczmarek'],''],
+[5,'Który polski operator dostał Oscara za „Listę Schindlera”?','Janusz Kamiński',['Sławomir Idziak','Paweł Edelman','Witold Sobociński'],''],
+[5,'Na jakiej pustynnej planecie dorastał Luke Skywalker?','Tatooine',['Hoth','Naboo','Endor'],''],
+[5,'Jak nazywa się hotel z „Lśnienia”?','Overlook',['Bates','Continental','Grand Budapest'],''],
+]},
+{k:'mu', g:2, n:'Muzyka', q:[
+[1,'Kto śpiewał „Billie Jean” i „Thriller”?','Michael Jackson',['Prince','Stevie Wonder','Lionel Richie'],''],
+[1,'Na jakim instrumencie grał Fryderyk Chopin?','Na fortepianie',['Na skrzypcach','Na organach','Na wiolonczeli'],''],
+[1,'Z jakiego kraju pochodzi zespół ABBA?','Ze Szwecji',['Z Norwegii','Z Danii','Z Holandii'],''],
+[2,'Kto śpiewa „Małgośkę”?','Maryla Rodowicz',['Anna Jantar','Krystyna Prońko','Halina Frąckowiak'],''],
+[2,'Z jakiego miasta pochodzili Beatlesi?','Z Liverpoolu',['Z Londynu','Z Manchesteru','Z Birmingham'],''],
+[2,'Który zespół nagrał „Autobiografię”?','Perfect',['Lady Pank','Republika','Oddział Zamknięty'],''],
+[2,'W jakim mieście odbywa się Krajowy Festiwal Piosenki Polskiej?','W Opolu',['W Sopocie','W Kołobrzegu','W Zielonej Górze'],''],
+[3,'Kto śpiewał „Nic nie może przecież wiecznie trwać”?','Anna Jantar',['Irena Jarocka','Halina Kunicka','Zdzisława Sośnicka'],''],
+[3,'Które miejsce na Eurowizji w 1994 roku zajęła Edyta Górniak?','Drugie',['Pierwsze','Trzecie','Piąte'],'Z piosenką „To nie ja!”.'],
+[3,'Kto skomponował operę „Halka”?','Stanisław Moniuszko',['Karol Szymanowski','Fryderyk Chopin','Ignacy Jan Paderewski'],''],
+[3,'W jakim zespole śpiewał Ryszard Riedel?','W Dżemie',['W Maanamie','W TSA','W Perfekcie'],''],
+[4,'Ile klawiszy ma standardowy fortepian?','88',['90','96','100'],''],
+[4,'W którym roku odbył się słynny festiwal Woodstock w USA?','1969',['1965','1972','1977'],''],
+[4,'Kto skomponował „Bolero”?','Maurice Ravel',['Claude Debussy','Georges Bizet','Erik Satie'],''],
+[4,'Kto wygrał Konkurs Chopinowski w 1975 roku?','Krystian Zimerman',['Rafał Blechacz','Maurizio Pollini','Janusz Olejniczak'],'Rafał Blechacz wygrał w 2005 roku.'],
+[5,'Kto urodził się jako Reginald Dwight?','Elton John',['Sting','David Bowie','Rod Stewart'],'Sting to Gordon Sumner, a Bowie to David Jones.'],
+[5,'Który teledysk MTV pokazała jako pierwszy, w 1981 roku?','„Video Killed the Radio Star”',['„Thriller”','„Take On Me”','„Girls on Film”'],'Zespołu The Buggles.'],
+[5,'Kto w 1982 roku nagrał z Budką Suflera „Jolka, Jolka, pamiętasz”?','Felicjan Andrzejczak',['Krzysztof Cugowski','Grzegorz Markowski','Romuald Lipko'],'Krzysztofa Cugowskiego nie było wtedy w zespole.'],
+]},
+{k:'ku', g:2, n:'Kuchnia', q:[
+[1,'Z czego robi się barszcz czerwony?','Z buraków',['Z pomidorów','Z papryki','Z czerwonej kapusty'],''],
+[1,'Z jakiego kraju pochodzi sushi?','Z Japonii',['Z Chin','Z Tajlandii','Z Wietnamu'],''],
+[1,'Z jakiego miasta pochodzą rogale świętomarcińskie?','Z Poznania',['Z Torunia','Z Krakowa','Z Lublina'],''],
+[2,'Co jest głównym składnikiem guacamole?','Awokado',['Zielony groszek','Ogórek','Szpinak'],''],
+[2,'Z czego robi się hummus?','Z ciecierzycy',['Z soczewicy','Z fasoli','Z soi'],''],
+[2,'Z jakiego mleka powstaje głównie oscypek?','Z owczego',['Z koziego','Z krowiego','Z bawolego'],''],
+[2,'Jak nazywa się hiszpańska zupa pomidorowa podawana na zimno?','Gazpacho',['Minestrone','Bouillabaisse','Solanka'],''],
+[3,'Z czego robi się tequilę?','Z agawy',['Z kukurydzy','Z trzciny cukrowej','Z opuncji'],''],
+[3,'Z jakiego zboża jest kasza manna?','Z pszenicy',['Z kukurydzy','Z prosa','Z owsa'],''],
+[3,'Jaki ser jest w klasycznym tiramisu?','Mascarpone',['Ricotta','Mozzarella','Feta'],''],
+[3,'Która przyprawa jest najdroższa na świecie?','Szafran',['Wanilia','Kardamon','Cynamon'],'Znamiona krokusów zbiera się ręcznie.'],
+[3,'Co dosłownie znaczy „al dente”?','Na ząb',['Na szybko','Na miękko','Na talerz'],''],
+[4,'Z czego robi się kaszę jaglaną?','Z prosa',['Z jęczmienia','Z gryki','Z orkiszu'],''],
+[4,'W jakiej skali mierzy się ostrość papryczek?','Scoville’a',['Beauforta','Mohsa','Richtera'],''],
+[4,'Co nadaje tonikowi gorzki smak?','Chinina',['Kofeina','Imbir','Tanina'],''],
+[4,'Jak nazywa się piąty smak, obok słodkiego, słonego, kwaśnego i gorzkiego?','Umami',['Kimchi','Wasabi','Dashi'],''],
+[5,'Z czego pszczoły robią miód spadziowy?','Z wydzieliny mszyc',['Z nektaru lipy','Z pyłku sosny','Z soku z kory'],''],
+[5,'Od jakiego wypieku wywodzi się francuski croissant?','Od austriackiego kipferla',['Od włoskiej focaccii','Od polskiego obwarzanka','Od belgijskiego gofra'],''],
+[5,'Który owoc jest zakazany w wielu hotelach w Azji z powodu zapachu?','Durian',['Liczi','Rambutan','Mangostan'],''],
+]},
+{k:'pr', g:2, n:'PRL i lata 90.', q:[
+[1,'Jaki samochód nazywano maluchem?','Fiata 126p',['Poloneza','Syrenę','Trabanta'],''],
+[1,'Jak wabił się pies „Czterech pancernych”?','Szarik',['Cywil','Reksio','Saba'],''],
+[1,'Kto zasłynął jako prowadzący „Jeden z dziesięciu”?','Tadeusz Sznuk',['Zygmunt Chajzer','Karol Strasburger','Krzysztof Ibisz'],''],
+[2,'Co dostawał pechowiec w programie „Idź na całość”?','Zonka',['Gonga','Kapcia','Bambosza'],''],
+[2,'W którym roku wprowadzono stan wojenny?','1981',['1970','1980','1983'],''],
+[2,'W jakim sklepie za PRL płaciło się dolarami?','W Peweksie',['W Społem','W Cepelii','W Supersamie'],'Albo bonami Pekao.'],
+[2,'Co łapał wilk w kieszonkowej grze z ZSRR?','Jajka',['Zające','Ryby','Piłki'],''],
+[3,'Jakiego programu dla dzieci nie nadano rano 13 grudnia 1981 roku?','„Teleranka”',['„5-10-15”','„Ziarna”','„Domowego przedszkola”'],''],
+[3,'Która brazylijska telenowela przyciągnęła Polaków przed telewizory w połowie lat 80.?','„Niewolnica Isaura”',['„Esmeralda”','„Zbuntowany anioł”','„Dynastia”'],''],
+[3,'Kto był pierwszym Polakiem w kosmosie?','Mirosław Hermaszewski',['Zenon Jankowski','Sławosz Uznański-Wiśniewski','Jan Twardowski'],'W 1978 roku. Drugi, w 2025 roku, był Sławosz Uznański-Wiśniewski.'],
+[3,'W jakim mieście zaczęto produkować Fiata 126p?','W Bielsku-Białej',['W Warszawie','W Lublinie','W Poznaniu'],'W 1973 roku. Później składano go też w Tychach.'],
+[4,'W którym roku otwarto pierwszego McDonalda w Polsce?','1992',['1989','1990','1991'],'17 czerwca w Warszawie, przy Marszałkowskiej.'],
+[4,'Kto jako pierwszy prowadził „Koło fortuny” w TVP?','Wojciech Pijanowski',['Stanisław Mikulski','Krzysztof Tyniec','Paweł Wawrzecki'],''],
+[4,'Jak nazywał się polski odpowiednik coca-coli z czasów PRL?','Polo-Cockta',['Ptyś','Mirinda','Frugo'],''],
+[5,'Kto skonstruował polski minikomputer K-202?','Jacek Karpiński',['Marian Rejewski','Stefan Kudelski','Jan Czochralski'],''],
+[5,'Kto był ostatnim I sekretarzem KC PZPR?','Mieczysław Rakowski',['Wojciech Jaruzelski','Czesław Kiszczak','Stanisław Kania'],''],
+[5,'Jaki tytuł miała pierwsza polska telenowela z końca lat 80.?','„W labiryncie”',['„Klan”','„Matki, żony i kochanki”','„Złotopolscy”'],''],
+]},
+{k:'sw', g:2, n:'Święta', q:[
+[1,'Ile potraw tradycyjnie stawia się na wigilijnym stole?','Dwanaście',['Siedem','Dziesięć','Trzynaście'],''],
+[1,'Czym dzielimy się przed wigilijną kolacją?','Opłatkiem',['Makowcem','Karpiem','Piernikiem'],''],
+[1,'Jak ma na imię renifer z czerwonym nosem?','Rudolf',['Olaf','Sven','Bambi'],''],
+[2,'Jak nazywa się msza odprawiana w noc Bożego Narodzenia?','Pasterka',['Roraty','Rezurekcja','Nieszpory'],''],
+[2,'Jakie dary przynieśli Trzej Królowie?','Złoto, kadzidło i mirrę',['Złoto, srebro i miedź','Złoto, miód i oliwę','Perły, jedwab i kadzidło'],''],
+[2,'Kto nagrał „Last Christmas”?','Wham!',['Modern Talking','Duran Duran','A-ha'],'W 1984 roku.'],
+[2,'Jak nazywa się skąpiec z „Opowieści wigilijnej”?','Ebenezer Scrooge',['Oliver Twist','Bob Cratchit','David Copperfield'],''],
+[2,'Które miasto słynie z konkursu szopek na Rynku Głównym?','Kraków',['Wrocław','Warszawa','Poznań'],''],
+[3,'W jakim kraju powstała kolęda „Cicha noc”?','W Austrii',['W Niemczech','W Szwajcarii','W Polsce'],'W 1818 roku w Oberndorfie koło Salzburga.'],
+[3,'W którym fińskim mieście urzęduje Święty Mikołaj?','W Rovaniemi',['W Helsinkach','W Tampere','W Turku'],''],
+[3,'Którego świętego wspomina się w drugi dzień Bożego Narodzenia?','Szczepana',['Jana','Józefa','Sylwestra'],''],
+[4,'Kto napisał słowa kolędy „Bóg się rodzi”?','Franciszek Karpiński',['Jan Kochanowski','Ignacy Krasicki','Adam Mickiewicz'],''],
+[4,'Biskupem jakiego miasta był święty Mikołaj?','Miry',['Bari','Efezu','Antiochii'],'Leży w dzisiejszej Turcji. Do Bari trafiły relikwie świętego.'],
+[4,'W jakim kraju na Boże Narodzenie je się kurczaka z KFC?','W Japonii',['W Korei Południowej','W Australii','W Kanadzie'],'Kubełki trzeba zamawiać z wyprzedzeniem.'],
+[4,'Jak nazywa się alpejski potwór, który chodzi z Mikołajem i straszy niegrzeczne dzieci?','Krampus',['Golem','Grinch','Yeti'],''],
+[5,'Który kraj co roku od 1947 wysyła choinkę na Trafalgar Square w Londynie?','Norwegia',['Szwecja','Finlandia','Kanada'],'To podziękowanie za pomoc w czasie wojny.'],
+[5,'Do jakiego państwa należy Wyspa Bożego Narodzenia na Oceanie Indyjskim?','Do Australii',['Do Wielkiej Brytanii','Do Indonezji','Do Nowej Zelandii'],''],
+[5,'Jaka polska tradycja w 2018 roku trafiła na listę niematerialnego dziedzictwa UNESCO?','Krakowskie szopki',['Dzielenie się opłatkiem','Śmigus-dyngus','Chodzenie z turoniem'],'To był pierwszy polski wpis na tę listę.'],
+[5,'Gdzie na święta życzą sobie „God Jul”?','W Szwecji i Norwegii',['W Holandii i Belgii','W Austrii i Szwajcarii','W Irlandii i Szkocji'],''],
+]},
+{k:'pi', g:2, n:'Pieniądze', q:[
+[1,'Jaką walutą płaci się w Wielkiej Brytanii?','Funtem',['Euro','Frankiem','Koroną'],''],
+[1,'Jaką walutą płaci się w Czechach?','Koroną',['Euro','Forintem','Złotym'],''],
+[1,'W jakim mieście jest Wall Street?','W Nowym Jorku',['W Londynie','W Chicago','W Waszyngtonie'],''],
+[2,'Kto jest na banknocie 100 zł?','Władysław Jagiełło',['Bolesław Chrobry','Kazimierz Wielki','Jan III Sobieski'],''],
+[2,'Jakie zwierzę symbolizuje wzrosty na giełdzie?','Byk',['Niedźwiedź','Orzeł','Koń'],'Niedźwiedź oznacza spadki.'],
+[2,'Jaką walutę mieli Włosi przed euro?','Liry',['Franki','Pesety','Drachmy'],''],
+[2,'Jak nazywa się indeks 20 dużych spółek warszawskiej giełdy?','WIG20',['DAX','Nasdaq','mWIG40'],''],
+[3,'Kto jest na banknocie 500 zł?','Jan III Sobieski',['Zygmunt III Waza','Stefan Batory','Stanisław August'],''],
+[3,'W którym roku ze złotówek zniknęły cztery zera?','1995',['1997','1999','2002'],'10 000 starych złotych zamieniło się w 1 nowy.'],
+[3,'W jakim mieście ma siedzibę Europejski Bank Centralny?','We Frankfurcie nad Menem',['W Brukseli','W Luksemburgu','W Strasburgu'],''],
+[3,'Jakim pseudonimem podpisał się twórca bitcoina?','Satoshi Nakamoto',['Vitalik Buterin','Haruki Murakami','Charlie Lee'],''],
+[4,'Kto jest na banknocie 100 dolarów?','Benjamin Franklin',['Jerzy Waszyngton','Abraham Lincoln','Alexander Hamilton'],'Nigdy nie był prezydentem USA.'],
+[4,'Co to jest ETF?','Fundusz notowany na giełdzie',['Podatek od zysków','Rodzaj kredytu','Bank centralny'],''],
+[4,'Który kraj jako pierwszy uznał bitcoina za oficjalny środek płatniczy?','Salwador',['Panama','Malta','Szwajcaria'],'W 2021 roku.'],
+[4,'W jakim kraju w XVII wieku wybuchła gorączka tulipanowa?','W Holandii',['W Anglii','W Turcji','We Francji'],'Cebulka potrafiła kosztować tyle co dom.'],
+[5,'Ile spółek notowano na pierwszej sesji warszawskiej giełdy w 1991 roku?','Pięć',['Dwie','Dziesięć','Dwadzieścia'],'Tonsil, Próchnik, Krosno, Kable i Exbud.'],
+[5,'Ile waży uncja trojańska złota?','Około 31,1 g',['Około 20 g','Około 25 g','Około 28,3 g'],''],
+[5,'Kto zaprojektował banknoty z polskimi władcami?','Andrzej Heidrich',['Jan Matejko','Andrzej Pągowski','Stanisław Wyspiański'],''],
+[5,'Jaką walutą płaci się w Gruzji?','Lari',['Dramem','Manatem','Lewem'],''],
+]},
+{k:'wo', g:2, n:'Woda', q:[
+[1,'Jak nazywa się lód zwisający z dachu?','Sopel',['Szron','Gołoledź','Kra'],''],
+[1,'Nad jakim morzem leży Polska?','Nad Bałtyckim',['Nad Północnym','Nad Czarnym','Nad Śródziemnym'],''],
+[1,'W którym morzu człowiek unosi się na wodzie bez wysiłku?','W Martwym',['W Czerwonym','W Czarnym','W Bałtyckim'],'Woda jest tam bardzo słona.'],
+[2,'Który kanał łączy Atlantyk z Pacyfikiem?','Panamski',['Sueski','Koryncki','Kiloński'],''],
+[2,'Kto według legendy krzyknął „Eureka!”, wyskakując z kąpieli?','Archimedes',['Pitagoras','Sokrates','Arystoteles'],''],
+[2,'Jak nazywały się rzymskie wodociągi?','Akwedukty',['Katakumby','Termy','Amfory'],''],
+[2,'Jak nazywa się najgłębsze miejsce oceanów?','Rów Mariański',['Rów Filipiński','Rów Atakamski','Rów Portorykański'],''],
+[3,'Która rzeka jest najdłuższa w Europie?','Wołga',['Dunaj','Ren','Dniepr'],''],
+[3,'Ile procent powierzchni Ziemi pokrywa woda?','Około 71%',['Około 61%','Około 81%','Około 91%'],''],
+[3,'Co sprawia, że woda jest twarda?','Dużo wapnia i magnezu',['Dużo chloru','Niska temperatura','Dużo żelaza'],'Stąd kamień w czajniku.'],
+[3,'Kto trzy razy przepłynął Atlantyk kajakiem?','Aleksander Doba',['Marek Kamiński','Leonid Teliga','Roman Paszke'],''],
+[4,'Przez ile stolic przepływa Dunaj?','Przez cztery',['Przez trzy','Przez pięć','Przez sześć'],'Wiedeń, Bratysława, Budapeszt i Belgrad.'],
+[4,'Ile procent wody na Ziemi to woda słodka?','Około 2,5%',['Około 10%','Około 15%','Około 25%'],''],
+[4,'Który wodospad jest najwyższy w Polsce?','Wielka Siklawa',['Kamieńczyk','Wodogrzmoty Mickiewicza','Szklarka'],'W Tatrach, około 70 metrów.'],
+[4,'Z jakiej studni woda wypływa sama, pod własnym ciśnieniem?','Z artezyjskiej',['Z abisyńskiej','Z kopanej','Z chłonnej'],''],
+[5,'Która Polka jako pierwsza kobieta na świecie samotnie opłynęła Ziemię?','Krystyna Chojnowska-Liskiewicz',['Teresa Remiszewska','Natasza Caban','Marta Sziłajtis-Obiegło'],'W latach 1976–1978, na jachcie „Mazurek”.'],
+[5,'W jakim mieście działa „Czajka”, największa oczyszczalnia ścieków w Polsce?','W Warszawie',['W Krakowie','W Łodzi','W Gdańsku'],''],
+[5,'Jak nazywa się najgłębszy punkt Rowu Mariańskiego?','Głębia Challengera',['Głębia Posejdona','Głębia Kolumba','Głębia Nautilusa'],''],
+]},
+];
+// Pytania finałowe: [dziedzina, treść, dobra odpowiedź, [trzy złe], dopisek].
+const FINALS = [
+['Sport','Kto na jednych igrzyskach wygrał biegi na 5000 m, 10 000 m i maraton?','Emil Zátopek',['Paavo Nurmi','Abebe Bikila','Lasse Virén'],'Helsinki 1952. Maraton biegł wtedy pierwszy raz w życiu.'],
+['Geografia','Które państwo leży na wszystkich czterech półkulach?','Kiribati',['Ekwador','Indonezja','Malediwy'],'Jego wyspy leżą na Pacyfiku po obu stronach równika i południka 180°.'],
+['Geografia','Która stolica w Europie leży najwyżej nad poziomem morza?','Andorra la Vella',['Madryt','Berno','Sofia'],'1023 metry, w Pirenejach.'],
+['Nauka','Który pierwiastek odkryto najpierw na Słońcu, a dopiero potem na Ziemi?','Hel',['Wodór','Neon','Tytan'],'Nazwa pochodzi od greckiego słowa „helios”, czyli Słońce.'],
+['Wynalazki','Który Polak opracował metodę, dzięki której powstaje krzem do procesorów?','Jan Czochralski',['Ignacy Łukasiewicz','Stefan Kudelski','Jacek Karpiński'],'Podobno zaczęło się od pomyłki: zanurzył pióro w roztopionej cynie zamiast w atramencie.'],
+['Historia','Który Polak został marszałkiem Francji?','Józef Poniatowski',['Jan Henryk Dąbrowski','Tadeusz Kościuszko','Józef Bem'],'Mianował go Napoleon w 1813 roku, trzy dni przed śmiercią księcia pod Lipskiem.'],
+['Historia','Ile trwała najkrótsza wojna w historii, Wielka Brytania – Zanzibar?','Niecałą godzinę',['Jeden dzień','Trzy dni','Tydzień'],'W 1896 roku, około 40 minut.'],
+['Przyroda','Który kręgowiec żyje najdłużej?','Rekin polarny',['Żółw słoniowy','Wal grenlandzki','Papuga ara'],'Zwany też grenlandzkim. Naukowcy szacują, że żyje ponad 250 lat.'],
+['Język','Z jakiego języka pochodzi słowo „robot”?','Z czeskiego',['Z angielskiego','Z niemieckiego','Z rosyjskiego'],'Pojawiło się w sztuce „R.U.R.” Karela Čapka z 1920 roku.'],
+['Film','Za jaką animację Zbigniew Rybczyński dostał Oscara w 1983 roku?','„Tango”',['„Katedra”','„Piotruś i wilk”','„Reksio”'],''],
+['Pieniądze','Ile waży sztaba złota, jakie banki centralne trzymają w skarbcach?','Około 12,5 kg',['Około 1 kg','Około 5 kg','Około 10 kg'],'To 400 uncji trojańskich.'],
+['Literatura','Na podstawie czyjej książki powstał film „Czas apokalipsy”?','Josepha Conrada',['Ernesta Hemingwaya','Grahama Greene’a','Jerzego Kosińskiego'],'„Jądro ciemności”. Autor naprawdę nazywał się Józef Korzeniowski.'],
+['Polska','Który zamek jest największym ceglanym zamkiem świata?','Zamek w Malborku',['Zamek w Windsorze','Hradczany w Pradze','Zamek Neuschwanstein'],''],
+['Wynalazki','Kto wynalazł lampę naftową?','Ignacy Łukasiewicz',['Thomas Edison','Alfred Nobel','Jan Szczepanik'],'Pierwsze lampy zapłonęły we Lwowie w 1853 roku.'],
+['Sport','Który kraj jako jedyny zagrał na wszystkich mundialach?','Brazylia',['Niemcy','Włochy','Argentyna'],''],
+['Kuchnia','Która przekąska zawdzięcza nazwę hrabiemu, który nie chciał wstawać od kart?','Sandwich',['Hamburger','Hot dog','Nachos'],'John Montagu, hrabia Sandwich, żył w XVIII wieku.'],
+['Kosmos','Na której planecie doba trwa dłużej niż rok?','Na Wenus',['Na Merkurym','Na Marsie','Na Uranie'],'Obrót wokół osi zajmuje jej 243 dni, a okrążenie Słońca 225.'],
+['Geografia','Który kraj ma najdłuższą linię brzegową na świecie?','Kanada',['Australia','Rosja','Indonezja'],''],
+['Historia','Trzech z nich złamało szyfr Enigmy. Kto do nich nie należał?','Stefan Banach',['Marian Rejewski','Jerzy Różycki','Henryk Zygalski'],''],
+['Sport','Ile trwał najdłuższy mecz tenisowy w historii?','Ponad 11 godzin',['Ponad 6 godzin','Ponad 8 godzin','Ponad 15 godzin'],'Isner – Mahut, Wimbledon 2010. Ostatni set skończył się 70:68.'],
+['Hazard','Ile wynosi suma wszystkich liczb na kole ruletki?','666',['555','777','1000'],'Dlatego ruletkę nazywa się diabelską grą.'],
+['Sztuka','Który obraz skradziono z Luwru w 1911 roku?','„Mona Lisa”',['„Dama z gronostajem”','„Słoneczniki”','„Krzyk”'],'Złodziej trzymał ją dwa lata w mieszkaniu.'],
+['Kosmos','Kto jako drugi człowiek stanął na Księżycu?','Buzz Aldrin',['Michael Collins','John Glenn','Jurij Gagarin'],''],
+['Historia','W jakim mieście w 1914 roku zastrzelono arcyksięcia Franciszka Ferdynanda?','W Sarajewie',['W Belgradzie','W Wiedniu','W Budapeszcie'],''],
+['Muzyka','Który z tych muzyków był premierem Polski?','Ignacy Jan Paderewski',['Karol Szymanowski','Stanisław Moniuszko','Henryk Wieniawski'],'W 1919 roku podpisał traktat wersalski.'],
+['Geografia','Która rzeka przepływa przez najwięcej państw?','Dunaj',['Nil','Ren','Amazonka'],'Przez dziesięć albo wzdłuż ich granic.'],
+['Liczby','Ile jest liczb pierwszych mniejszych od 20?','8',['9','10','11'],'2, 3, 5, 7, 11, 13, 17 i 19.'],
+];
+
+/* ===================== USTAWIENIA STRONY ===================== */
+// Adres tej strony do zaproszeń. Strona sama go nie odczyta, więc jest wpisany na stałe.
+const LINK = location.protocol === 'https:' && !window.claude ? location.origin + location.pathname : 'https://claude.ai/artifact/ECnXfaBMLeWTjWCnX4nFFz';
+
+/* ===================== DROBIAZGI ===================== */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const num = n => (n < 0 ? '−' : '') + Math.abs(n);
+const plus = n => (n > 0 ? '+' : '') + num(n);
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const kropka = s => s.endsWith('.') ? s : s + '.';
+const odm = (n, a, b, c) => n === 1 ? a : n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14) ? b : c;
+const hm = t => new Date(t).toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
+const dzien = t => new Date(t).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long' });
+function kiedy(t) {
+  const d = new Date(t).toDateString(), n = new Date();
+  const j = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1);
+  return (d === n.toDateString() ? 'dziś' : d === j.toDateString() ? 'jutro' : dzien(t)) + ' o ' + hm(t);
+}
+// Pamięć przeglądarki; gdy jest zablokowana, gra działa dalej bez niej.
+const mem = {};
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('vb.' + k); if (v !== null) return JSON.parse(v); } catch {} return k in mem ? mem[k] : d; },
+  set(k, v) { mem[k] = v; try { localStorage.setItem('vb.' + k, JSON.stringify(v)); } catch {} },
+  del(k) { delete mem[k]; try { localStorage.removeItem('vb.' + k); } catch {} }
+};
+// Losowanie z ziarna: na każdym telefonie daje dokładnie ten sam wynik.
+const rng = seed => { let t = seed >>> 0; return () => { t = (t + 0x6D2B79F5) | 0; let x = Math.imul(t ^ (t >>> 15), 1 | t); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; };
+const mix32 = n => { n = Math.imul(n ^ (n >>> 16), 0x45d9f3b); n = Math.imul(n ^ (n >>> 16), 0x45d9f3b); return (n ^ (n >>> 16)) >>> 0; };
+const tasuj = (a, r = Math.random) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ===================== PYTANIA ===================== */
+const CAT = Object.fromEntries(BANK.map(c => [c.k, c]));
+const QS = {};
+BANK.forEach(c => c.q.forEach((q, i) => QS[c.k + i] = { cat: c.n, k: c.k, lv: q[0], q: q[1], o: [q[2], ...q[3]], n: q[4] }));
+FINALS.forEach((f, i) => QS['f' + i] = { cat: f[0], k: 'f', lv: 5, q: f[1], o: [f[2], ...f[3]], n: f[4] });
+const ILE = Object.keys(QS).length;
+const pula = (k, lv) => CAT[k].q.map((q, i) => q[0] === lv ? k + i : null).filter(Boolean);
+// Tych pytań nie da się zadać bez wariantów.
+const zWariantami = id => /z tych|z nich|pisownia|forma jest|Czekałem|Czego nie ma/.test(QS[id].q);
+// Kolejność wariantów: liczby rosnąco, reszta losowo. Pozycja 0 w „o” to dobra odpowiedź.
+const SLOWA = { jed: 1, dwa: 2, dwi: 2, trz: 3, czt: 4, pię: 5, sze: 6, sie: 7, osi: 8, ośm: 8, dzi: 9 };
+function liczba(s) {
+  const m = s.match(/^(?:(?:Z|Do|Przez|Za|Około|Ponad)\s)?([−-]?\d+(?:[ ,]\d+)*)(.*)$/);
+  if (m) return [parseFloat(m[1].replace('−', '-').replace(/ /g, '').replace(',', '.')), m[2].trim()];
+  const w = s.toLowerCase().replace(/^(z|do|przez|ponad)\s/, '');
+  if (/^(jeden|jedno|dwa|dwie|trzy|cztery|pięć|sześć|siedem|osiem|dziewięć|pięciu|sześciu|siedmiu|ośmiu|pięcioma|sześcioma|siedmioma|ośmioma|dziewięcioma|czterech)$/.test(w)) return [SLOWA[w.slice(0, 3)], ''];
+  const d = { 'dziesięć': 10, 'dwanaście': 12, 'trzynaście': 13, 'dwadzieścia': 20 }[w];
+  return d ? [d, ''] : null;
+}
+function kolejnosc(id, r = Math.random) {
+  const L = QS[id].o.map(liczba);
+  if (L.every(x => x && x[1] === L[0][1]) && new Set(L.map(x => x[0])).size === 4) return [0, 1, 2, 3].sort((a, b) => L[a][0] - L[b][0]);
+  return tasuj([0, 1, 2, 3], r);
+}
+const zuzyte = () => new Set(store.get('used', []));
+function zuzyj(id) { const u = zuzyte(); if (!u.has(id)) { u.add(id); store.set('used', [...u]); } }
+// Losuje pytanie, którego jeszcze nie było; gdy wszystkie były, zaczyna pulę od nowa.
+function wezPytanie(lista, zajete, bez) {
+  let p = lista.filter(id => !zajete.has(id) && !(bez && zWariantami(id)));
+  if (!p.length) p = lista.filter(id => !zajete.has(id));
+  if (!p.length) p = lista;
+  const u = zuzyte(), nowe = p.filter(id => !u.has(id));
+  if (!nowe.length) { p.forEach(id => u.delete(id)); store.set('used', [...u]); }
+  const z = nowe.length ? nowe : p;
+  return z[Math.floor(Math.random() * z.length)];
+}
+// Dobór kategorii: 0 sport, 1 wiedza, 2 luźne, 3 dowolna.
+const SKLAD = { 3: [0, 1, 2], 4: [0, 1, 2, 3], 5: [0, 0, 1, 1, 2], 6: [0, 0, 1, 1, 2, 2], 7: [0, 0, 1, 1, 2, 2, 3], 8: [0, 0, 0, 1, 1, 1, 2, 2] };
+function dobierz(sklad, r = Math.random) {
+  const P = [0, 1, 2].map(g => tasuj(BANK.filter(c => c.g === g).map(c => c.k), r)), w = [];
+  sklad.forEach(g => w.push(P[g === 3 ? Math.floor(r() * 3) : g].pop()));
+  return tasuj(w, r);
+}
+
+/* ===================== ŻETONY ===================== */
+const CH = [
+  { n: 'Wąsacz', k: '#2fd0bd', d: '#0a7469', f: '#c3f5ee', s: '#fffaf0' },
+  { n: 'Okularnik', k: '#ffc22e', d: '#a86c00', f: '#ffefbd', s: '#fffaf0' },
+  { n: 'Kokardka', k: '#fff1da', d: '#b48a5e', f: '#fffdf8', s: '#c4204a' },
+  { n: 'Pomponik', k: '#5cb8f0', d: '#17639a', f: '#d4edfc', s: '#fffaf0' },
+  { n: 'Sportowiec', k: '#ff8a3a', d: '#a94a0a', f: '#ffdcbf', s: '#fffaf0' },
+  { n: 'Elegant', k: '#ff82ab', d: '#ab2f5d', f: '#ffd9e5', s: '#fffaf0' },
+  { n: 'Koczek', k: '#a68af6', d: '#5636ad', f: '#e6dcff', s: '#fffaf0' },
+  { n: 'Daszek', k: '#a6d63e', d: '#567f0b', f: '#e8f6c6', s: '#fffaf0' }
+];
+const STROJ = [
+  '<path d="M44 34c1-13 14-17 19-9 6-7 16-2 14 8-9-5-20-6-33 1z" fill="#2b0410"/><path d="M60 88c-5-8-17-8-22 0-3 4-7 5-12 2 2 12 22 14 34 3 12 11 32 9 34-3-5 3-9 2-12-2-5-8-17-8-22 0z" fill="#2b0410"/>',
+  '<g fill="#fff" fill-opacity=".6" stroke="#2b0410" stroke-width="4.5"><circle cx="45" cy="73" r="13"/><circle cx="75" cy="73" r="13"/></g><path d="M58 72q2-3 4 0M32 70l-8-3M88 70l8-3" fill="none" stroke="#2b0410" stroke-width="4.5" stroke-linecap="round"/>',
+  '<g transform="rotate(14 82 32)"><path d="M82 32C74 16 54 16 55 27v11c0 11 19 9 27-6zM82 32c8-16 28-16 27-5v11c0 11-19 9-27-6z" fill="#c4204a" stroke="#7d0a27" stroke-width="2.5" stroke-linejoin="round"/><circle cx="82" cy="32" r="7" fill="#ff82ab" stroke="#7d0a27" stroke-width="2.5"/></g>',
+  '<path d="M17 56C16 6 104 6 103 56z" fill="#c4204a"/><path d="M38 24c-6 9-8 18-8 28M60 17v34M82 24c6 9 8 18 8 28" stroke="#8c0f30" stroke-width="4" fill="none"/><path d="M13 49c30-10 64-10 94 0 4 1 5 4 5 7v4c0 4-3 5-6 4-30-8-62-8-92 0-3 1-6 0-6-4v-4c0-3 1-6 5-7z" fill="#fffaf0"/><circle cx="60" cy="9" r="12" fill="#fffaf0"/>',
+  '<path d="M104 50l13-9-3 13 5 8-14-3z" fill="#fffaf0" stroke="#b9a58c" stroke-width="2" stroke-linejoin="round"/><path d="M13 63c29-13 65-13 94 0l-3-14c-27-11-61-11-88 0z" fill="#fffaf0"/><path d="M14.500 56c29-12 62-12 91 0" stroke="#c4204a" stroke-width="5" fill="none"/>',
+  '<path d="M35 38 32-3c0-8 56-8 56 0l-3 41z" fill="#2b0410"/><path d="M34 26h52l-1 13H35z" fill="#c4204a"/><path d="M15 40c0-7 90-7 90 0 0 8-16 9-45 9s-45-1-45-9z" fill="#2b0410"/><path d="M40 1v20" stroke="#6b3040" stroke-width="4" stroke-linecap="round"/>',
+  '<circle cx="60" cy="13" r="16" fill="#5e2a12"/><path d="M52 6c5-4 12-3 15 2" stroke="#8d4a24" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M12 72C6 18 114 18 108 72 100 54 84 47 70 46 58 56 34 60 12 72z" fill="#5e2a12"/><circle cx="16" cy="100" r="6" fill="#ffc22e"/><circle cx="104" cy="100" r="6" fill="#ffc22e"/>',
+  '<path d="M20 54C18 10 98 10 98 52z" fill="#17639a"/><path d="M56 53c24-9 52-10 66-2 4 3 1 8-4 7-20-3-40-3-62-1z" fill="#0d4570"/><path d="M59 18v32" stroke="#0d4570" stroke-width="3"/><circle cx="59" cy="19" r="5" fill="#fffaf0"/>'
+];
+// Żeton z twarzą. mood: 0 spokojny, 1 zadowolony, 2 smutny. nogi: stoi na scenie.
+function chip(i, mood = 0, nogi = false) {
+  const c = CH[i] || CH[0], w = i === 0, y = w ? 101 : 91;
+  const oczy = mood === 1
+    ? '<path d="M39 75q6-9 12 0M69 75q6-9 12 0" fill="none" stroke="#2b0410" stroke-width="4.500" stroke-linecap="round"/>'
+    : `<circle cx="45" cy="${mood === 2 ? 75 : 73}" r="4.800" fill="#2b0410"/><circle cx="75" cy="${mood === 2 ? 75 : 73}" r="4.800" fill="#2b0410"/><circle cx="46.700" cy="${mood === 2 ? 73 : 71}" r="1.600" fill="#fff"/><circle cx="76.700" cy="${mood === 2 ? 73 : 71}" r="1.600" fill="#fff"/>` + (mood === 2 ? '<path d="M36 67l13-5M84 67l-13-5" stroke="#2b0410" stroke-width="4" stroke-linecap="round"/>' : '');
+  const usta = mood === 1
+    ? (w ? '<path d="M51 98h18q-1 10-9 10t-9-10z" fill="#7d0a27"/>' : `<path d="M44 ${y - 4}h32q-2 18-16 18T44 ${y - 4}z" fill="#7d0a27"/><path d="M52 ${y + 9}q8-7 16 0-8 7-16 0z" fill="#ff82ab"/>`)
+    : mood === 2
+      ? `<path d="M50 ${y + 5}q10-10 20 0" fill="none" stroke="#2b0410" stroke-width="4.500" stroke-linecap="round"/>`
+      : (w ? `<path d="M54 ${y + 2}q6 4 12 0" fill="none" stroke="#2b0410" stroke-width="4" stroke-linecap="round"/>` : `<path d="M48 ${y - 1}q12 10 24 0" fill="none" stroke="#2b0410" stroke-width="4.500" stroke-linecap="round"/>`);
+  return `<svg class="chip" viewBox="-2 -12 126 ${nogi ? 162 : 152}" aria-hidden="true">${nogi ? '<path d="M44 130v12M76 130v12" stroke="#2b0410" stroke-width="6"/><path d="M28 148c0-9 20-9 21 0zM71 148c0-9 21-9 21 0z" fill="#2b0410"/>' : ''}
+<circle cx="60" cy="86" r="51" fill="${c.d}"/><circle cx="60" cy="80" r="51" fill="${c.k}"/><circle cx="60" cy="80" r="44" fill="none" stroke="${c.s}" stroke-width="13" stroke-dasharray="15.300 19.260"/><circle cx="60" cy="80" r="36.500" fill="${c.f}" stroke="${c.d}" stroke-width="2.500"/>
+<g fill="${c.d}" fill-opacity=".28"><circle cx="36" cy="87" r="6"/><circle cx="84" cy="87" r="6"/></g>${i === 1 ? STROJ[1] + oczy : oczy + STROJ[i]}${usta}</svg>`;
+}
+
+/* ===================== DŹWIĘK ===================== */
+let ac = null, dzwiek = store.get('snd', true);
+function graj(nuty, typ = 'triangle', glos = .13) {
+  if (!dzwiek) return;
+  try {
+    ac ??= new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === 'suspended') ac.resume().catch(() => {});
+    let t = ac.currentTime + .02;
+    for (const [f, d] of nuty) {
+      if (f) {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = typ; o.frequency.value = f;
+        g.gain.setValueAtTime(glos, t); g.gain.exponentialRampToValueAtTime(.001, t + d);
+        o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d);
+      }
+      t += d * .8;
+    }
+  } catch {}
+}
+const SFX = {
+  pik: () => graj([[520, .08], [780, .1]]),
+  dobrze: () => graj([[523, .12], [659, .12], [784, .12], [1047, .32]]),
+  zle: () => graj([[196, .2], [147, .4]], 'sawtooth', .07),
+  vb: () => graj([[392, .12], [523, .12], [659, .12], [784, .12], [1047, .18], [784, .12], [1047, .45]], 'square', .05),
+  tik: () => graj([[1200, .05]], 'sine', .08),
+  gong: () => graj([[330, .3], [262, .5]]),
+  final: () => graj([[523, .15], [523, .1], [523, .1], [698, .4], [587, .15], [698, .15], [784, .6]], 'square', .05)
+};
+// Ekran nie powinien gasnąć w trakcie gry. Gdy strona nie dostaje na to zgody przeglądarki,
+// na telefonie pomaga niewidoczne, nieme wideo: póki jest odtwarzane, telefon się nie wygasza.
+let blokada = null, wideo = null, kadry = 0;
+const dotyk = matchMedia('(pointer:coarse)').matches;
+function cicheWideo(tak) {
+  if (!dotyk) return;
+  try {
+    if (!tak) { wideo?.pause(); clearInterval(kadry); kadry = 0; return; }
+    if (!wideo) {
+      const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = c.height = 16;
+      ac ??= new (window.AudioContext || window.webkitAudioContext)();
+      const s = c.captureStream(2); s.addTrack(ac.createMediaStreamDestination().stream.getAudioTracks()[0]);
+      wideo = document.createElement('video'); wideo.playsInline = true; wideo.srcObject = s;
+      wideo.kadr = () => { x.fillStyle = Math.random() < .5 ? '#000' : '#111'; x.fillRect(0, 0, 16, 16); };
+    }
+    kadry ||= setInterval(wideo.kadr, 1000);
+    if (wideo.paused) wideo.play().catch(() => {});
+  } catch {}
+}
+async function nieGas(tak) {
+  cicheWideo(tak);
+  try {
+    if (!tak) { await blokada?.release(); blokada = null; }
+    else if ((!blokada || blokada.released) && document.featurePolicy?.allowsFeature('screen-wake-lock') !== false) blokada = await navigator.wakeLock?.request('screen') ?? null;
+  } catch {}
+}
+
+/* ===================== STAN I RYSOWANIE ===================== */
+const app = $('#app'), dlg = $('#dlg');
+let view = 'start';
+let G = null, cofka = [];                      // gra na jednym ekranie i historia do cofania
+let S = null;                                  // ustawienia gry na jednym ekranie
+let N = { za: 5, o: '', len: 1, mix: 0, wolno: 0 }; // ustawienia gry na telefonach
+let P = null, PL = null;                       // moja gra na telefonie i jej plan
+let J = null;                                  // zaproszenie, na które ktoś właśnie wszedł
+let stawka = { v: 100, min: 100, max: 500, c: 0 };
+let kluczWidoku = '';
+
+const WIDOK = { start: vStart, setup: vSetup, game: vGame, nowa: vNowa, join: vJoin, tel: vTel };
+function rysuj() {
+  const id = document.activeElement?.id, klucz = view + (view === 'game' ? G.ph + (G.fin?.i ?? '') + (G.fin?.open ?? '') + (G.cur?.id ?? '') : view === 'tel' ? telKlucz : '');
+  app.innerHTML = WIDOK[view]();
+  const gra = view === 'game';
+  $('#bBack').hidden = view === 'start';
+  $('#bUndo').hidden = !gra; $('#bUndo').disabled = !cofka.length;
+  $('#bMenu').hidden = !gra || G.ph === 'end';
+  document.body.dataset.v = view;
+  if (klucz !== kluczWidoku) { kluczWidoku = klucz; scrollTo(0, 0); if (document.hasFocus()) app.focus({ preventScroll: true }); }
+  else if (id && id !== 'app') document.getElementById(id)?.focus({ preventScroll: true });
+}
+function idz(v) { view = v; if (v !== 'game') stopCzas(); if (v !== 'game' && v !== 'tel') nieGas(false); rysuj(); }
+
+/* ---------- czas: 20 żarówek, które gasną ---------- */
+const zarowki = () => `<div class="bulbs" id="bulbs" role="timer" aria-label="Czas na odpowiedź">${'<i></i>'.repeat(20)}</div>`;
+let bylo = 0;
+function swiec(ulamek, zostalo) {
+  const b = $('#bulbs'); if (!b) return;
+  const on = Math.ceil(clamp(ulamek, 0, 1) * 20);
+  [...b.children].forEach((x, i) => x.className = i < on ? '' : 'o');
+  b.classList.toggle('hot', ulamek <= .25);
+  b.setAttribute('aria-valuetext', Math.ceil(zostalo) + ' s');
+  const s = Math.ceil(zostalo);
+  if (s <= 5 && s > 0 && s !== bylo) SFX.tik();
+  bylo = s;
+}
+let czas = null;
+function stopCzas() { if (czas) clearInterval(czas.id); czas = null; }
+function startCzas(sek, koniec) {
+  stopCzas(); if (!sek) return;
+  const c = { sek, zost: sek * 1000, last: Date.now() };
+  c.id = setInterval(() => {
+    const n = Date.now(), dt = Math.min(n - c.last, 400); c.last = n;
+    if (dlg.open || view !== 'game') return;      // okienko zatrzymuje zegar
+    c.zost -= dt; swiec(c.zost / sek / 1000, c.zost / 1000);
+    if (c.zost <= 0) { stopCzas(); koniec(); }
+  }, 100);
+  czas = c;
+}
+
+/* ---------- stawka ---------- */
+function kupka(v, c) {
+  const n = clamp(Math.round(v / 100), 1, 25), kol = Math.ceil(n / 5);
+  return Array.from({ length: kol }, (_, k) => `<div>${'<i></i>'.repeat(k < kol - 1 ? 5 : n - 5 * (kol - 1))}</div>`).join('');
+}
+function vStawka() {
+  const { v, min, max, c } = stawka;
+  return `<div class="stake" style="--k:${CH[c].k === '#fff1da' ? '#c4204a' : CH[c].k}"><div class="pile" id="pile" aria-hidden="true">${kupka(v)}</div><output id="stv" for="rng">${v}</output>
+<div class="rng"><button class="alt small" data-a="stk" data-v="-100" aria-label="Mniej o 100">−100</button><input type="range" id="rng" min="${min}" max="${max}" step="100" value="${v}" aria-label="Stawka"><button class="alt small" data-a="stk" data-v="100" aria-label="Więcej o 100">+100</button></div>
+<div class="row"><button class="alt small" data-a="stk" data-v="pol">Połowa</button><button class="alt small" data-a="stk" data-v="max">Va banque: ${max}</button></div></div>`;
+}
+function ustawStawke(v) {
+  stawka.v = clamp(Math.round(v / 100) * 100, stawka.min, stawka.max);
+  if ($('#stv')) { $('#stv').textContent = stawka.v; $('#rng').value = stawka.v; $('#pile').innerHTML = kupka(stawka.v); }
+  if (view === 'tel') telStawka(stawka.v);
+}
+
+/* ---------- warianty odpowiedzi ---------- */
+const LIT = 'ABCD';
+// klasa(i) i dopisek(i) dostają numer wariantu z banku; 0 to dobra odpowiedź.
+const warianty = (id, ord, { klasa = () => '', dopisek = () => '', akcja = '' } = {}) => `<div class="opts">${ord.map((i, p) => {
+  const k = klasa(i), srodek = `<i>${LIT[p]}</i><span>${esc(QS[id].o[i])}</span>${dopisek(i) ? `<span class="mk">${dopisek(i)}</span>` : ''}`;
+  return akcja && k !== 'no' ? `<button class="opt ${k}" id="o${p}" data-a="${akcja}" data-i="${i}" data-p="${LIT[p].toLowerCase()}"${k === 'sel' ? ' aria-pressed="true"' : ''}>${srodek}</button>` : `<div class="opt ${k}">${srodek}</div>`;
+}).join('')}</div>`;
+
+/* ===================== STRONA STARTOWA ===================== */
+const rysTV = `<svg viewBox="0 0 150 116" aria-hidden="true"><path d="M52 4l22 18L98 2" stroke="#2b0410" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="12" y="20" width="126" height="76" rx="12" fill="#2b0410"/><rect x="20" y="28" width="110" height="60" rx="6" fill="#a81236"/>${[0, 1, 2, 3].map(c => `<rect x="${25 + c * 25.5}" y="33" width="23" height="8" rx="2" fill="#2fd0bd"/>` + [0, 1, 2].map(r => `<rect x="${25 + c * 25.5}" y="${44 + r * 14}" width="23" height="11" rx="2" fill="${c === 2 && r === 1 ? '#ffc22e' : '#fff1da'}"/>`).join('')).join('')}<path d="M44 96l-8 14M106 96l8 14" stroke="#2b0410" stroke-width="7" stroke-linecap="round"/></svg>`;
+const rysTel = `<svg viewBox="0 0 150 116" aria-hidden="true">${[[8, 24, -9, '#fff1da'], [54, 10, 0, '#ffc22e'], [100, 24, 9, '#fff1da']].map(([x, y, a, k]) => `<g transform="rotate(${a} ${x + 21} ${y + 40})"><rect x="${x}" y="${y}" width="42" height="78" rx="9" fill="#2b0410"/><rect x="${x + 4}" y="${y + 6}" width="34" height="64" rx="4" fill="#a81236"/><path d="M${x + 10} ${y + 15}h22M${x + 13} ${y + 22}h16" stroke="#fff1da" stroke-width="3.500" stroke-linecap="round"/>${[0, 1, 2, 3].map(i => `<rect x="${x + 8}" y="${y + 29 + i * 10}" width="26" height="7.500" rx="2.500" fill="${i === 1 ? k : '#fff1da'}"/>`).join('')}</g>`).join('')}</svg>`;
+
+function vStart() {
+  const g = store.get('game', null), t = store.get('tel', null);
+  let wroc = '';
+  if (g?.pl) wroc += `<button class="back" data-a="resume">Wróć do przerwanej gry: ${esc(g.pl.map(p => p.n).join(', '))}</button>`;
+  if (t?.code && plan(t.code) && tnow() < t.t0 + plan(t.code).total * 1000) wroc += `<button class="back" data-a="telresume">Wróć do gry ${esc(t.code)} (start ${kiedy(t.t0)})</button>`;
+  const ile = n => `${n} ${odm(n, 'pytanie', 'pytania', 'pytań')}`;
+  return `<section class="hero"><div class="house sign"><div class="in"><h1>Gramy va banque</h1><p>Domowy teleturniej dla 2–8 osób: ${ile(ILE)}, ukryte premie i finał, w którym można postawić wszystko.</p></div></div>
+<div class="cast" aria-hidden="true">${[3, 0, 5, 1, 6].map((i, n) => `<span>${chip(i, n % 2 ? 0 : 1, true)}</span>`).join('')}</div></section>
+<section class="stage"><div class="ways">${wroc}
+<button class="way" data-a="setup" id="w1">${rysTV}<b>Gramy na jednym ekranie</b><span>Siedzicie razem przy telewizorze, laptopie albo jednym telefonie.</span></button>
+<button class="way b" data-a="nowa" id="w2">${rysTel}<b>Każdy na swoim telefonie</b><span>Wysyłasz link, a o umówionej godzinie wszyscy dostają te same pytania.</span></button>
+<form class="codef" data-f="kod"><label for="kod">Masz kod gry?</label><input type="text" id="kod" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="K7M2QX"><button class="alt small">Wejdź</button><p id="kodinfo" role="status" hidden></p></form></div></section>
+<section class="band how"><div><h2>Jak się gra</h2><ol>${[
+    ['Wybierz pole', 'Kategoria i stawka od 100 do 500. Im wyżej, tym trudniej.'],
+    ['Odpowiedz, zanim zgasną żarówki', 'Dobra odpowiedź dodaje punkty, zła je zabiera.'],
+    ['Przejmij pytanie', 'Gdy ktoś się pomyli, pole może przejąć każdy, kto zna odpowiedź.'],
+    ['Zagraj va banque', 'Pod niektórymi polami kryje się premia. Stawiasz, ile chcesz, nawet wszystko.'],
+    ['Wygraj w finale', 'Jedno pytanie dla wszystkich i stawka ustawiona w tajemnicy. Tu ostatni może wyprzedzić pierwszego.'],
+    ['Na swoich telefonach', 'Wszyscy odpowiadają na każde pytanie w tej samej chwili. Bez logowania i bez prowadzącego.']
+  ].map((x, i) => `<li>${chip([4, 1, 0, 5, 6, 7][i], i > 2 ? 1 : 0)}<p><b>${x[0]}</b>${x[1]}</p></li>`).join('')}</ol></div></section>
+<section class="band bank"><div><h2>${ile(ILE)}: ${BANK.length} kategorii i finał</h2><div class="g">${GROUPS.map((n, g) => `<div><h3>${n}</h3><ul>${BANK.filter(c => c.g === g).map(c => `<li><span>${c.n}</span><span>${c.q.length}</span></li>`).join('')}</ul></div>`).join('')}</div><p class="stan">W tym ${ile(FINALS.length)} na finał. Stan wiedzy: grudzień 2026.</p></div></section>`;
+}
+
+/* ===================== USTAWIENIA: JEDEN EKRAN ===================== */
+const ileKat = n => n === 2 ? 4 : n === 3 ? 6 : n;
+function noweS() {
+  const z = store.get('names', null), o = store.get('opt', {});
+  const pl = Array.isArray(z) && z.length > 1 ? z.slice(0, 8) : [0, 1, 2, 3, 4].map(c => ({ n: '', c }));
+  return { pl, cats: dobierz(SKLAD[ileKat(pl.length)]), ab: o.ab ?? true, t: o.t ?? 30, min: o.min ?? true, krotko: o.krotko ?? false };
+}
+const grupa = (nazwa, pole, teraz, opcje) => `<div class="seg" role="group" aria-label="${nazwa}">${opcje.map(([v, t]) => `<button class="tag" id="${pole}-${v}" data-a="ust" data-k="${pole}" data-v="${v}" aria-pressed="${String(teraz) === String(v)}">${t}</button>`).join('')}</div>`;
+function vSetup() {
+  const n = S.pl.length, k = ileKat(n), brak = k - S.cats.length, min = r => Math.round((k * r * 75 + 240) / 300) * 5;
+  return `<div class="sheet"><h1>Kto gra?</h1><p class="hint">Dotknij żetonu, żeby zmienić postać.</p>
+<ul class="names" style="margin-top:14px">${S.pl.map((p, i) => `<li><button class="face" id="f${i}" data-a="face" data-i="${i}" aria-label="Zmień postać: ${CH[p.c].n}">${chip(p.c)}</button><input type="text" id="n${i}" data-n="${i}" maxlength="14" value="${esc(p.n)}" placeholder="Gracz ${i + 1}" aria-label="Imię gracza ${i + 1}" autocomplete="off" enterkeyhint="next">${n > 2 ? `<button class="x" data-a="usun" data-i="${i}" id="x${i}" aria-label="Usuń gracza ${i + 1}">×</button>` : ''}</li>`).join('')}</ul>
+${n < 8 ? '<div style="margin-top:12px"><button class="alt small" data-a="dodaj" id="dodaj">Dodaj osobę</button></div>' : ''}
+<h2>Kategorie <small>${S.cats.length} z ${k}</small> <button class="alt small" data-a="losuj" id="losuj">Losuj inne</button></h2>
+<div class="tags">${GROUPS.map((g, i) => `<div><em>${g}</em>${BANK.filter(c => c.g === i).map(c => `<button class="tag" id="k-${c.k}" data-a="kat" data-k="${c.k}" aria-pressed="${S.cats.includes(c.k)}">${c.n}</button>`).join('')}</div>`).join('')}</div>
+<h2>Długość gry</h2>${grupa('Długość gry', 'krotko', S.krotko, [[false, `${k * 5} pytań, około ${min(5)} minut`], [true, `${k * 3} pytań, około ${min(3)} minut`]])}
+<h2>Odpowiedzi</h2>${grupa('Odpowiedzi', 'ab', S.ab, [[true, 'Z wariantami A–D'], [false, 'Bez wariantów, trudniej']])}<p class="hint">${S.ab ? 'Dotykasz wariantu, a gra sama liczy punkty.' : 'Mówicie na głos, a potem zaznaczacie, kto miał rację.'}</p>
+<h2>Czas na odpowiedź</h2>${grupa('Czas na odpowiedź', 't', S.t, [[20, '20 s'], [30, '30 s'], [45, '45 s'], [0, 'Bez limitu']])}
+<h2>Zła odpowiedź</h2>${grupa('Zła odpowiedź', 'min', S.min, [[true, 'Zabiera punkty'], [false, 'Nic nie kosztuje']])}
+<div class="foot"><button class="go" data-a="graj" id="graj"${brak > 0 ? ' disabled' : ''}>${brak > 0 ? `Wybierz jeszcze ${brak} ${odm(brak, 'kategorię', 'kategorie', 'kategorii')}` : 'Zaczynamy'}</button><button class="alt" data-a="home">Wróć</button></div></div>`;
+}
+
+/* ===================== GRA NA JEDNYM EKRANIE ===================== */
+function nowaGra() {
+  S.pl.forEach((p, i) => { p.n = p.n.trim(); });
+  store.set('names', S.pl.map(p => ({ n: p.n, c: p.c })));
+  store.set('opt', { ab: S.ab, t: S.t, min: S.min, krotko: S.krotko });
+  const lv = S.krotko ? [1, 3, 5] : [1, 2, 3, 4, 5], zajete = new Set();
+  const b = S.cats.map(k => lv.map(l => { const id = wezPytanie(pula(k, l), zajete, !S.ab); zajete.add(id); return { id, w: null, vb: false }; }));
+  // premie: różne kategorie, nigdy za 100
+  const ileVb = S.pl.length > 5 ? 3 : 2;
+  tasuj(b.map((_, i) => i)).slice(0, ileVb).forEach(c => b[c][1 + Math.floor(Math.random() * (lv.length - 1))].vb = true);
+  G = { ph: 'board', pl: S.pl.map((p, i) => ({ n: p.n || 'Gracz ' + (i + 1), c: p.c, s: 0 })), cats: [...S.cats], lv, b, turn: Math.floor(Math.random() * S.pl.length), o: { ab: S.ab, t: S.t, min: S.min }, cur: null, fin: null };
+  cofka = []; wejdz();
+}
+function zapisz() { store.set('game', G); }
+// Każda zmiana w grze przechodzi tędy: zapis do cofania, zmiana, odrysowanie.
+function ruch(f) { cofka.push(JSON.stringify(G)); if (cofka.length > 60) cofka.shift(); f(); wejdz(); }
+function wejdz() {
+  view = 'game'; stopCzas(); zapisz(); nieGas(true);
+  const c = G.cur;
+  if (G.ph === 'vb') { const p = G.pl[c.who]; stawka = { v: clamp(c.val, 100, Math.max(p.s, 500)), min: 100, max: Math.max(p.s, 500), c: p.c }; }
+  if (G.ph === 'fbet') { const p = G.pl[G.fin.i], max = Math.max(p.s, 500); stawka = { v: 100, min: 100, max, c: p.c }; }
+  rysuj();
+  if (G.ph === 'ask') { zuzyj(c.id); startCzas(G.o.t && (c.tried.length ? Math.max(15, G.o.t / 2) : G.o.t), G.o.ab ? () => ruch(() => nieWie()) : SFX.gong); }
+  if (G.ph === 'fask') { zuzyj(G.fin.id); startCzas(G.o.t && 60, SFX.gong); }
+}
+const wolni = () => G.pl.map((_, i) => i).filter(i => !G.cur.tried.includes(i));
+function punkty(i, v) { G.pl[i].s += v; G.cur.log[i] = (G.cur.log[i] ?? 0) + v; }
+function dalejPo() { const c = G.cur; G.ph = c.vb || c.out.length > 2 || !wolni().length ? 'show' : 'steal'; }
+function nieWie() {
+  const c = G.cur; c.tried.push(c.who);
+  if (c.vb) punkty(c.who, -c.st); else c.log[c.who] ??= 0;
+  SFX.zle(); dalejPo();
+}
+function odpowiedz(i) {
+  const c = G.cur, v = c.vb ? c.st : c.val; c.tried.push(c.who);
+  if (i === 0) { punkty(c.who, v); c.win = c.who; G.ph = 'show'; SFX.dobrze(); }
+  else { punkty(c.who, c.vb || G.o.min ? -v : 0); c.out.push(i); SFX.zle(); dalejPo(); }
+}
+function nastepne() {
+  const c = G.cur; G.b[c.c][c.r].w = c.win ?? -1; G.cur = null; G.turn = (G.turn + 1) % G.pl.length;
+  if (G.b.flat().every(x => x.w !== null)) final(); else G.ph = 'board';
+}
+function final() {
+  const id = wezPytanie(FINALS.map((_, i) => 'f' + i), new Set(), !G.o.ab);
+  G.fin = { id, ord: kolejnosc(id), i: -1, open: false, bet: [], ok: [] }; G.cur = null; G.ph = 'fintro'; SFX.vb();
+}
+
+// Rząd pulpitów z graczami.
+function pulpity({ on = -1, can = [], dim = [], log = null, join = null } = {}) {
+  const top = Math.max(...G.pl.map(p => p.s));
+  return `<div class="desks${G.pl.length > 5 ? ' lots' : ''}${G.pl.some(p => p.n.length > 9) ? ' two' : ''}" style="--n:${G.pl.length}">${G.pl.map((p, i) => {
+    const d = log?.[i], moze = can.includes(i), dol = join?.includes(i);
+    const mood = d > 0 ? 1 : d < 0 ? 2 : log ? 0 : p.s < 0 ? 2 : p.s === top && top > 0 ? 1 : 0;
+    const kl = ['desk', (on === i || dol) && 'on', moze && 'can', dim.includes(i) && 'dim'].filter(Boolean).join(' ');
+    const akcja = moze ? 'steal' : join && i !== on ? 'dolacz' : 'gracz';
+    const opis = moze ? `Przejmuje ${p.n}` : join && i !== on ? `${p.n}: mam inną odpowiedź` : `${p.n}, ${num(p.s)} punktów. Popraw`;
+    return `<button class="${kl}" id="d${i}" data-a="${akcja}" data-i="${i}" aria-label="${esc(opis)}"${akcja === 'dolacz' ? ` aria-pressed="${!!dol}"` : ''}>${d ? `<span class="dt${d < 0 ? ' m' : ''}">${plus(d)}</span>` : ''}${chip(p.c, mood)}<span class="box"><span class="nm">${esc(p.n)}</span><span class="pt${p.s < 0 ? ' neg' : ''}">${num(p.s)}</span></span></button>`;
+  }).join('')}</div>`;
+}
+const rama = (w, kl = 'card') => `<div class="house"><div class="in ${kl}">${w}</div></div>`;
+const kto = i => `<b>${esc(G.pl[i].n)}</b>`;
+const mowi = (t, b = '') => `<div class="say"><span>${t}</span>${b}</div>`;
+const portret = i => `<div class="portret">${chip(G.pl[i].c, 0, true)}<b>${esc(G.pl[i].n)}</b><span>${num(G.pl[i].s)}</span></div>`;
+const sedzia = (lista, dec, st) => `<ul class="judge">${lista.map(i => `<li>${chip(G.pl[i].c, dec[i] === 1 ? 1 : dec[i] === -1 ? 2 : 0)}<span class="kto"><b>${esc(G.pl[i].n)}</b>${st ? `<span>stawka ${st[i]}</span>` : ''}</span><button class="y" id="y${i}" data-a="sad" data-i="${i}" data-v="1" aria-pressed="${dec[i] === 1}">Dobrze</button><button class="n" id="z${i}" data-a="sad" data-i="${i}" data-v="-1" aria-pressed="${dec[i] === -1}">Źle</button></li>`).join('')}</ul>`;
+
+function vGame() {
+  const c = G.cur, q = c && QS[c.id], w = c && G.pl[c.who], f = G.fin;
+  const naglowek = c && `<p class="cat">${q.cat} ${c.vb ? `va banque o ${c.st}` : `za ${c.val}`}</p>`;
+  const gra = x => `<div class="game">${x}</div>`;
+  if (G.ph === 'board') return gra(rama(G.cats.map((k, x) => `<section class="col"><h3>${CAT[k].n}</h3>${G.lv.map((l, r) => {
+    const p = G.b[x][r];
+    return p.w === null ? `<button class="cell" id="c${x}-${r}" data-a="pole" data-c="${x}" data-r="${r}" aria-label="${CAT[k].n} za ${l * 100}">${l * 100}</button>` : `<div class="cell off">${p.w >= 0 ? chip(G.pl[p.w].c, 1) : ''}</div>`;
+  }).join('')}</section>`).join(''), `board${G.cats.length > 5 ? ' many' : ''}`).replace('class="house"', `class="house" style="--c:${G.cats.length};--r:${G.lv.length}"`)
+    + mowi(`Wybiera ${kto(G.turn)}`) + pulpity({ on: G.turn }));
+  if (G.ph === 'vb') return gra(rama(`<p class="big pop">Va banque!</p><p class="lead"><b>${kropka(q.cat)}</b> Stawka od 100 do ${stawka.max}, odpowiedź bez pomocy innych.</p><div class="dwa">${portret(c.who)}<div class="prawa">${vStawka()}<button class="go" data-a="postaw">Gram o tyle</button></div></div>`, 'splash'));
+  if (G.ph === 'ask') return gra(rama(`${naglowek}${G.o.t ? zarowki() : ''}<p class="qt">${esc(q.q)}</p>${G.o.ab || zWariantami(c.id)
+    ? warianty(c.id, c.ord, { klasa: i => c.out.includes(i) ? 'no' : '', akcja: G.o.ab ? 'odp' : '' }) : ''}${!G.o.ab && !c.vb ? '<p class="note">Kto ma inną odpowiedź, dotyka swojego żetonu i mówi ją na głos.</p>' : ''}`)
+    + mowi(`Odpowiada ${kto(c.who)}`, (G.o.ab ? `<button class="alt small" id="pas" data-a="pas">${c.vb ? 'Nie wiem' : 'Nie wiem, oddaję'}</button>` : '<button class="go small" id="odkryj" data-a="odkryj">Pokaż odpowiedź</button>') + (c.tried.length || c.join.length ? '' : '<button class="alt small" id="wymien" data-a="wymien">Inne pytanie</button>')) + pulpity({ on: c.who, dim: c.tried, join: !G.o.ab && !c.vb ? c.join : null }));
+  if (G.ph === 'steal') return gra(rama(`${naglowek}<p class="qt">${esc(q.q)}</p>${warianty(c.id, c.ord, { klasa: i => c.out.includes(i) ? 'no' : '' })}`)
+    + mowi(`Kto przejmuje za ${c.val}? <b>Dotknij żetonu.</b>`, '<button class="alt small" id="nikt" data-a="nikt">Nikt nie wie</button>') + pulpity({ can: wolni(), dim: c.tried, log: c.log }));
+  if (G.ph === 'judge') { const L = [c.who, ...c.join]; return gra(rama(`${naglowek}<p class="qt mala">${esc(q.q)}</p><p class="ans">${esc(q.o[0])}</p>${q.n ? `<p class="note">${esc(q.n)}</p>` : ''}${sedzia(L, c.dec)}<div class="row"><button class="go" data-a="sadz"${L.every(i => c.dec[i]) ? '' : ' disabled'}>Zapisz punkty</button>${c.vb ? '' : '<button class="alt small" data-a="nikt">Nikt nie wiedział</button>'}</div>`) + pulpity({ on: c.who })); }
+  if (G.ph === 'show') return gra(rama(`${naglowek}<p class="qt mala">${esc(q.q)}</p>${warianty(c.id, c.ord, { klasa: i => i === 0 ? 'good' : c.out.includes(i) ? 'no' : 'fade' })}${q.n ? `<p class="note">${esc(q.n)}</p>` : ''}`)
+    + mowi(c.win !== undefined ? `Punkty zgarnia ${kto(c.win)}` : 'Tym razem nikt nie trafił', '<button class="go small" id="dalej" data-a="dalej">Dalej</button>') + pulpity({ on: c.win ?? -1, log: c.log }));
+  if (G.ph === 'fintro') return gra(rama(`<p class="big pop">Finał</p><p class="lead">Dziedzina: <b>${kropka(QS[f.id].cat)}</b> Każdy po cichu ustawia stawkę, a potem wszyscy odpowiadają na to samo pytanie.</p><button class="go" data-a="fdalej">Ustawiamy stawki</button>`, 'splash') + pulpity());
+  if (G.ph === 'fbet') { const p = G.pl[f.i]; return gra(rama(f.open
+    ? `<p class="cat">Finał: ${QS[f.id].cat}</p><p class="lead">Ile stawiasz? Możesz od 100 do ${stawka.max}.</p><div class="dwa">${portret(f.i)}<div class="prawa">${vStawka()}<button class="go" data-a="fpostaw">Zatwierdź po cichu</button></div></div>`
+    : `<div style="width:clamp(110px,22vh,200px)">${chip(p.c, 0, true)}</div><p class="big" style="font-size:clamp(34px,min(7vw,11vh),84px)">${esc(p.n)}</p><p class="lead">Teraz stawia tylko ta osoba. Reszta patrzy w sufit.</p><button class="go" data-a="fotworz">To ja, stawiam</button>`, 'splash')); }
+  if (G.ph === 'fask') return gra(rama(`<p class="cat">Finał: ${QS[f.id].cat}</p>${G.o.t ? zarowki() : ''}<p class="qt">${esc(QS[f.id].q)}</p>${G.o.ab || zWariantami(f.id) ? warianty(f.id, f.ord) : ''}<p class="note">${G.o.ab ? 'Zapiszcie literę na kartce albo na trzy pokażcie na palcach: 1 to A, 2 to B, 3 to C, 4 to D.' : 'Każdy zapisuje odpowiedź na kartce i nikomu jej nie pokazuje.'}</p>`) + mowi('Odpowiadają wszyscy', '<button class="go small" data-a="fodkryj">Mamy, pokaż odpowiedź</button>') + pulpity());
+  if (G.ph === 'fjudge') { const L = G.pl.map((_, i) => i).sort((a, b) => G.pl[a].s - G.pl[b].s); return gra(rama(`<p class="cat">Finał: ${QS[f.id].cat}</p><p class="qt mala">${esc(QS[f.id].q)}</p><p class="ans">${G.o.ab ? LIT[f.ord.indexOf(0)] + ': ' : ''}${esc(QS[f.id].o[0])}</p>${QS[f.id].n ? `<p class="note">${esc(QS[f.id].n)}</p>` : ''}${sedzia(L, f.ok, f.bet)}<div class="row"><button class="go" data-a="fkoniec"${L.every(i => f.ok[i]) ? '' : ' disabled'}>Ogłoś wyniki</button></div>`)); }
+  return vKoniec();
+}
+const miejsca = l => { const s = [...l].sort((a, b) => b.s - a.s); return s.map(p => ({ ...p, m: 1 + s.filter(x => x.s > p.s).length })); };
+function podium(l) {
+  const w = miejsca(l), t = w.slice(0, 3), h = ['clamp(84px,17vh,150px)', 'clamp(66px,12vh,105px)', 'clamp(52px,8vh,70px)'];
+  const kol = t.length > 2 ? [1, 0, 2] : t.length > 1 ? [1, 0] : [0];
+  return `<div class="podium"${t.length < 3 ? ` style="grid-template-columns:repeat(${t.length},minmax(0,240px));justify-content:center"` : ''}>${kol.map(i => `<div>${chip(t[i].c, t[i].m === 1 ? 1 : 0)}<div class="st" style="--h:${h[t[i].m - 1]}">${t[i].m}</div><span class="nm">${esc(t[i].n)}</span><span class="pt">${num(t[i].s)}</span></div>`).join('')}</div>`
+    + (w.length > 3 ? `<ol class="rank">${w.slice(3).map(p => `<li><span class="no">${p.m}.</span>${chip(p.c)}<span class="nm">${esc(p.n)}</span><span class="pt">${num(p.s)}</span></li>`).join('')}</ol>` : '');
+}
+const konfetti = () => matchMedia('(prefers-reduced-motion:reduce)').matches ? '' : `<div class="conf" aria-hidden="true">${Array.from({ length: 46 }, () => { const r = Math.random; return `<i style="left:${(r() * 100).toFixed(1)}%;background:${CH[Math.floor(r() * 8)].k};--x:${Math.round(r() * 120 - 60)}px;--r:${Math.round(r() * 900 - 450)}deg;animation-duration:${(2.6 + r() * 2.6).toFixed(2)}s;animation-delay:${(r() * 1.4).toFixed(2)}s"></i>`; }).join('')}</div>`;
+function vKoniec() {
+  const w = miejsca(G.pl), z = w.filter(p => p.m === 1);
+  return `<div class="game">${rama(`<p class="big pop" style="font-size:clamp(34px,min(7vw,10vh),88px)">${z.length > 1 ? 'Remis: ' + z.map(p => esc(p.n)).join(' i ') : 'Wygrywa ' + esc(z[0].n)}</p>${podium(G.pl)}<div class="row"><button class="go" data-a="rewanz">Rewanż, nowe pytania</button><button class="alt" data-a="sklad">Zmień graczy lub kategorie</button><button class="alt" data-a="kopiujwynik">Skopiuj wyniki</button></div>`, 'splash')}</div>${konfetti()}`;
+}
+
+/* ===================== GRA NA TELEFONACH ===================== */
+// Bez serwera: kod gry mówi, o której start i z jakiego ziarna losować.
+// Każdy telefon sam układa z niego te same pytania i prowadzi je według zegara.
+const ZNAKI = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+const DLUG = [{ k: 4, lv: [1, 3, 5] }, { k: 4, lv: [1, 2, 3, 4, 5] }, { k: 6, lv: [1, 2, 3, 4, 5] }];
+const MIKS = [
+  { n: 'Wszystkiego po trochu', 4: [0, 1, 2, 3], 6: [0, 0, 1, 1, 2, 2] },
+  { n: 'Więcej sportu', 4: [0, 0, 1, 2], 6: [0, 0, 0, 1, 1, 2] },
+  { n: 'Sam sport', 4: [0, 0, 0, 0], 6: [0, 0, 0, 0, 0, 0] },
+  { n: 'Wiedza ogólna', 4: [1, 1, 1, 1], 6: [1, 1, 1, 1, 1, 1] },
+  { n: 'Na luzie', 4: [2, 2, 2, 2], 6: [2, 2, 2, 2, 2, 2] }
+];
+const TEMPO = [20, 30];
+let przes = store.get('off', 0);                 // ręczna poprawka zegara w ms
+const tnow = () => Date.now() + przes;
+// 30 bitów: minuta startu 14, długość 2, miks 3, tempo 1, ziarno 6, suma kontrolna 4.
+function koduj({ min, len, mix, wolno, seed }) {
+  const p = (min % 16384) * 4096 + len * 1024 + mix * 128 + wolno * 64 + seed;
+  let n = p * 16 + mix32(p) % 16, s = '';
+  for (let i = 0; i < 6; i++) { s = ZNAKI[n % 32] + s; n = Math.floor(n / 32); }
+  return s;
+}
+function dekoduj(s) {
+  s = String(s).toUpperCase().replace(/O/g, '0').replace(/[IL]/g, '1').replace(/[^0-9A-Z]/g, '');
+  if (s.length !== 6) return null;
+  let n = 0; for (const z of s) { const i = ZNAKI.indexOf(z); if (i < 0) return null; n = n * 32 + i; }
+  const p = Math.floor(n / 16), g = { code: s, raw: p, m14: Math.floor(p / 4096), len: Math.floor(p / 1024) % 4, mix: Math.floor(p / 128) % 8, wolno: Math.floor(p / 64) % 2, seed: p % 64 };
+  if (mix32(p) % 16 !== n % 16 || g.len > 2 || g.mix > 4) return null;
+  const teraz = Math.floor(tnow() / 60000);      // najbliższa taka minuta, najdalej 26 godzin naprzód
+  let min = teraz + (((g.m14 - teraz) % 16384) + 16384) % 16384;
+  if (min - teraz > 1560) min -= 16384;
+  g.t0 = min * 60000;
+  return g;
+}
+const plany = {};
+function plan(code) {
+  if (plany[code] !== undefined) return plany[code];
+  const g = dekoduj(code); if (!g) return plany[code] = null;
+  const d = DLUG[g.len], r = rng(mix32(g.raw + 77)), cats = dobierz(MIKS[g.mix][d.k], r), qs = [];
+  d.lv.forEach(l => {
+    let rz = tasuj(cats, r); if (qs.length && rz[0] === qs.at(-1).k) rz = [...rz.slice(1), rz[0]];
+    rz.forEach(k => { const L = pula(k, l), id = L[Math.floor(r() * L.length)]; qs.push({ id, k, val: l * 100, ord: kolejnosc(id, r) }); });
+  });
+  const n = qs.length, a = Math.floor(n * .25 + r() * n * .25), b = Math.floor(n * .6 + r() * n * .3);
+  qs[a].vb = qs[b].vb = true;
+  const fid = 'f' + Math.floor(r() * FINALS.length); qs.push({ id: fid, k: 'f', val: 0, fin: true, ord: kolejnosc(fid, r) });
+  const T = TEMPO[g.wolno], st = []; let t = 0;
+  const dod = (k, i, s) => { st.push({ k, i, t, d: s }); t += s; };
+  dod('intro', -1, 6);
+  qs.forEach((q, i) => {
+    dod('cat', i, q.fin ? 6 : q.vb ? 4 : 3);
+    if (q.vb || q.fin) dod('bet', i, q.fin ? 20 : 12);
+    q.od = t; dod('ask', i, q.fin ? T + 15 : T); q.po = t;
+    dod('show', i, q.fin ? 12 : 7);
+  });
+  st.push({ k: 'end', i: -1, t, d: 1e9 });
+  return plany[code] = { ...g, cats, qs, st, total: t };
+}
+// Najmniej powtórek: z 64 ziaren wybieramy to, którego pytań było najmniej.
+function najlepszeZiarno(g, byl, katy = new Set()) {
+  let naj = 0, wyn = 1e9;
+  const od = byl instanceof Set && !katy.size ? Math.floor(Math.random() * 64) : 0;
+  for (let j = 0; j < 64; j++) {
+    const seed = (od + j) % 64, p = plan(koduj({ ...g, seed }));
+    const w = p.qs.filter(q => byl.has(q.id)).length * 10 + p.cats.filter(k => katy.has(k)).length;
+    if (w < wyn) { wyn = w; naj = seed; }
+  }
+  return naj;
+}
+function krok() {
+  const t = (tnow() - P.t0) / 1000;
+  if (t < 0) return { k: 'lobby', i: -1, left: -t, d: 1e9 };
+  let s = PL.st[0]; for (const x of PL.st) if (x.t <= t) s = x; else break;
+  return { ...s, left: s.t + s.d - t };
+}
+// Wynik liczony od nowa z odpowiedzi, więc zawsze się zgadza, także po odświeżeniu strony.
+function wynik() {
+  const t = (tnow() - P.t0) / 1000; let s = 0, ok = 0, zle = 0, naj = 0; const kr = [];
+  PL.qs.forEach((q, i) => {
+    const max = Math.max(s, 500), dom = q.fin ? Math.max(100, Math.round(max / 200) * 100) : q.val;
+    const st = q.vb || q.fin ? clamp(P.bet[i] ?? dom, 100, max) : q.val, a = P.ans[i];
+    let d = 0;
+    if (t >= q.po) { d = a === 0 ? st : a !== undefined ? -st : P.bet[i] !== undefined ? -st : 0; s += d; if (a === 0) { ok++; naj = Math.max(naj, d); } else if (a !== undefined) zle++; }
+    kr.push({ max, st, d });
+  });
+  return { s, ok, zle, naj, kr };
+}
+let telKlucz = '';
+function zapiszTel() { store.set('tel', P); }
+function telStawka(v) { const k = krok(); if (k.k === 'bet') { P.bet[k.i] = v; zapiszTel(); } }
+function wejdzTel(code, dane) {
+  PL = plan(code); if (!PL) return;
+  P = { code, n: dane.n, c: dane.c, t0: dane.sam ? tnow() + 3000 : PL.t0, sam: !!dane.sam, ans: {}, bet: {}, inni: [] };
+  store.set('ja', { n: P.n, c: P.c }); zapiszTel(); doTel();
+}
+function doTel() {
+  view = 'tel'; telKlucz = ''; nieGas(true); ustawHash(P.sam ? '' : 'gra-' + P.code);
+  if (!P.sam) pokoj(); tyk();
+}
+function tyk() {
+  if (view !== 'tel' || !P) return;
+  const s = krok(), kl = s.k + s.i;
+  if (kl !== telKlucz) {
+    const pierwszy = !telKlucz; telKlucz = kl;
+    if (s.k === 'bet') { const w = wynik().kr[s.i]; stawka = { v: w.st, min: 100, max: w.max, c: P.c }; }
+    if (s.k === 'ask') { zuzyj(PL.qs[s.i].id); if (!pierwszy) SFX.pik(); }
+    if (s.k === 'cat' && PL.qs[s.i].vb || s.k === 'cat' && PL.qs[s.i].fin) SFX.vb();
+    if (s.k === 'show' && !pierwszy) { const a = P.ans[s.i]; (a === 0 ? SFX.dobrze : a === undefined ? SFX.gong : SFX.zle)(); }
+    if (s.k === 'end') { if (!pierwszy) SFX.final(); nieGas(false); }
+    ja(); rysuj();
+  }
+  if (s.k === 'ask' || s.k === 'bet') swiec(s.left / s.d, s.left);
+  const o = $('#odlicz'); if (o) o.textContent = s.k === 'lobby' && s.left > 59.5 ? `${Math.floor(Math.ceil(s.left) / 60)}:${String(Math.ceil(s.left) % 60).padStart(2, '0')}` : Math.ceil(s.left);
+  const z = $('#zegar'); if (z) z.textContent = new Date(tnow()).toLocaleTimeString('pl-PL');
+}
+setInterval(tyk, 200);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (view === 'tel' || view === 'game') nieGas(true); tyk(); } });
+
+/* ---------- na żywo, tylko gdy platforma na to pozwala ---------- */
+let room = null, pok = null, pokKod = '', obecni = [];
+async function pokoj() {
+  if (!room || pokKod === P.code) return;
+  pokKod = P.code; const kod = P.code;
+  try {
+    await pok?.leave(); pok = null; obecni = [];
+    const r = await room.join('g-' + kod.toLowerCase());
+    if (P?.code !== kod) { r.leave(); return; }
+    pok = r; r.onPeers(({ peers }) => { obecni = peers.filter(x => x.kind === 'viewer' && typeof x.presence.n === 'string'); odswiezObecnych(); }, () => { obecni = []; odswiezObecnych(); });
+    ja();
+  } catch { pok = null; }
+}
+function ja() { if (!pok || !P) return; const w = wynik(); pok.presence({ n: P.n.slice(0, 14), c: P.c, s: w.s, ok: w.ok }).catch(() => {}); }
+const osoby = () => obecni.map(x => ({ n: x.presence.n.slice(0, 14), c: clamp(Math.floor(Number(x.presence.c)) || 0, 0, 7), s: clamp(Math.round(Number(x.presence.s)) || 0, -99999, 999999), ja: x.sameTab }));
+const vObecni = () => {
+  const l = osoby(); if (l.length < 2) return '';
+  return `<ol class="rank">${miejsca(l).map(p => `<li class="${p.ja ? 'me' : ''}"><span class="no">${telKlucz.startsWith('lobby') ? '' : p.m + '.'}</span>${chip(p.c)}<span class="nm">${esc(p.n)}${p.ja ? ' (Ty)' : ''}</span><span class="pt">${telKlucz.startsWith('lobby') ? '' : num(p.s)}</span></li>`).join('')}</ol>`;
+};
+function odswiezObecnych() { const e = $('#obecni'); if (e) e.innerHTML = vObecni(); }
+
+/* ---------- widoki na telefon ---------- */
+const poleJa = (n, c) => `<ul class="names"><li><button class="face" id="mojz" data-a="mojz" aria-label="Zmień postać: ${CH[c].n}">${chip(c)}</button><input type="text" id="mojn" maxlength="14" value="${esc(n)}" placeholder="Twoje imię" aria-label="Twoje imię" autocomplete="nickname"></li></ul>`;
+const JA = store.get('ja', { n: '', c: Math.floor(Math.random() * 8) });
+function vNowa() {
+  const d = DLUG[N.len], opis = i => { const x = DLUG[i], n = x.k * x.lv.length, s = 6 + n * (10 + TEMPO[N.wolno]) + 26 + 53 + TEMPO[N.wolno]; return `${n} pytań, około ${Math.round(s / 60)} minut`; };
+  return `<div class="sheet"><h1>Gra na telefonach</h1><p class="hint">Ustalasz godzinę i wysyłasz zaproszenie. Równo o tej godzinie wszystkim włączą się te same pytania.</p>
+<h2>Ty</h2>${poleJa(JA.n, JA.c)}
+<h2>Start</h2>${grupa('Start', 'za', N.za, [[2, 'Za 2 minuty'], [5, 'Za 5 minut'], [10, 'Za 10 minut'], [-1, 'O godzinie…'], [0, 'Teraz, gram bez innych']])}${N.za === -1 ? `<div style="margin-top:10px;max-width:180px"><input type="time" id="godz" value="${N.o}" aria-label="Godzina startu"></div>` : ''}
+<h2>Długość</h2>${grupa('Długość', 'len', N.len, [0, 1, 2].map(i => [i, opis(i)]))}
+<h2>Pytania</h2>${grupa('Pytania', 'mix', N.mix, MIKS.map((m, i) => [i, m.n]))}
+<h2>Czas na odpowiedź</h2>${grupa('Czas na odpowiedź', 'wolno', N.wolno, [[0, '20 s'], [1, '30 s']])}
+<p id="nowainfo" role="alert" class="blad" hidden></p>
+<div class="foot"><button class="go" data-a="utworz" id="utworz">${N.za === 0 ? 'Zagraj' : 'Utwórz grę'}</button><button class="alt" data-a="home">Wróć</button></div></div>`;
+}
+function vJoin() {
+  const p = plan(J), koniec = tnow() > p.t0 + p.total * 1000, trwa = !koniec && tnow() > p.t0;
+  return `<div class="sheet"><h1>${koniec ? 'Ta gra już się skończyła' : 'Zapraszamy do gry'}</h1>
+<p class="lead">${koniec ? `Zaczęła się ${kiedy(p.t0)}. Możesz teraz zagrać bez innych na tych samych pytaniach i porównać wynik.` : trwa ? 'Gra już trwa. Wejdź, dołączysz od bieżącego pytania.' : `Start ${kiedy(p.t0)}. Wszyscy dostaną te same pytania w tej samej chwili.`}</p>
+<p class="hint" style="margin-top:8px">${MIKS[p.mix].n}, ${p.qs.length - 1} pytań i finał, około ${Math.round(p.total / 60)} minut.</p>
+<h2>Ty</h2>${poleJa(JA.n, JA.c)}<p id="nowainfo" role="alert" class="blad" hidden></p>
+<div class="foot"><button class="go" data-a="wejdz" id="wejdz">${koniec ? 'Zagraj teraz' : 'Wchodzę do gry'}</button><button class="alt" data-a="home">Strona główna</button></div></div>`;
+}
+const zaproszenie = () => `Gramy va banque! Domowy teleturniej, start ${dzien(P.t0)} o ${hm(P.t0)}.\n${LINK ? `Wejdź: ${LINK}#gra-${P.code}\n` : ''}Kod gry: ${P.code}`;
+function vTel() {
+  const s = krok(), q = PL.qs[s.i], Q = q && QS[q.id], w = wynik(), a = P.ans[s.i], n = PL.qs.length;
+  const pasek = `<div class="meline">${chip(P.c, s.k === 'show' ? (a === 0 ? 1 : a === undefined ? 0 : 2) : 0)}<span class="nm">${esc(P.n)}</span>${q ? `<span class="ct">${q.fin ? 'Finał' : `${s.i + 1} z ${n - 1}`}</span>` : ''}<span class="pt">${num(w.s)}</span></div>`;
+  const tel = x => `<div class="phone">${x}</div>`;
+  const pomin = P.sam && ['cat', 'bet', 'ask', 'show'].includes(s.k) ? `<div class="row"><button class="alt small" data-a="pomin">${s.k === 'bet' ? 'Gram o tyle' : 'Dalej'}</button></div>` : '';
+  if (s.k === 'lobby') return tel(rama(P.sam ? `<p class="big pop" id="odlicz"></p><p class="lead">Zaraz zaczynamy.</p>` : `<p class="lead">Start ${kiedy(P.t0)}, za</p><p class="clock" id="odlicz"></p><p class="note">Zostaw tę stronę otwartą, gra włączy się sama. Gdyby ekran zgasł, odblokuj telefon i grasz dalej.</p>
+<div class="inv"><label for="zap">Zaproszenie dla reszty</label><textarea id="zap" readonly rows="3">${esc(zaproszenie())}</textarea><button class="go" data-a="kopiuj" id="kopiuj">Skopiuj zaproszenie</button></div>
+<div id="obecni">${vObecni()}</div>
+<p class="note">Innych graczy możesz tu nie widzieć, ale w tej samej chwili dostaną te same pytania. Wyniki porównacie na końcu.</p>`, 'splash') + `<details class="zeg"><summary>Porównajcie zegary: <b id="zegar"></b></summary><p>Na wszystkich telefonach powinna być ta sama godzina, co do sekundy. Jeśli u Ciebie jest inaczej, popraw:</p><div class="row"><button class="alt small" data-a="zegar" data-v="-1000">1 s wcześniej</button><button class="alt small" data-a="zegar" data-v="1000">1 s później</button></div></details>` + pasek);
+  if (s.k === 'intro') return tel(rama(`<p class="big pop">Zaczynamy!</p><p class="lead">${n - 1} pytań i finał. Odpowiedź możesz zmieniać, dopóki świecą się żarówki.</p><p class="clock" id="odlicz"></p>`, 'splash') + pasek);
+  if (s.k === 'cat') return tel(rama(q.fin ? `<p class="big pop">Finał</p><p class="lead">Dziedzina: <b>${Q.cat}</b></p>` : q.vb ? `<p class="big pop">Va banque!</p><p class="lead">${Q.cat}</p>` : `<p class="big pop">${Q.cat}</p><p class="res zl">za ${q.val}</p>`, 'splash') + pomin + pasek);
+  if (s.k === 'bet') return tel(rama(`<p class="cat">${q.fin ? 'Finał: ' : 'Va banque: '}${Q.cat}</p>${zarowki()}<p class="lead">Ile stawiasz? Możesz od 100 do ${stawka.max}.</p>${vStawka()}<p class="note">Po ustawieniu stawki brak odpowiedzi też ją zabiera.</p>`, 'splash') + pomin + pasek);
+  if (s.k === 'ask') return tel(rama(`<p class="cat">${q.fin ? `Finał o ${w.kr[s.i].st}` : `${Q.cat} ${q.vb ? 'va banque o ' + w.kr[s.i].st : 'za ' + q.val}`}</p>${zarowki()}<p class="qt">${esc(Q.q)}</p>${warianty(q.id, q.ord, { akcja: 'telodp', klasa: i => i === a ? 'sel' : '' })}`) + pomin + pasek);
+  if (s.k === 'show') { const d = w.kr[s.i].d; return tel(rama(`<p class="qt">${esc(Q.q)}</p>${warianty(q.id, q.ord, { klasa: i => i === 0 ? 'good' : i === a ? 'no' : 'fade', dopisek: i => i === a ? 'Twoja' : '' })}<p class="res ${d > 0 ? 'y' : d < 0 ? 'n' : ''}">${a === undefined ? (d ? `Bez odpowiedzi ${plus(d)}` : 'Bez odpowiedzi') : plus(d)}</p>${Q.n ? `<p class="note">${esc(Q.n)}</p>` : ''}`) + pomin + pasek); }
+  // koniec
+  const inni = P.inni, ile = PL.qs.length, l = osoby(), stol = l.length > 1 ? l : [{ n: P.n, c: P.c, s: w.s }, ...inni];
+  return tel(rama(`${stol.length > 1 ? '' : `<div class="portret">${chip(P.c, w.s > 0 ? 1 : 2, true)}</div>`}<p class="lead">${esc(P.n)}, Twój wynik</p><p class="big pop">${num(w.s)}</p><p class="lead">Dobrze ${w.ok} z ${ile}${w.naj ? `, najlepszy strzał ${plus(w.naj)}` : ''}.</p>
+<div class="row"><button class="go" data-a="kopiujtel" id="kopiujtel">Skopiuj wynik na grupę</button></div>
+${stol.length > 1 ? podium(stol) : ''}
+${l.length > 1 ? '' : `<form class="inv" data-f="inny"><p class="note">${inni.length ? 'Dopisz kolejną osobę:' : 'Dopisz wyniki innych i zobacz podium:'}</p><div class="addr"><input type="text" id="inn" maxlength="14" placeholder="Imię" aria-label="Imię" autocomplete="off"><input type="number" id="inp" step="100" placeholder="Punkty" aria-label="Punkty"><button class="alt small">Dodaj</button></div></form>`}
+<div class="row">${P.sam ? '<button class="alt" data-a="nowa">Nowa gra</button>' : `<button class="go" data-a="telrewanz">Rewanż o ${hm(rewanz().t0)}</button><button class="alt" data-a="nowa">Inna gra</button>`}</div>${P.sam ? '' : '<p class="note">Kto dotknie „Rewanż”, trafi do tej samej, nowej gry. Nie trzeba wysyłać linku.</p>'}`, 'splash')
+    + `<details class="zeg"><summary>Wszystkie pytania i odpowiedzi</summary><ol class="lista">${PL.qs.map((x, i) => { const b = P.ans[i], y = QS[x.id]; return `<li><b>${esc(y.q)}</b><span>${esc(y.o[0])}${b === 0 ? ' (dobrze)' : b === undefined ? '' : ` (u Ciebie: ${esc(y.o[b])})`}</span></li>`; }).join('')}</ol></details>`) + (stol.length > 1 ? konfetti() : '');
+}
+// Rewanż: kolejny start co 3 minuty; wszystkie telefony wyliczają ten sam kod.
+function rewanz() {
+  const kon = Math.ceil((P.t0 / 1000 + PL.total) / 60) + 2, teraz = tnow();
+  let min = kon; while (min * 60000 + 60000 < teraz) min += 3;
+  const g = { min, len: PL.len, mix: PL.mix, wolno: PL.wolno }, kl = P.code + min;
+  if (rewanz.kl !== kl) { rewanz.kl = kl; const code = koduj({ ...g, seed: najlepszeZiarno(g, new Set(PL.qs.map(q => q.id)), new Set(PL.cats)) }); rewanz.w = { code, t0: min * 60000 }; }
+  return rewanz.w;
+}
+
+/* ===================== OKIENKA ===================== */
+function okno(html) { dlg.innerHTML = html; if (!dlg.open) dlg.showModal(); }
+let ed = 0;
+function oknoGracza() {
+  const p = G.pl[ed];
+  okno(`<h2>Popraw gracza</h2><button class="face" data-a="edface" aria-label="Zmień postać">${chip(p.c)}</button><label for="edn">Imię</label><input type="text" id="edn" maxlength="14" value="${esc(p.n)}"><div class="edit"><button class="alt small" data-a="edpt" data-v="-100">−100</button><output>${num(p.s)}</output><button class="alt small" data-a="edpt" data-v="100">+100</button></div><div class="row"><button class="go" data-a="zamknij">Gotowe</button></div>`);
+}
+function oknoMenu() {
+  okno(`<h2>Przerwa</h2><p>Czas stoi. Gra zapisuje się sama, możesz do niej wrócić później.</p><div class="menu">${['board', 'ask', 'steal', 'show', 'vb', 'judge'].includes(G.ph) ? '<button class="alt" data-a="dofinalu">Kończymy, od razu finał</button>' : ''}<button class="alt" data-a="odnowa">Zacznij od nowa</button><button class="alt" data-a="home">Wyjdź na stronę główną</button><button class="go" data-a="zamknij">Gramy dalej</button></div>`);
+}
+async function kopiuj(tekst, b) {
+  let ok = false;
+  try { await navigator.clipboard.writeText(tekst); ok = true; }
+  catch { try { const t = document.createElement('textarea'); t.value = tekst; t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select(); ok = document.execCommand('copy'); t.remove(); } catch {} }
+  const st = b.dataset.t ??= b.textContent; b.textContent = ok ? 'Skopiowane, wklej w wiadomości' : 'Nie udało się, zaznacz tekst ręcznie';
+  if (!ok) $('#zap')?.select();
+  setTimeout(() => { if (b.isConnected) b.textContent = st; }, 2600);
+}
+function ustawHash(h) { try { history.replaceState(null, '', h ? '#' + h : location.pathname + location.search); } catch { try { location.hash = h; } catch {} } }
+function wejdzKodem(s) {
+  const g = dekoduj(s), e = $('#kodinfo');
+  if (!g) { if (e) { e.hidden = false; e.textContent = 'Nie ma takiej gry. Sprawdź, czy kod ma 6 znaków i zgadza się z zaproszeniem.'; } return false; }
+  delete plany[g.code];
+  const t = store.get('tel', null);
+  if (t?.code === g.code && !t.sam) { P = t; PL = plan(g.code); doTel(); return true; }
+  J = g.code; idz('join'); return true;
+}
+function mojeDane() {
+  JA.n = ($('#mojn')?.value ?? '').trim();
+  if (!JA.n) { const e = $('#nowainfo'); e.hidden = false; e.textContent = 'Wpisz swoje imię.'; $('#mojn').focus(); return null; }
+  store.set('ja', JA); return JA;
+}
+
+/* ===================== KLIKNIĘCIA ===================== */
+const AKCJE = {
+  home() { dlg.close(); ustawHash(''); if (G && view === 'game' && G.ph === 'end') { store.del('game'); G = null; } idz('start'); },
+  setup() { S ??= noweS(); idz('setup'); },
+  resume() { G = store.get('game', null); cofka = []; if (G) wejdz(); },
+  // ustawienia
+  face(b) { const p = S.pl[b.dataset.i], z = S.pl.map(x => x.c); do p.c = (p.c + 1) % 8; while (z.length < 8 && z.includes(p.c)); rysuj(); },
+  usun(b) { S.pl.splice(b.dataset.i, 1); dopasuj(); rysuj(); },
+  dodaj() { const z = S.pl.map(x => x.c); S.pl.push({ n: '', c: [0, 1, 2, 3, 4, 5, 6, 7].find(c => !z.includes(c)) ?? 0 }); dopasuj(); rysuj(); $(`#n${S.pl.length - 1}`)?.focus(); },
+  losuj() { S.cats = dobierz(SKLAD[ileKat(S.pl.length)]); rysuj(); },
+  kat(b) { const k = b.dataset.k, i = S.cats.indexOf(k); if (i >= 0) S.cats.splice(i, 1); else { S.cats.push(k); if (S.cats.length > ileKat(S.pl.length)) S.cats.shift(); } rysuj(); },
+  ust(b) { const k = b.dataset.k, v = JSON.parse(b.dataset.v); if (view === 'setup') S[k] = v; else { N[k] = v; JA.n = $('#mojn').value; if (k === 'za' && v === -1 && !N.o) { const d = new Date(Date.now() + 36e5); N.o = String(d.getHours()).padStart(2, '0') + ':00'; } } rysuj(); },
+  graj() { SFX.pik(); nowaGra(); },
+  // tablica i pytanie
+  pole(b) { SFX.pik(); ruch(() => { const c = +b.dataset.c, r = +b.dataset.r, x = G.b[c][r]; G.cur = { c, r, id: x.id, val: G.lv[r] * 100, vb: x.vb, st: 0, who: G.turn, tried: [], out: [], join: [], dec: {}, log: {}, ord: kolejnosc(x.id) }; G.ph = x.vb ? 'vb' : 'ask'; if (x.vb) SFX.vb(); }); },
+  postaw() { ruch(() => { G.cur.st = stawka.v; G.ph = 'ask'; }); },
+  odp(b) { ruch(() => odpowiedz(+b.dataset.i)); },
+  pas() { ruch(nieWie); },
+  wymien() { ruch(() => { const c = G.cur, q = QS[c.id], zaj = new Set(G.b.flat().map(x => x.id)); zuzyj(c.id); c.id = wezPytanie(pula(q.k, q.lv), zaj, !G.o.ab); G.b[c.c][c.r].id = c.id; c.ord = kolejnosc(c.id); }); },
+  steal(b) { SFX.pik(); ruch(() => { G.cur.who = +b.dataset.i; G.ph = 'ask'; }); },
+  nikt() { ruch(() => { G.cur.log = G.ph === 'judge' ? {} : G.cur.log; if (G.ph === 'judge') nastepne(); else G.ph = 'show'; }); },
+  dalej() { ruch(nastepne); },
+  dolacz(b) { const i = +b.dataset.i; ruchCichy(() => { const j = G.cur.join; j.includes(i) ? j.splice(j.indexOf(i), 1) : j.push(i); }); },
+  odkryj() { SFX.gong(); ruch(() => { G.ph = 'judge'; }); },
+  sad(b) {
+    const i = +b.dataset.i, v = +b.dataset.v;
+    ruchCichy(() => {
+      if (G.ph === 'fjudge') { G.fin.ok[i] = v; return; }
+      const d = G.cur.dec; d[i] = v;
+      if (v === 1) [G.cur.who, ...G.cur.join].forEach(j => { if (j !== i) d[j] = -1; });
+    });
+  },
+  sadz() {
+    ruch(() => {
+      const c = G.cur, v = c.vb ? c.st : c.val;
+      [c.who, ...c.join].forEach(i => { if (c.dec[i] === 1) { punkty(i, v); c.win = i; } else punkty(i, c.vb || G.o.min ? -v : 0); });
+      (c.win === undefined ? SFX.zle : SFX.dobrze)(); nastepne();
+    });
+  },
+  // finał
+  fdalej() { ruch(() => { G.ph = 'fbet'; G.fin.i = 0; G.fin.open = false; }); },
+  fotworz() { ruch(() => { G.fin.open = true; }); },
+  fpostaw() { ruch(() => { const f = G.fin; f.bet[f.i] = stawka.v; f.open = false; if (++f.i >= G.pl.length) G.ph = 'fask'; }); },
+  fodkryj() { SFX.gong(); ruch(() => { G.ph = 'fjudge'; }); },
+  fkoniec() { ruch(() => { G.pl.forEach((p, i) => p.s += G.fin.ok[i] === 1 ? G.fin.bet[i] : -G.fin.bet[i]); G.ph = 'end'; SFX.final(); }); },
+  rewanz() { S = { ...noweS(), pl: G.pl.map(p => ({ n: p.n, c: p.c })), ab: G.o.ab, t: G.o.t, min: G.o.min, krotko: G.lv.length === 3 }; const byly = new Set(G.cats); for (let i = 0; i < 40; i++) { S.cats = dobierz(SKLAD[ileKat(S.pl.length)]); if (!S.cats.some(k => byly.has(k))) break; } nowaGra(); },
+  sklad() { S = { ...noweS(), pl: G.pl.map(p => ({ n: p.n, c: p.c })) }; store.del('game'); idz('setup'); },
+  kopiujwynik(b) { kopiuj(`Va banque, ${dzien(Date.now())}\n` + miejsca(G.pl).map(p => `${p.m}. ${p.n}: ${num(p.s)}`).join('\n'), b); },
+  // stawka, menu, poprawki
+  stk(b) { const v = b.dataset.v; ustawStawke(v === 'max' ? stawka.max : v === 'pol' ? stawka.max / 2 : stawka.v + +v); },
+  undo() { const p = cofka.pop(); if (!p) return; G = JSON.parse(p); wejdz(); },
+  menu: oknoMenu,
+  zamknij() { dlg.close(); },
+  dofinalu() { dlg.close(); ruch(() => { if (G.cur) { const c = G.cur; for (const [i, v] of Object.entries(c.log)) if (G.ph !== 'show') G.pl[i].s -= v; } final(); }); },
+  odnowa() { dlg.close(); S = { ...noweS(), pl: G.pl.map(p => ({ n: p.n, c: p.c })) }; store.del('game'); idz('setup'); },
+  gracz(b) { ed = +b.dataset.i; cofka.push(JSON.stringify(G)); oknoGracza(); },
+  edpt(b) { G.pl[ed].s += +b.dataset.v; G.pl[ed].n = $('#edn').value.trim() || G.pl[ed].n; oknoGracza(); },
+  edface() { G.pl[ed].n = $('#edn').value.trim() || G.pl[ed].n; G.pl[ed].c = (G.pl[ed].c + 1) % 8; oknoGracza(); },
+  snd() { dzwiek = !dzwiek; store.set('snd', dzwiek); ikonaDzwieku(); SFX.pik(); },
+  full() { try { (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {}); } catch {} },
+  // telefony
+  nowa() { idz('nowa'); },
+  mojz() { JA.n = $('#mojn').value; JA.c = (JA.c + 1) % 8; rysuj(); },
+  utworz() {
+    const d = mojeDane(); if (!d) return; let t;
+    if (N.za === -1) {
+      const m = /^(\d\d):(\d\d)/.exec(N.o); if (!m) { const e = $('#nowainfo'); e.hidden = false; e.textContent = 'Wpisz godzinę startu.'; return; }
+      const x = new Date(tnow()); x.setHours(+m[1], +m[2], 0, 0); if (x.getTime() < tnow() + 20000) x.setDate(x.getDate() + 1); t = x.getTime();
+    } else t = tnow() + N.za * 60000;
+    const g = { min: Math.ceil(t / 60000), len: N.len, mix: N.mix, wolno: N.wolno };
+    SFX.pik(); wejdzTel(koduj({ ...g, seed: najlepszeZiarno(g, zuzyte()) }), { ...d, sam: N.za === 0 });
+  },
+  wejdz() { const d = mojeDane(); if (!d) return; const p = plan(J); SFX.pik(); wejdzTel(J, { ...d, sam: tnow() > p.t0 + p.total * 1000 }); },
+  telresume() { P = store.get('tel', null); PL = P && plan(P.code); if (PL) { SFX.pik(); doTel(); } },
+  telodp(b) { const k = krok(); if (k.k !== 'ask') return; P.ans[k.i] = +b.dataset.i; zapiszTel(); SFX.pik(); rysuj(); swiec(k.left / k.d, k.left); },
+  pomin() { const k = krok(); P.t0 -= k.left * 1000; zapiszTel(); tyk(); },
+  zegar(b) { przes += +b.dataset.v; store.set('off', przes); tyk(); },
+  kopiuj(b) { kopiuj(zaproszenie(), b); },
+  kopiujtel(b) { const w = wynik(); kopiuj(`Va banque${P.sam ? '' : ', gra ' + P.code}: ${P.n} ${num(w.s)} pkt, dobrze ${w.ok} z ${PL.qs.length}`, b); },
+  telrewanz() { const r = rewanz(); SFX.pik(); delete plany[r.code]; wejdzTel(r.code, { n: P.n, c: P.c }); }
+};
+// Drobna zmiana w tej samej chwili gry: bez zerowania zegara.
+function ruchCichy(f) { cofka.push(JSON.stringify(G)); f(); zapisz(); rysuj(); doswiec(); }
+const doswiec = () => { if (czas) swiec(czas.zost / 1000 / czas.sek, czas.zost / 1000); };
+function dopasuj() { const k = ileKat(S.pl.length); S.cats = S.cats.slice(0, k); const w = tasuj(BANK.filter(c => !S.cats.includes(c.k)).map(c => c.k)); while (S.cats.length < k) S.cats.push(w.pop()); }
+const IK = { on: '<path d="M4 9v6h4l5 4V5L8 9zM16.500 8.500a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/>', off: '<path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6"/>' };
+function ikonaDzwieku() { const b = $('#bSnd'); b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${dzwiek ? IK.on : IK.off}</svg>`; b.setAttribute('aria-pressed', dzwiek); }
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if (b && !b.disabled) AKCJE[b.dataset.a]?.(b);
+  if (view === 'game' || view === 'tel') nieGas(true);   // zgodę na wideo daje dopiero dotknięcie
+});
+document.addEventListener('submit', e => {
+  e.preventDefault(); const f = e.target.dataset.f;
+  if (f === 'kod') wejdzKodem($('#kod').value);
+  if (f === 'inny') { const n = $('#inn').value.trim(), s = parseInt($('#inp').value, 10); if (n && Number.isFinite(s)) { const z = [P.c, ...P.inni.map(x => x.c)]; P.inni.push({ n, s: clamp(s, -99999, 999999), c: [0, 1, 2, 3, 4, 5, 6, 7].find(c => !z.includes(c)) ?? 0 }); zapiszTel(); rysuj(); $('#inn')?.focus(); } }
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'rng') ustawStawke(+t.value);
+  else if (t.dataset.n !== undefined) S.pl[t.dataset.n].n = t.value;
+  else if (t.id === 'godz') N.o = t.value;
+  else if (t.id === 'mojn') JA.n = t.value;
+  else if (t.id === 'edn') G.pl[ed].n = t.value.trim() || G.pl[ed].n;
+});
+dlg.addEventListener('close', () => {
+  if (view !== 'game' || !G) return;
+  if (cofka.at(-1) === JSON.stringify(G)) cofka.pop();   // nic nie poprawiono, nie ma czego cofać
+  zapisz(); rysuj(); doswiec();
+});
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || dlg.open || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  const k = e.key.toLowerCase();
+  if (/^[a-d]$/.test(k)) $(`button.opt[data-p="${k}"]`)?.click();
+  else if (/^[1-8]$/.test(k)) $(`.desk.can[data-i="${k - 1}"]`)?.click();
+  else if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('button,a,summary')) { const b = $('.game .go:not(:disabled)'); if (b) { e.preventDefault(); b.click(); } }
+});
+addEventListener('hashchange', () => { const m = /^#gra-([0-9a-z]{6})$/i.exec(location.hash); if (m && !(view === 'tel' && P?.code === m[1].toUpperCase())) wejdzKodem(m[1]); });
+
+/* ===================== START ===================== */
+function start(d) {
+  ikonaDzwieku(); $('#bFull').hidden = !document.fullscreenEnabled;
+  if (d?.view === 'game' && d.G) { G = d.G; wejdz(); return; }
+  if (d?.view === 'tel' && d.P) { P = d.P; PL = plan(P.code); if (PL) { doTel(); return; } }
+  if (d?.view === 'setup' && d.S) { S = d.S; idz('setup'); return; }
+  const m = /^#gra-([0-9a-z]{6})$/i.exec(location.hash);
+  if (!(m && wejdzKodem(m[1]))) idz('start');
+}
+window.claude?.hot?.snapshot(() => ({ view, G, P, S }));
+if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data ?? {});
+window.claude?.use?.('room').then(r => { if (r) { room = r; if (view === 'tel' && P && !P.sam) pokoj(); } }).catch(() => {});
+}
+</script>
+</body>
+</html>
