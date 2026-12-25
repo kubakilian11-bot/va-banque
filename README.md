@@ -1,6 +1,6 @@
 # Gramy va banque
 
-Domowy teleturniej dla 2–8 osób: 400 pytań, ukryte premie i finał ze stawką.
+Domowy teleturniej dla 2–8 osób: 600 pytań w 30 kategoriach, ukryte premie i finał ze stawką.
 
 **Zagraj:** https://kubakilian11-bot.github.io/va-banque/
 
