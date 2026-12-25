@@ -39,6 +39,8 @@ button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:8px}
 svg{display:block}
+.how li .chip{width:52px;height:auto}
+.cast .chip,.names .face .chip,.way svg{width:100%;height:auto}
 
 /* pasek górny */
 .bar{display:flex;align-items:center;gap:6px;padding:6px max(12px,2vw);min-height:54px;position:relative;z-index:3}
@@ -145,7 +147,7 @@ button.cell:active{transform:translateY(2px);box-shadow:0 1px 0 #a87f45}
 .say b{font-weight:800}
 .desks{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(5px,1vw,16px);align-items:end}
 .desk{border:0;background:none;padding:0;display:grid;justify-items:center;position:relative;isolation:isolate;border-radius:12px;color:var(--light)}
-.desk .chip{height:clamp(56px,12vh,132px);margin-bottom:-9px;position:relative;z-index:1;transition:transform .2s}
+.desk .chip{height:clamp(56px,12vh,132px);width:calc(clamp(56px,12vh,132px)*.83);margin-bottom:-9px;position:relative;z-index:1;transition:transform .2s}
 .desk .box{width:100%;border-radius:9px 9px 6px 6px;background:linear-gradient(180deg,#e0a25a 0 6px,var(--wine2) 6px,var(--wine));padding:13px 4px 7px;text-align:center;box-shadow:0 5px 0 rgba(43,4,16,.6)}
 .desk .nm{display:block;font:700 clamp(15px,min(1.7vw,2.6vh),24px)/1.15 var(--cond);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .desk .pt{display:block;font:400 clamp(19px,min(2.4vw,4vh),38px)/1.1 var(--show)}
@@ -186,7 +188,7 @@ button.opt:active{transform:translateY(3px);box-shadow:0 1px 0 #a87f45}
 .ans{font:400 clamp(32px,min(5.4vw,8vh),78px)/1.1 var(--show);color:var(--mint);text-align:center;text-wrap:balance}
 .judge{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:10px;width:min(980px,100%);margin:0 auto}
 .judge li{display:flex;align-items:center;gap:8px 12px;background:rgba(0,0,0,.25);border-radius:12px;padding:8px 12px}
-.judge .chip{height:44px}
+.judge .chip{height:44px;width:calc(44px*.83)}
 .judge .kto{flex:1;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px}
 .judge b{font-size:20px;line-height:1.2;overflow:hidden;text-overflow:ellipsis}
 .judge button{border:0;border-radius:10px;min-height:46px;padding:8px 18px;font-weight:800;background:rgba(255,241,218,.16);color:var(--light)}
@@ -203,7 +205,7 @@ button.opt:active{transform:translateY(3px);box-shadow:0 1px 0 #a87f45}
 .dwa{display:flex;align-items:center;justify-content:center;gap:clamp(14px,4vw,70px);width:100%}
 .prawa{display:grid;justify-items:center;gap:clamp(12px,2.4vh,24px);flex:0 1 560px}
 .portret{display:grid;justify-items:center;flex:none}
-.portret .chip{height:clamp(140px,31vh,330px)}
+.portret .chip{height:clamp(140px,31vh,330px);width:calc(clamp(140px,31vh,330px)*.83)}
 .portret b{font:700 clamp(20px,2.6vw,34px)/1.15 var(--cond)}
 .portret span{font:400 clamp(24px,3vw,42px)/1.1 var(--show);color:var(--bulb)}
 .pile{display:flex;align-items:flex-end;justify-content:center;gap:7px;height:clamp(62px,10vh,78px)}
@@ -233,13 +235,13 @@ input[type=range]{flex:1;height:44px;accent-color:var(--mint);width:100%}
 /* podium */
 .podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:clamp(6px,1vw,14px);width:min(760px,100%);margin:0 auto}
 .podium>div{text-align:center;display:grid;justify-items:center}
-.podium .chip{height:clamp(84px,17vh,170px);margin-bottom:-8px;position:relative;z-index:1}
+.podium .chip{height:clamp(84px,17vh,170px);width:calc(clamp(84px,17vh,170px)*.83);margin-bottom:-8px;position:relative;z-index:1}
 .podium .st{width:100%;border-radius:12px 12px 0 0;background:linear-gradient(180deg,#fff1da 0 8px,#e0a25a 8px,#8f4f1d);color:var(--ink);padding:16px 6px 10px;font:400 clamp(28px,5vh,48px)/1 var(--show);height:var(--h)}
 .podium .nm{font:700 clamp(18px,2.4vw,28px)/1.15 var(--cond);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:8px}
 .podium .pt{font:400 clamp(20px,2.8vw,32px)/1.1 var(--show);color:var(--bulb)}
 .rank{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:6px 12px;width:min(760px,100%);margin:0 auto}
 .rank li{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.28);border-radius:11px;padding:5px 14px 5px 8px;font-weight:700;font-size:18px}
-.rank .chip{height:38px;flex:none}
+.rank .chip{height:38px;width:calc(38px*.83);flex:none}
 .rank .no{width:1.6em;text-align:right;color:var(--soft)}
 .rank .nm{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rank .pt{font:400 21px/1 var(--show)}
@@ -253,16 +255,16 @@ input[type=range]{flex:1;height:44px;accent-color:var(--mint);width:100%}
 .big.tytul{font-size:clamp(34px,min(9vw,6vh),60px)}
 .sala{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:min(560px,100%)}
 .sala li{width:88px;display:grid;justify-items:center;align-content:start;gap:3px;text-align:center}
-.sala .chip{height:clamp(46px,8.6vh,64px)}
+.sala .chip{height:clamp(46px,8.6vh,64px);width:calc(clamp(46px,8.6vh,64px)*.83)}
 .sala .nm{font:700 16px/1.1 var(--cond);max-width:100%;overflow-wrap:break-word;padding:2px 5px;border-radius:9px}
-.sala.duzo{gap:7px 5px}.sala.duzo li{width:70px}.sala.duzo .chip{height:46px}.sala.duzo .nm{font-size:14px;padding-inline:2px}
+.sala.duzo{gap:7px 5px}.sala.duzo li{width:70px}.sala.duzo .chip{height:46px;width:calc(46px*.83)}.sala.duzo .nm{font-size:14px;padding-inline:2px}
 .podium .nm.ja{color:var(--mint)}
 .sala .me .nm{background:var(--mint);color:var(--ink)}
 .sheet .sala{justify-content:flex-start}
 .kod{font:700 1.25em/1 var(--cond);letter-spacing:.1em;color:var(--bulb);user-select:all}
 .tab{display:grid;gap:4px;width:min(600px,100%);margin:0 auto}
 .tab li{display:grid;grid-template-columns:1.3em 30px minmax(0,1fr) auto minmax(3.1em,auto);align-items:center;gap:8px;background:rgba(0,0,0,.28);border-radius:10px;padding:2px 12px 2px 4px;font-weight:700;font-size:18px;line-height:1.2}
-.tab .chip{height:32px}
+.tab .chip{height:32px;width:calc(32px*.83)}
 .tab .no{text-align:right;color:var(--soft);font-weight:600}
 .tab .nm{text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tab small{font-weight:600;font-size:.82em}
@@ -277,7 +279,7 @@ input[type=range]{flex:1;height:44px;accent-color:var(--mint);width:100%}
 .razem .res{font-size:clamp(24px,3.8vh,36px)}
 .pasek{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:5px}
 .pasek li{display:grid;justify-items:center;background:rgba(51,5,15,.72);border-radius:10px;padding:4px 3px 6px;text-align:center}
-.pasek .chip{height:30px}.pasek.duzo .chip{display:none}
+.pasek .chip{height:30px;width:calc(30px*.83)}.pasek.duzo .chip{display:none}
 .pasek .nm{font:700 15px/1.15 var(--cond);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pasek .pt{font:400 17px/1.1 var(--show)}
 
@@ -289,7 +291,7 @@ input[type=range]{flex:1;height:44px;accent-color:var(--mint);width:100%}
 .phone .opt{min-height:58px;font-size:clamp(18px,2.8vh,25px)}
 .phone .qt{font-size:clamp(22px,3.7vh,36px)}
 .meline{display:flex;align-items:center;gap:10px;background:rgba(51,5,15,.72);border-radius:14px;padding:5px 16px 5px 8px;font-weight:700;font-size:18px}
-.meline .chip{height:46px}
+.meline .chip{height:46px;width:calc(46px*.83)}
 .meline .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .meline .pt{font:400 25px/1 var(--show)}
 .clock{font:400 clamp(60px,18vw,110px)/1 var(--show);font-variant-numeric:tabular-nums}
@@ -306,7 +308,7 @@ dialog{border:0;border-radius:20px;padding:24px;width:min(460px,100vw - 28px);ba
 dialog::backdrop{background:rgba(43,4,16,.75)}
 dialog h2{font:400 28px/1.1 var(--show);color:var(--red);margin-bottom:14px}
 dialog .alt{color:var(--ink);background:none;box-shadow:inset 0 0 0 2px #b88}
-dialog .chip{height:96px}dialog .face{border:0;background:none;padding:0}dialog label{margin-bottom:8px;font-weight:700}
+dialog .chip{height:96px;width:calc(96px*.83)}dialog .face{border:0;background:none;padding:0}dialog label{margin-bottom:8px;font-weight:700}
 dialog p+p,dialog label{display:block;margin-top:12px}
 .edit{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0}
 .edit output{font:400 40px/1 var(--show);min-width:4ch;text-align:center}
@@ -317,9 +319,9 @@ body[data-v=start] .bar .ttl{visibility:hidden}
 .say:has(button) span{flex-basis:100%}
 body:not([data-v=tel]) .bar .ttl{visibility:hidden}
 .bar .ttl{font-size:clamp(15px,4.7vw,21px)}
-.judge{gap:7px}.judge li{padding:6px 10px;gap:8px}.judge button{padding:8px 12px}.judge .chip{height:40px}.judge b{font-size:18px}.judge .kto{font-size:16px}
+.judge{gap:7px}.judge li{padding:6px 10px;gap:8px}.judge button{padding:8px 12px}.judge .chip{height:40px;width:calc(40px*.83)}.judge b{font-size:18px}.judge .kto{font-size:16px}
 .desk .box{padding-inline:2px}
-.dwa{flex-direction:column;gap:10px}.portret .chip{height:clamp(84px,15vh,130px)}.prawa{flex:none;width:100%}
+.dwa{flex-direction:column;gap:10px}.portret .chip{height:clamp(84px,15vh,130px);width:calc(clamp(84px,15vh,130px)*.83)}.prawa{flex:none;width:100%}
 .desk .dt{top:-10px;right:auto;left:50%;transform:translateX(-50%)}
 .desks.two .nm{white-space:normal;height:2.1em;line-height:1.05;display:grid;align-content:center;font-size:clamp(13px,3.6vw,15px)}
 .hero{padding-top:4px}.sign{--p:16px}
@@ -332,7 +334,7 @@ body:not([data-v=tel]) .bar .ttl{visibility:hidden}
 .opt{min-height:52px}
 .go,.alt{padding-inline:18px}
 .desks.lots{grid-template-columns:repeat(4,minmax(0,1fr))}
-.desk .chip{height:54px}
+.desk .chip{height:54px;width:calc(54px*.83)}
 }
 /* na wąskim ekranie kategoria to wiersz z pięcioma polami */
 @media(max-width:640px){.board{grid-template-columns:1fr;gap:10px;align-content:space-evenly}.board.many{gap:7px}
@@ -343,7 +345,7 @@ body:not([data-v=tel]) .bar .ttl{visibility:hidden}
 .board.many .col{grid-template-columns:minmax(0,1.6fr) repeat(var(--r),minmax(0,1fr));grid-template-rows:minmax(44px,1fr);gap:6px}
 .board.many .col h3{min-height:0}}
 /* niski telefon: bez żetonów w pasku zostaje miejsce na odpowiedzi */
-@media(max-width:640px) and (max-height:640px){.pasek .chip{display:none}.phone{gap:8px;padding-bottom:10px}.phone .opt{min-height:50px}.tab .chip{height:28px}}
+@media(max-width:640px) and (max-height:640px){.pasek .chip{display:none}.phone{gap:8px;padding-bottom:10px}.phone .opt{min-height:50px}.tab .chip{height:28px;width:calc(28px*.83)}}
 @media(max-width:640px){.stake .small{padding-inline:12px}}
 /* niski ekran: laptop z paskami przeglądarki, telefon poziomo */
 @media(min-width:641px) and (max-height:660px){
@@ -351,12 +353,12 @@ body:not([data-v=tel]) .bar .ttl{visibility:hidden}
 .house{--p:14px}
 .game{gap:7px;padding-bottom:9px}
 .col h3{min-height:2.2em}
-.desk .chip{height:clamp(44px,10.5vh,70px)}.desk .box{padding:10px 4px 5px}
+.desk .chip{height:clamp(44px,10.5vh,70px);width:calc(clamp(44px,10.5vh,70px)*.83)}.desk .box{padding:10px 4px 5px}
 .opt{min-height:clamp(44px,8vh,60px)}
 .splash,.card{padding-block:10px;gap:9px}
 .prawa{gap:11px}.stake{gap:8px}.pile{height:62px}
 .big{font-size:clamp(34px,10vh,64px)}.ans{font-size:clamp(28px,7vh,46px)}
-.podium .chip{height:clamp(56px,14vh,92px)}.podium .st{padding-top:14px}.rank .chip{height:30px}.rank li{padding-block:3px}
+.podium .chip{height:clamp(56px,14vh,92px);width:calc(clamp(56px,14vh,92px)*.83)}.podium .st{padding-top:14px}.rank .chip{height:30px;width:calc(30px*.83)}.rank li{padding-block:3px}
 .judge{gap:7px}.judge li{padding-block:5px}
 }
 @media(min-width:641px) and (max-height:480px){
@@ -365,7 +367,7 @@ body:not([data-v=tel]) .bar .ttl{visibility:hidden}
 .desks:has(.can){animation:none}
 .col h3{min-height:0;padding:3px}.col{grid-template-rows:auto repeat(var(--r),minmax(38px,1fr));gap:4px}
 .qt{font-size:22px}.opt{min-height:44px;font-size:18px}.note{font-size:16px}
-.say{font-size:17px}.game{gap:5px}.portret .chip{height:120px}
+.say{font-size:17px}.game{gap:5px}.portret .chip{height:120px;width:calc(120px*.83)}
 .podium .st{height:auto;padding-block:12px 6px}
 }
 @media(hover:hover){
